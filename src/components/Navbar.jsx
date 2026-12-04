@@ -29,19 +29,19 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-black/25 bg-white px-6 py-4 text-black transition-all lg:px-12 lg:py-[25px]">
-      <div className="mx-auto flex min-h-[49px] w-full max-w-[1098px] items-center justify-start gap-[23px]">
+    <header className="sticky top-0 z-50 w-full border-b border-black/25 bg-white py-4 text-black transition-all lg:py-[25px]">
+      <div className="container-page flex min-h-[49px] items-center justify-between gap-2 sm:gap-[23px]">
         
         {/* Brand Logo & Name */}
-        <a href={brandHref} className="mr-[17px] flex w-[220px] shrink-0 items-center gap-2.5">
+        <a href={brandHref} className="flex min-w-0 shrink items-center gap-2 sm:mr-[17px] sm:w-[220px] sm:shrink-0 sm:gap-2.5">
           {logoSrc && (
             <img
               src={logoSrc}
               alt={`${brandName} Logo`}
-              className="h-10 w-10 shrink-0 object-contain"
+              className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"
             />
           )}
-          <span className="whitespace-nowrap text-[28px] font-bold leading-none tracking-tight">{brandName}</span>
+          <span className="truncate whitespace-nowrap text-[18px] font-bold leading-none tracking-tight sm:text-[28px]">{brandName}</span>
         </a>
 
         {/* Center Navigation Links */}
@@ -76,7 +76,7 @@ export default function Navbar({
           <a
             href={ctaHref}
             onClick={onCtaClick}
-            className="inline-flex h-[49px] w-[172px] items-center justify-center rounded-[5px] border border-transparent bg-[#D30B22] px-2.5 py-[15px] text-[16px] font-normal leading-[19px] text-white transition-colors hover:bg-[#bd091e]"
+            className="inline-flex h-[49px] shrink-0 items-center justify-center rounded-[5px] border border-transparent bg-[#D30B22] px-2 py-[15px] text-[11px] font-normal leading-[19px] text-white transition-colors hover:bg-[#bd091e] sm:w-[172px] sm:px-2.5 sm:text-[16px]"
           >
             {ctaText}
           </a>

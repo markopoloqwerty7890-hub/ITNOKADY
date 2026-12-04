@@ -1,7 +1,9 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import AnimatedSection from "../components/AnimatedSection/AnimatedSection";
+"use client";
+
+import Link from "next/link";
+import AnimatedSection from "./AnimatedSection/AnimatedSection";
 import arrowIcon from "../assets/arrow.png";
+import { getAssetSrc } from "../lib/asset-src";
 
 export default function Hero({
   badge = "Международная IT-академия",
@@ -22,6 +24,8 @@ export default function Hero({
   rightContent = null,
   titleClassName = "max-w-[397px]",
 }) {
+  const resolvedIcon = getAssetSrc(icon);
+
   return (
     <section id="hero" className="w-full px-6 pt-16 pb-20 sm:px-8 lg:px-12 lg:pt-[129px] lg:pb-[105px]">
       <AnimatedSection
@@ -46,13 +50,13 @@ export default function Hero({
           )}
 
           <Link
-            to={buttonLink}
+            href={buttonLink}
             className="mt-12 inline-flex h-[91px] w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[20px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl lg:mt-auto"
           >
             <span>{buttonText}</span>
-            {icon && (
+            {resolvedIcon && (
               <img
-                src={icon}
+                src={resolvedIcon}
                 alt="arrow"
                 className="h-[30px] w-[30px] shrink-0 object-contain"
               />
@@ -60,7 +64,6 @@ export default function Hero({
           </Link>
         </div>
 
-        {/* Right side container */}
         {rightContent ? (
           rightContent
         ) : (

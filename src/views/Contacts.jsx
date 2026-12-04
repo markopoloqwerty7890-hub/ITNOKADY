@@ -1,12 +1,14 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import arrowIcon from '../assets/arrow.png';
-import robotImg from '../assets/Robot.png';
-import locationIcon from '../assets/location_on (1).png';
+"use client";
+
+import Link from "next/link";
+import arrowIcon from "../assets/arrow.png";
+import robotImg from "../assets/Robot.png";
+import locationIcon from "../assets/location_on (1).png";
+import { getAssetSrc } from "../lib/asset-src";
 
 const DEFAULT_CONTACT_CARDS = [
   {
-    title: 'Адрес',
+    title: "Адрес",
     text: (
       <>
         г.Ашхабад ул. Ататюрк,<br />
@@ -15,7 +17,7 @@ const DEFAULT_CONTACT_CARDS = [
     ),
   },
   {
-    title: 'Телефон',
+    title: "Телефон",
     text: (
       <>
         +993 (63) 47-11-92<br />
@@ -24,17 +26,17 @@ const DEFAULT_CONTACT_CARDS = [
     ),
   },
   {
-    title: 'Instagram',
-    text: 'it_education_academy',
+    title: "Instagram",
+    text: "it_education_academy",
   },
   {
-    title: 'Tiktok',
-    text: 'it nokady',
+    title: "Tiktok",
+    text: "it nokady",
   },
 ];
 
 export default function Contacts({
-  badge = 'Международная IT-академия',
+  badge = "Международная IT-академия",
   title = (
     <>
       СВЯЖИТЕСЬ<br />С НАМИ
@@ -46,8 +48,8 @@ export default function Contacts({
       вопросы и помочь с выбором курса.
     </>
   ),
-  ctaText = 'Записаться на курс',
-  ctaHref = '/enroll',
+  ctaText = "Записаться на курс",
+  ctaHref = "/enroll",
   arrow = arrowIcon,
   rightHeroContent = null,
   contactCards = DEFAULT_CONTACT_CARDS,
@@ -55,6 +57,10 @@ export default function Contacts({
   robotImage = robotImg,
   showRobot = true,
 }) {
+  const resolvedArrow = getAssetSrc(arrow);
+  const resolvedCardIcon = getAssetSrc(cardIcon);
+  const resolvedRobotImage = getAssetSrc(robotImage);
+
   return (
     <div className="w-full bg-white font-['Roboto']">
       
@@ -71,7 +77,7 @@ export default function Contacts({
           <h1 className="mb-[30px] max-w-[397px] text-[46px] font-bold leading-[1.17] text-[#D10C1E]">
             {title}
           </h1>
-          
+
           {description && (
             <p className="mb-0 max-w-[397px] text-[18px] font-medium leading-[1.28] text-black">
               {description}
@@ -89,7 +95,6 @@ export default function Contacts({
           </Link>
         </div>
 
-        {/* Right side container */}
         {rightHeroContent ? (
           rightHeroContent
         ) : (
@@ -121,8 +126,7 @@ export default function Contacts({
           ))}
         </div>
 
-        {/* Robot Mascot */}
-        {showRobot && robotImage && (
+        {showRobot && resolvedRobotImage && (
           <div className="flex justify-center">
             <img 
               src={robotImage} 
@@ -132,9 +136,7 @@ export default function Contacts({
             />
           </div>
         )}
-
       </section>
-
     </div>
   );
 }

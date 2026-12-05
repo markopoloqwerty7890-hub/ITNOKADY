@@ -1,0 +1,68 @@
+--- a/src/views/Enroll.jsx
++++ b/src/views/Enroll.jsx
+@@ -3,6 +3,9 @@
+ import { useState } from "react";
+ import robotImg from "../assets/Robot.png";
+ import { getAssetSrc } from "../lib/asset-src";
++import { useCourseCart } from "../hooks/useCourseCart";
++import { buildEnrollOption, buildEnrollPayload } from "../lib/courseEnrollment";
++import CourseCartSummary from "../components/Courses/CourseCartSummary";
+ 
+ const DEFAULT_COURSES = [
+   { value: "frontend", label: "Frontend" },
+@@ -27,6 +30,12 @@
+   });
+   const resolvedRobotImage = getAssetSrc(robotImage);
+ 
++  // --- выбранные курсы из системы курсов ---
++  const { pricing } = useCourseCart();
++  const cartOption = buildEnrollOption(pricing);
++  const courseOptions = cartOption ? [cartOption, ...courses] : courses;
++  const selectedCourse = formData.course || cartOption?.value || "";
++
+   const handleChange = (e) => {
+     const { name, value } = e.target;
+     setFormData((prev) => ({ ...prev, [name]: value }));
+@@ -35,7 +44,11 @@
+   const handleSubmit = (e) => {
+     e.preventDefault();
+     if (onSubmit) {
+-      onSubmit(formData);
++      onSubmit({
++        ...formData,
++        course: selectedCourse,
++        cart: pricing.count ? buildEnrollPayload(pricing) : undefined,
++      });
+     }
+   };
+ 
+@@ -68,6 +81,8 @@
+           )}
+ 
+           <div className="w-full md:w-1/2 max-w-md">
++            <CourseCartSummary readOnly className="mb-6" />
++
+             <form className="space-y-4" onSubmit={handleSubmit}>
+               <div>
+                 <input
+@@ -96,17 +111,17 @@
+               <div>
+                 <select
+                   name="course"
+-                  value={formData.course}
++                  value={selectedCourse}
+                   onChange={handleChange}
+                   className={`w-full px-4 py-3.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#E31B23] transition ${
+-                    formData.course ? "text-black" : "text-gray-400"
++                    selectedCourse ? "text-black" : "text-gray-400"
+                   }`}
+                   required
+                 >
+                   <option value="" disabled>
+                     Выберите курс
+                   </option>
+-                  {courses.map((c) => (
++                  {courseOptions.map((c) => (
+                     <option
+                       key={typeof c === "string" ? c : c.value}
+                       value={typeof c === "string" ? c : c.value}

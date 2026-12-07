@@ -1,96 +1,117 @@
 "use client";
 
-// Блок "Выбранные курсы": список, количество, стоимость без скидки,
-// скидка, экономия и итог. Используется на странице курса и в форме /enroll.
-//   <CourseCartSummary />                  — с кнопками удаления/очистки
-//   <CourseCartSummary readOnly />         — только просмотр (для /enroll)
+// Корзина выбранных курсов: сгруппирована по направлениям, скидка и экономия
+// считаются отдельно для каждого направления.
+//   <CourseCartSummary />            — с кнопками удаления (страница направления)
+//   <CourseCartSummary readOnly />   — только просмотр
 import Link from "next/link";
 import { CURRENCY_LABEL, DISCOUNT_RULES } from "../../constants/coursesCatalog";
 import { useCourseCart } from "../../hooks/useCourseCart";
 import { formatMoney } from "../../lib/coursePricing";
 
-function Row({ label, value, strong = false, accent = false }) {
+function Row({ label, value, strong = false, accent = false, testId }) {
   return (
     <div className={`flex items-baseline justify-between gap-4 ${strong ? "text-[18px] font-bold" : "text-[15px]"} ${accent ? "text-[#D30B22]" : "text-black"}`}>
       <span>{label}</span>
-      <span className="whitespace-nowrap font-medium">{value}</span>
+      <span data-testid={testId} className="whitespace-nowrap font-medium">{value}</span>
     </div>
   );
 }
 
+function discountHint(group) {
+  if (group.isFull) return null;
+  if (group.selectedCount < DISCOUNT_RULES.minCoursesForDiscount) {
+    return `Выберите ещё курс — скидка ${DISCOUNT_RULES.partialPercent}% на выбранные курсы направления`;
+  }
+  return `Выберите все ${group.totalCourses} курсов направления — скидка ${DISCOUNT_RULES.fullPercent}%`;
+}
+
 export default function CourseCartSummary({ readOnly = false, className = "" }) {
   const { pricing, removeCourse, clear } = useCourseCart();
-  const { count, subtotal, percent, savings, total, isFullPackage, catalogSize, lines } = pricing;
+  const { groups, count, subtotal, savings, total } = pricing;
 
   if (count === 0) {
-    if (readOnly) return null;
     return (
       <div data-testid="cart-empty" className={`rounded-[20px] border border-dashed border-[#D30B22]/40 px-5 py-4 text-[15px] text-black/60 ${className}`}>
-        Выбранных курсов пока нет. Добавьте курс, чтобы увидеть стоимость и скидку.
+        Выбранных курсов пока нет.{" "}
+        <Link href="/#courses" className="font-medium text-[#D30B22] hover:underline">
+          Выбрать направление
+        </Link>
       </div>
     );
   }
 
-  let hint = null;
-  if (!isFullPackage) {
-    if (count < DISCOUNT_RULES.minCoursesForDiscount) {
-      hint = `Добавьте ещё курс — скидка ${DISCOUNT_RULES.multiCoursePercent}% на все выбранные`;
-    } else {
-      hint = `Выберите все ${catalogSize} курсов — скидка ${DISCOUNT_RULES.fullPackagePercent}%`;
-    }
-  }
-
   return (
     <section data-testid="cart-summary" aria-label="Выбранные курсы" className={`rounded-[20px] border border-[#D30B22] bg-white p-5 ${className}`}>
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <h3 className="text-[18px] font-bold text-black">Выбранные курсы</h3>
-        {isFullPackage && (
-          <span data-testid="cart-full-badge" className="rounded-full bg-[#D30B22] px-3 py-1 text-[13px] font-bold uppercase tracking-wide text-white">
-            Полный пакет
-          </span>
-        )}
+      <h3 className="mb-3 text-[18px] font-bold text-black">Выбранные курсы</h3>
+
+      <div className="space-y-4">
+        {groups.map((group) => {
+          const hint = discountHint(group);
+          return (
+            <div key={group.directionId} data-testid={`cart-group-${group.directionId}`} className="rounded-[14px] border border-black/10 p-4">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <Link href={`/courses/${group.directionId}`} className="text-[16px] font-bold text-black hover:text-[#D30B22]">
+                  {group.title}
+                </Link>
+                <span className="text-[13px] text-black/60">
+                  Выбрано: {group.selectedCount} из {group.totalCourses}
+                </span>
+              </div>
+
+              <ul className="mb-3 divide-y divide-black/5">
+                {group.courses.map((course) => (
+                  <li key={course.id} data-testid={`cart-course-${course.id}`} className="flex items-center justify-between gap-3 py-1.5 text-[15px] text-black">
+                    <span className="min-w-0 flex-1">{course.title}</span>
+                    <span className="whitespace-nowrap">{formatMoney(course.price)} {CURRENCY_LABEL}</span>
+                    {!readOnly && (
+                      <button
+                        type="button"
+                        aria-label={`Убрать курс ${course.title}`}
+                        data-testid={`cart-remove-${course.id}`}
+                        onClick={() => removeCourse(group.directionId, course.id)}
+                        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[#D30B22] transition hover:bg-[#D30B22] hover:text-white"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="space-y-1 border-t border-black/10 pt-2">
+                <Row label="Стоимость без скидки:" value={`${formatMoney(group.subtotal)} ${CURRENCY_LABEL}`} />
+                <Row label="Скидка направления:" value={`${group.percent}%`} accent={group.percent > 0} testId={`cart-percent-${group.directionId}`} />
+                <Row label="Экономия:" value={`${formatMoney(group.savings)} ${CURRENCY_LABEL}`} accent={group.savings > 0} testId={`cart-savings-${group.directionId}`} />
+                <Row label="Итого по направлению:" value={`${formatMoney(group.total)} ${CURRENCY_LABEL}`} testId={`cart-group-total-${group.directionId}`} />
+              </div>
+              {group.isFull && (
+                <span className="mt-2 inline-block rounded-full bg-[#D30B22] px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-white">
+                  Все курсы направления
+                </span>
+              )}
+              {hint && <p className="mt-2 text-[13px] text-black/60">{hint}</p>}
+            </div>
+          );
+        })}
       </div>
 
-      <ul className="mb-4 flex flex-wrap gap-2">
-        {lines.map((line) => (
-          <li key={line.courseId} data-testid={`cart-chip-${line.courseId}`} className="flex items-center gap-2 rounded-full border border-[#D30B22]/40 py-1 pl-3 pr-1.5 text-[14px] text-black">
-            <Link href={`/courses/${line.courseId}`} className="hover:text-[#D30B22]">
-              {line.title}
-            </Link>
-            {!readOnly && (
-              <button
-                type="button"
-                aria-label={`Убрать курс ${line.title}`}
-                data-testid={`cart-remove-${line.courseId}`}
-                onClick={() => removeCourse(line.courseId)}
-                className="flex h-6 w-6 items-center justify-center rounded-full text-[#D30B22] transition hover:bg-[#D30B22] hover:text-white"
-              >
-                ×
-              </button>
-            )}
-          </li>
-        ))}
-      </ul>
-
-      <div className="space-y-2 border-t border-black/10 pt-3">
-        <Row label="Количество курсов:" value={count} />
-        <Row label="Стоимость без скидки:" value={`${formatMoney(subtotal)} ${CURRENCY_LABEL}`} />
-        <Row label="Скидка:" value={`${percent}%`} accent={percent > 0} />
-        <Row label="Экономия:" value={`${formatMoney(savings)} ${CURRENCY_LABEL}`} accent={savings > 0} />
+      <div className="mt-4 space-y-2 border-t border-black/10 pt-3">
+        <Row label="Всего курсов:" value={count} testId="cart-count" />
+        <Row label="Общая стоимость без скидок:" value={`${formatMoney(subtotal)} ${CURRENCY_LABEL}`} testId="cart-subtotal" />
+        <Row label="Общая сумма скидок:" value={`${formatMoney(savings)} ${CURRENCY_LABEL}`} accent={savings > 0} testId="cart-savings" />
         <div className="border-t border-black/10 pt-2">
-          <Row label="Итого:" value={`${formatMoney(total)} ${CURRENCY_LABEL}`} strong accent />
+          <Row label="Итого к оплате:" value={`${formatMoney(total)} ${CURRENCY_LABEL}`} strong accent testId="cart-total" />
         </div>
       </div>
 
-      {hint && <p className="mt-3 text-[13px] text-black/60">{hint}</p>}
-
       <div className="mt-4 flex flex-wrap items-center gap-4 text-[14px]">
         <Link href="/#courses" className="font-medium text-[#D30B22] hover:underline">
-          {readOnly ? "Изменить выбор" : "← К списку курсов"}
+          ← К списку направлений
         </Link>
         {!readOnly && (
           <button type="button" data-testid="cart-clear" onClick={clear} className="font-medium text-black/60 hover:text-[#D30B22]">
-            Очистить список
+            Очистить корзину
           </button>
         )}
       </div>

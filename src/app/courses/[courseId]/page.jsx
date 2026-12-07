@@ -1,21 +1,21 @@
 import { notFound } from "next/navigation";
 import CourseDetails from "@/components/Courses/CourseDetails";
-import { COURSES, getCourseById } from "@/constants/coursesCatalog";
+import { DIRECTIONS, getDirectionById } from "@/constants/coursesCatalog";
 
-// Заранее строим страницы для всех курсов из каталога: /courses/python, /courses/java ...
+// Страницы направлений: /courses/python, /courses/java ...
 export function generateStaticParams() {
-  return COURSES.map((course) => ({ courseId: course.id }));
+  return DIRECTIONS.map((direction) => ({ courseId: direction.id }));
 }
 
 export async function generateMetadata({ params }) {
   const { courseId } = await params;
-  const course = getCourseById(courseId);
-  return { title: course ? `${course.title} — IT Nokady` : "Курс не найден — IT Nokady" };
+  const direction = getDirectionById(courseId);
+  return { title: direction ? `${direction.title} — IT Nokady` : "Направление не найдено — IT Nokady" };
 }
 
 export default async function CourseDetailsPage({ params }) {
   const { courseId } = await params;
-  const course = getCourseById(courseId);
-  if (!course) notFound();
-  return <CourseDetails course={course} />;
+  const direction = getDirectionById(courseId);
+  if (!direction) notFound();
+  return <CourseDetails direction={direction} />;
 }

@@ -6,7 +6,7 @@
 // из-за transform у родительских секций (анимации GSAP).
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { getCourseById } from "../../constants/coursesCatalog";
+import { getDirectionById } from "../../constants/coursesCatalog";
 import CourseEmblem from "./CourseEmblem";
 import "./courses-system.css";
 
@@ -21,7 +21,7 @@ export default function CourseLoadingOverlay({ courseId }) {
   }, [courseId]);
 
   if (!courseId || typeof document === "undefined") return null;
-  const course = getCourseById(courseId);
+  const course = getDirectionById(courseId);
 
   return createPortal(
     <div

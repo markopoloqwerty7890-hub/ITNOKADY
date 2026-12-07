@@ -4,12 +4,12 @@
 // Реестр эмблем: src/assets/course-emblems/emblems.jsx
 import { COURSE_EMBLEMS } from "../../assets/course-emblems/emblems";
 import { ORBIT_COURSES } from "../../constants/courses";
-import { getCourseById } from "../../constants/coursesCatalog";
+import { getDirectionById } from "../../constants/coursesCatalog";
 import { getAssetSrc } from "../../lib/asset-src";
 
 export default function CourseEmblem({ courseId, className = "" }) {
   const custom = COURSE_EMBLEMS[courseId];
-  const course = getCourseById(courseId);
+  const course = getDirectionById(courseId);
   const label = course?.title ?? "Курс";
 
   // 1) Эмблема — React-компонент (SVG-код, вставленный в emblems.jsx)

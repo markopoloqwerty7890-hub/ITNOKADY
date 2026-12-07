@@ -5,7 +5,7 @@
 // на /courses/<id>. Пока идёт загрузка, повторные нажатия блокируются.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getCourseById } from "../constants/coursesCatalog";
+import { getDirectionById } from "../constants/coursesCatalog";
 
 export const COURSE_LOADING_MS = 1000; // ← длительность экрана загрузки
 const UNLOCK_FALLBACK_MS = 10000; // если переход завис — снять блокировку
@@ -23,7 +23,7 @@ export function useCourseOpener() {
 
   const openCourse = useCallback(
     (courseId) => {
-      if (lockRef.current || !getCourseById(courseId)) return; // защита от повторных кликов
+      if (lockRef.current || !getDirectionById(courseId)) return; // защита от повторных кликов
       lockRef.current = true;
       setLoadingCourseId(courseId);
 

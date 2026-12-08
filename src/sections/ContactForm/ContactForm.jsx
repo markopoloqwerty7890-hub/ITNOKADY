@@ -7,7 +7,10 @@ import Button from "../../components/Button/Button";
 import { FOOTER_COURSE_LINKS } from "../../constants/navigation";
 import { useContactForm } from "../../hooks/useContactForm";
 
-export default function ContactForm() {
+export default function ContactForm({
+  robotExitSide,
+  robotClassName = "w-[180px] h-[200px] sm:w-[241px] sm:h-[268px] object-contain",
+} = {}) {
   const { values, updateField, handleSubmit, status } = useContactForm();
 
   return (
@@ -35,7 +38,8 @@ export default function ContactForm() {
             <RobotAnchor
               id="contact"
               pose="neutral"
-              className="w-[180px] h-[200px] sm:w-[241px] sm:h-[268px] object-contain"
+              exitSide={robotExitSide}
+              className={robotClassName}
             />
           </AnimatedSection>
 

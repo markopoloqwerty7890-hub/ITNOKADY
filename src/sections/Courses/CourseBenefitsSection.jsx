@@ -1,0 +1,72 @@
+import RobotAnchor from "../../components/Robot/RobotAnchor";
+import { COURSE_BENEFITS } from "../../constants/coursesCatalog";
+import { getAssetSrc } from "../../lib/asset-src";
+
+function BenefitCard({ benefit }) {
+  return (
+    <div className="flex min-h-[176px] w-full flex-col items-center justify-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-1 xl:w-[305px]">
+      <img
+        src={getAssetSrc(benefit.icon)}
+        alt=""
+        width={60}
+        height={60}
+        className="h-[60px] w-[60px] shrink-0"
+      />
+      <h3 className="w-full text-center text-[22px] font-medium leading-tight text-black xl:text-[24px]">
+        {benefit.title}
+      </h3>
+      <p className="max-w-[261px] text-center text-[17px] font-normal leading-[1.2] text-[#757575] xl:text-[20px]">
+        {benefit.description}
+      </p>
+    </div>
+  );
+}
+
+export default function CourseBenefitsSection() {
+  const leftBenefits = COURSE_BENEFITS.filter((item) => item.column === "left");
+  const rightBenefits = COURSE_BENEFITS.filter(
+    (item) => item.column === "right"
+  );
+  const centerBenefit = COURSE_BENEFITS.find(
+    (item) => item.column === "center"
+  );
+
+  return (
+    <section className="w-full bg-white">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12 xl:px-[80px] xl:pt-[53px] xl:pb-[64px]">
+        <div className="text-center">
+          <p className="text-[16px] font-medium uppercase text-[#d30b22] sm:text-[18px] xl:text-[20px]">
+            ВЫ ПОЛУЧИТЕ
+          </p>
+          <h2 className="mt-[10px] text-[28px] font-medium leading-tight text-black sm:text-[34px] xl:text-[40px]">
+            Что входит в обучение
+          </h2>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 items-start gap-8 md:grid-cols-2 xl:mt-[10px] xl:grid-cols-[305px_1fr_305px] xl:gap-8">
+          <div className="flex flex-col gap-6 xl:gap-[28px]">
+            {leftBenefits.map((benefit) => (
+              <BenefitCard key={benefit.id} benefit={benefit} />
+            ))}
+          </div>
+
+          <div className="order-last flex flex-col items-center gap-8 md:col-span-2 xl:order-none xl:col-span-1 xl:pt-[60px]">
+            <RobotAnchor
+              id="course-benefits"
+              pose="neutral"
+              exitSide="left"
+              className="h-[132px] w-[118px] sm:h-[186px] sm:w-[166px] xl:h-[273px] xl:w-[244px]"
+            />
+            {centerBenefit && <BenefitCard benefit={centerBenefit} />}
+          </div>
+
+          <div className="flex flex-col gap-6 xl:gap-[28px]">
+            {rightBenefits.map((benefit) => (
+              <BenefitCard key={benefit.id} benefit={benefit} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

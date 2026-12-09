@@ -20,8 +20,15 @@ npm run dev
 
 ## Переменные окружения
 
-Создайте `.env.local`:
+Заявки уходят письмом через Яндекс Почту. Настройки лежат в `.env` (файл не коммитится):
 
 ```env
-NEXT_PUBLIC_API_URL=https://example.com/api
+YANDEX_USER=ваш@yandex.ru
+YANDEX_APP_PASSWORD=пароль_приложения
+YANDEX_SMTP_HOST=smtp.yandex.ru
+YANDEX_SMTP_PORT=465
+MAIL_TO=manager.itea@gmail.com,iteahr.manager@gmail.com
+MAIL_FROM_NAME=IT Nokady
 ```
+
+`YANDEX_APP_PASSWORD` — пароль приложения Яндекс ID, не пароль от аккаунта. После изменения `.env` перезапустите `npm run dev`.

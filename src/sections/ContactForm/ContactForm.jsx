@@ -8,7 +8,7 @@ import { FOOTER_COURSE_LINKS } from "../../constants/navigation";
 import { useContactForm } from "../../hooks/useContactForm";
 
 export default function ContactForm() {
-  const { values, updateField, handleSubmit, status } = useContactForm();
+  const { values, updateField, handleSubmit, status, errorMessage } = useContactForm();
 
   return (
     <section
@@ -94,7 +94,7 @@ export default function ContactForm() {
               )}
               {status === "error" && (
                 <p className="mt-[22px] text-center text-[18px] font-medium text-[#D30B22]">
-                  Не удалось отправить заявку. Попробуйте еще раз.
+                  {errorMessage || "Не удалось отправить заявку. Попробуйте еще раз."}
                 </p>
               )}
               {status === "idle" && (

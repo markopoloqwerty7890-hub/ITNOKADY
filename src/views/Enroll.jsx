@@ -52,8 +52,9 @@ export default function Enroll({
       setStatus("success");
       setFormData({ name: "", phone: "" });
       clear();
-    } catch {
+    } catch (submitError) {
       setStatus("error");
+      setError(submitError instanceof Error ? submitError.message : "Не удалось отправить заявку. Попробуйте ещё раз.");
     }
   };
 
@@ -113,7 +114,7 @@ export default function Enroll({
 
               <div>
                 <CourseCartSummary className="mb-2" />
-                {error && (
+                {error && status !== "error" && (
                   <p className="mt-2 text-sm text-red-600" role="alert">
                     {error}
                   </p>
@@ -135,7 +136,7 @@ export default function Enroll({
               )}
               {status === "error" && (
                 <p className="text-center text-sm text-red-600" role="alert">
-                  Не удалось отправить заявку. Попробуйте ещё раз.
+                  {error || "Не удалось отправить заявку. Попробуйте ещё раз."}
                 </p>
               )}
             </form>

@@ -4,6 +4,7 @@ const INITIAL_STATE = { name: "", phone: "", course: "" };
 export function useContactForm() {
     const [values, setValues] = useState(INITIAL_STATE);
     const [status, setStatus] = useState("idle");
+    const [errorMessage, setErrorMessage] = useState("");
     const updateField = (field, value) => {
         setValues((prev) => ({ ...prev, [field]: value }));
     };
@@ -11,17 +12,17 @@ export function useContactForm() {
         event.preventDefault();
         if (!values.name.trim() || !values.phone.trim())
             return;
+        setErrorMessage("");
         setStatus("submitting");
         try {
-            // Backend пока не подключён — запрос уйдёт на NEXT_PUBLIC_API_URL,
-            // как только появится реальный эндпоинт /applications.
             await submitApplication(values);
             setStatus("success");
             setValues(INITIAL_STATE);
         }
-        catch {
+        catch (error) {
             setStatus("error");
+            setErrorMessage(error instanceof Error ? error.message : "Не удалось отправить заявку. Попробуйте еще раз.");
         }
     };
-    return { values, updateField, handleSubmit, status };
+    return { values, updateField, handleSubmit, status, errorMessage };
 }

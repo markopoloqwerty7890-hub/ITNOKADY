@@ -1,0 +1,11 @@
+--- a/src/views/Contacts.jsx
++++ b/src/views/Contacts.jsx
+@@ -85,7 +85,7 @@
+           )}
+ 
+           <Link
+-            to={ctaHref}
++            href={ctaHref}
+             className="mt-12 inline-flex h-[91px] w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[20px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl lg:mt-auto"
+           >
+             <span>{ctaText}</span>

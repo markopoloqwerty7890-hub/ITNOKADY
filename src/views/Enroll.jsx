@@ -1,30 +1,26 @@
 "use client";
-
 import { useState } from "react";
 import robotImg from "../assets/Robot.png";
 import { getAssetSrc } from "../lib/asset-src";
-
-const DEFAULT_COURSES = [
-  { value: "frontend", label: "Frontend" },
-  { value: "python", label: "Python" },
-  { value: "ux", label: "UI/UX Design" },
-];
+import { submitApplication } from "../api/applications";
+import { useCourseCart } from "../hooks/useCourseCart";
+import { buildEnrollPayload } from "../lib/courseEnrollment";
+import CourseCartSummary from "../components/Courses/CourseCartSummary";
 
 export default function Enroll({
   eyebrow = "ЗАПИСАТЬСЯ НА КУРС",
   title = "Оставить заявку",
   subtext = "Мы свяжемся с вами в ближайшее время!",
-  courses = DEFAULT_COURSES,
   buttonText = "Отправить заявку",
   robotImage = robotImg,
   showRobot = true,
-  onSubmit,
+  onSubmit, // необязательно: свой обработчик вместо стандартной отправки
 }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    course: "",
-  });
+  const { pricing, clear } = useCourseCart();
+  const [error, setError] = useState("");
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [formData, setFormData] = useState({ name: "", phone: "" });
+
   const resolvedRobotImage = getAssetSrc(robotImage);
 
   const handleChange = (e) => {
@@ -32,10 +28,33 @@ export default function Enroll({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (onSubmit) {
-      onSubmit(formData);
+    if (status === "submitting") return;
+
+    if (pricing.count === 0) {
+      setError("Сначала выберите хотя бы один курс.");
+      return;
+    }
+    setError("");
+
+    // имя, телефон + направления, курсы, скидки, суммы (см. src/lib/courseEnrollment.js)
+    const payload = buildEnrollPayload(pricing, {
+      name: formData.name.trim(),
+      phone: formData.phone.trim(),
+    });
+
+    setStatus("submitting");
+    try {
+      // Используем уже существующую отправку заявок (src/api/applications.js)
+      if (onSubmit) await onSubmit(payload);
+      else await submitApplication(payload);
+      setStatus("success");
+      setFormData({ name: "", phone: "" });
+      clear();
+    } catch (submitError) {
+      setStatus("error");
+      setError(submitError instanceof Error ? submitError.message : "Не удалось отправить заявку. Попробуйте ещё раз.");
     }
   };
 
@@ -76,7 +95,7 @@ export default function Enroll({
                   placeholder="Ваше имя"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3.5 bg-white border border-gray-300 rounded-lg text-black placeholder-gray-400 focus:outline-none focus:border-[#E31B23] transition"
+                  className="h-[65px] w-full rounded-[5px] border border-[rgba(117,117,117,0.4)] bg-white px-[10px] text-[20px] text-black placeholder-[rgba(0,0,0,0.6)] transition focus:border-[#D30B22] focus:outline-none"
                   required
                 />
               </div>
@@ -88,46 +107,42 @@ export default function Enroll({
                   placeholder="Телефон"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 py-3.5 bg-white border border-gray-300 rounded-lg text-black placeholder-gray-400 focus:outline-none focus:border-[#E31B23] transition"
+                  className="h-[65px] w-full rounded-[5px] border border-[rgba(117,117,117,0.4)] bg-white px-[10px] text-[20px] text-black placeholder-[rgba(0,0,0,0.6)] transition focus:border-[#D30B22] focus:outline-none"
                   required
                 />
               </div>
 
               <div>
-                <select
-                  name="course"
-                  value={formData.course}
-                  onChange={handleChange}
-                  className={`w-full px-4 py-3.5 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#E31B23] transition ${
-                    formData.course ? "text-black" : "text-gray-400"
-                  }`}
-                  required
-                >
-                  <option value="" disabled>
-                    Выберите курс
-                  </option>
-                  {courses.map((c) => (
-                    <option
-                      key={typeof c === "string" ? c : c.value}
-                      value={typeof c === "string" ? c : c.value}
-                      className="text-black"
-                    >
-                      {typeof c === "string" ? c : c.label}
-                    </option>
-                  ))}
-                </select>
+                <CourseCartSummary className="mb-2" />
+                {error && status !== "error" && (
+                  <p className="mt-2 text-sm text-red-600" role="alert">
+                    {error}
+                  </p>
+                )}
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#E31B23] text-white font-medium py-3.5 rounded-lg hover:bg-red-700 transition shadow-md mt-2 active:scale-[0.99]"
+                disabled={status === "submitting"}
+                className="w-full disabled:cursor-wait disabled:opacity-60 bg-[#E31B23] text-white font-medium py-3.5 rounded-lg hover:bg-red-700 transition shadow-md mt-2 active:scale-[0.99]"
               >
-                {buttonText}
+                {status === "submitting" ? "Отправка..." : buttonText}
               </button>
+
+              {status === "success" && (
+                <p className="text-center text-sm font-medium text-green-700" role="status">
+                  Заявка отправлена! Мы свяжемся с вами в ближайшее время.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="text-center text-sm text-red-600" role="alert">
+                  {error || "Не удалось отправить заявку. Попробуйте ещё раз."}
+                </p>
+              )}
             </form>
 
             {subtext && (
-              <p className="text-center text-black text-sm font-medium mt-4">
+              <p className="mt-[45px] text-center text-[18px] font-medium text-black">
                 {subtext}
               </p>
             )}

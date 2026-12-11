@@ -63,7 +63,7 @@ export default function Footer({
   };
 
   return (
-    <footer className="w-full bg-black text-gray-300 py-10 px-8">
+    <footer className="w-full bg-black text-gray-300 py-10 px-6 md:px-16">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 items-start">
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">

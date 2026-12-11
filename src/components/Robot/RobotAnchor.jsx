@@ -12,21 +12,34 @@ import {
 
 const easeMove = gsap.parseEase("sine.inOut");
 
-export default function RobotAnchor({ id, pose, className = "", mode = "fly" }) {
+export default function RobotAnchor({
+    id,
+    pose,
+    className = "",
+    mode = "fly",
+    exitSide,
+}) {
     const markerRef = useRef(null);
     const localRef = useRef(null);
-    const { registerAnchor, unregisterAnchor, isDesktop } = useRobotAnchor();
+    const {
+        registerAnchor,
+        unregisterAnchor,
+        isDesktop,
+        mode: providerMode,
+    } = useRobotAnchor();
+    const isFixedProvider = providerMode === "fixed";
+
     useEffect(() => {
-        if (!isDesktop || mode !== "fly") {
+        if ((!isDesktop && !isFixedProvider) || mode !== "fly") {
             return;
         }
         const el = markerRef.current;
         if (!el) {
             return;
         }
-        registerAnchor(id, el, pose);
+        registerAnchor(id, el, pose, { exitSide });
         return () => unregisterAnchor(id);
-    }, [id, pose, mode, isDesktop, registerAnchor, unregisterAnchor]);
+    }, [id, pose, mode, exitSide, isDesktop, isFixedProvider, registerAnchor, unregisterAnchor]);
     useEffect(() => {
         if (!isDesktop || mode !== "local") {
             return;
@@ -94,7 +107,7 @@ export default function RobotAnchor({ id, pose, className = "", mode = "fly" }) 
           </div>
         );
     }
-    if (!isDesktop) {
+    if (!isDesktop && !isFixedProvider) {
         return <Robot className={className} />;
     }
     return <div ref={markerRef} className={`invisible ${className}`} aria-hidden="true" />;

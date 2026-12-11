@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="chat_bubble">
+<mask id="mask0_0_107" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="60" height="60">
+<rect id="Bounding box" width="60" height="60" fill="#D30B22"/>
+</mask>
+<g mask="url(#mask0_0_107)">
+<path id="chat_bubble_2" d="M5 55V10C5 8.625 5.48958 7.44792 6.46875 6.46875C7.44792 5.48958 8.625 5 10 5H50C51.375 5 52.5521 5.48958 53.5312 6.46875C54.5104 7.44792 55 8.625 55 10V40C55 41.375 54.5104 42.5521 53.5312 43.5312C52.5521 44.5104 51.375 45 50 45H15L5 55ZM12.875 40H50V10H10V42.8125L12.875 40Z" fill="#D30B22"/>
+</g>
+</g>
+</svg>

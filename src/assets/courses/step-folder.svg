@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="folder">
+<mask id="mask0_0_203" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="70" height="70">
+<rect id="Bounding box" width="70" height="70" fill="#D30B22"/>
+</mask>
+<g mask="url(#mask0_0_203)">
+<path id="folder_2" d="M11.6667 58.3333C10.0625 58.3333 8.68924 57.7622 7.54688 56.6198C6.40451 55.4774 5.83333 54.1042 5.83333 52.5V17.5C5.83333 15.8958 6.40451 14.5226 7.54688 13.3802C8.68924 12.2378 10.0625 11.6667 11.6667 11.6667H29.1667L35 17.5H58.3333C59.9375 17.5 61.3108 18.0712 62.4531 19.2135C63.5955 20.3559 64.1667 21.7292 64.1667 23.3333V52.5C64.1667 54.1042 63.5955 55.4774 62.4531 56.6198C61.3108 57.7622 59.9375 58.3333 58.3333 58.3333H11.6667ZM11.6667 52.5H58.3333V23.3333H32.5937L26.7604 17.5H11.6667V52.5Z" fill="#D30B22"/>
+</g>
+</g>
+</svg>

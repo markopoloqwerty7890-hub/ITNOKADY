@@ -18,6 +18,13 @@ import "./courses-system.css";
 const TAB_FULL = "full";
 const TAB_CUSTOM = "custom";
 
+const TAB_BASE =
+  "flex h-full items-center justify-center rounded-[16px] px-2 text-center text-[15px] font-medium leading-tight select-none transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D30B22]/40 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[16px]";
+const TAB_ACTIVE =
+  "border border-[#B30A1E] bg-[#D30B22] text-white shadow-[0_6px_14px_-4px_rgba(211,11,34,0.5),0_2px_4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] hover:shadow-[0_10px_20px_-6px_rgba(211,11,34,0.55),0_3px_6px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] active:shadow-[0_2px_4px_-1px_rgba(211,11,34,0.4),inset_0_2px_4px_rgba(0,0,0,0.2)]";
+const TAB_INACTIVE =
+  "border border-[#D30B22]/35 bg-white text-[#D30B22] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_3px_6px_-2px_rgba(0,0,0,0.08),inset_0_-2px_0_rgba(211,11,34,0.06)] hover:border-[#D30B22]/60 hover:bg-[#FFF7F8] hover:shadow-[0_6px_12px_-4px_rgba(0,0,0,0.14),0_2px_3px_rgba(0,0,0,0.06),inset_0_-2px_0_rgba(211,11,34,0.08)] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.12)]";
+
 function CheckCircle({ checked }) {
   return (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -94,14 +101,14 @@ export default function CourseDetails({ direction }) {
           <Robot className="mb-6 h-[176px] w-[160px] shrink-0" />
 
           <div className="w-full overflow-hidden rounded-[30px] border border-[#D30B22] bg-white">
-            <div role="tablist" className="grid h-[66px] grid-cols-2">
+            <div role="tablist" className="grid h-[66px] grid-cols-2 gap-2 border-b border-[#D30B22]/15 p-2">
               <button
                 type="button"
                 role="tab"
                 aria-selected={tab === TAB_FULL}
                 data-testid="tab-full"
                 onClick={() => setTabOverride(TAB_FULL)}
-                className={`rounded-br-[30px] text-[16px] font-medium transition-colors ${tab === TAB_FULL ? "bg-[#D30B22] text-white" : "border-b border-r border-[#D30B22] bg-white text-[#D30B22]"}`}
+                className={`${TAB_BASE} ${tab === TAB_FULL ? TAB_ACTIVE : TAB_INACTIVE}`}
               >
                 Полный пакет
               </button>
@@ -111,7 +118,7 @@ export default function CourseDetails({ direction }) {
                 aria-selected={tab === TAB_CUSTOM}
                 data-testid="tab-custom"
                 onClick={() => setTabOverride(TAB_CUSTOM)}
-                className={`rounded-bl-[30px] text-[16px] font-medium transition-colors ${tab === TAB_CUSTOM ? "bg-[#D30B22] text-white" : "border-b border-l border-[#D30B22] bg-white text-[#D30B22]"}`}
+                className={`${TAB_BASE} ${tab === TAB_CUSTOM ? TAB_ACTIVE : TAB_INACTIVE}`}
               >
                 Подобрать курсы
               </button>

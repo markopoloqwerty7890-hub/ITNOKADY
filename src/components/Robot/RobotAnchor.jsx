@@ -27,6 +27,7 @@ export default function RobotAnchor({
         unregisterAnchor,
         isDesktop,
         mode: providerMode,
+        robotVariant,
     } = useRobotAnchor();
     const isFixedProvider = providerMode === "fixed";
 
@@ -105,12 +106,12 @@ export default function RobotAnchor({
     if (mode === "local") {
         return (
           <div ref={localRef} className={className}>
-            <Robot className="h-full w-full" />
+            <Robot className="h-full w-full" variant={robotVariant} />
           </div>
         );
     }
     if (!isDesktop && !isFixedProvider) {
-        return <Robot className={className} />;
+        return <Robot className={className} variant={robotVariant} />;
     }
     return <div ref={markerRef} className={`invisible ${className}`} aria-hidden="true" />;
 }

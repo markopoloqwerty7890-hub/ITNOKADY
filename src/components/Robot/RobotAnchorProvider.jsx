@@ -42,7 +42,7 @@ function getOffscreenCenterX(side, width) {
     return (typeof window !== "undefined" ? window.innerWidth : 1440) + margin;
 }
 
-export function RobotAnchorProvider({ children, mode = "default" }) {
+export function RobotAnchorProvider({ children, mode = "default", robotVariant = "default" }) {
     const isFixedMode = mode === "fixed";
     const containerRef = useRef(null);
     const robotRef = useRef(null);
@@ -610,6 +610,7 @@ export function RobotAnchorProvider({ children, mode = "default" }) {
             unregisterAnchor,
             isDesktop,
             mode: isFixedMode ? "fixed" : "default",
+            robotVariant,
         }}
       >
         <div ref={containerRef} className="relative overflow-x-clip">
@@ -624,7 +625,7 @@ export function RobotAnchorProvider({ children, mode = "default" }) {
             style={{ width: BASE_WIDTH, height: BASE_HEIGHT }}
             aria-hidden="true"
           >
-            <Robot className="h-full w-full drop-shadow-md" />
+            <Robot className="h-full w-full drop-shadow-md" variant={robotVariant} />
           </div>
         </div>
       </RobotAnchorContext.Provider>

@@ -18,8 +18,10 @@ const DEFAULT_NAV_LINKS = [
   { name: "Для взрослых", href: "/adults" },
 ];
 
-function getNavLinkClassName(isActive) {
-  const borderClassName = isActive ? "border-[#D11725]" : "border-transparent";
+function getNavLinkClassName(isActive, isKidsPage = false) {
+  const borderClassName = isActive
+    ? isKidsPage ? "border-[#0897b9]" : "border-[#D11725]"
+    : "border-transparent";
   return `block whitespace-nowrap rounded-[10px] border px-[9px] py-[9px] text-[16px] font-normal leading-[19px] transition-colors hover:text-[#D30B22] ${borderClassName}`;
 }
 
@@ -37,12 +39,29 @@ export default function Navbar({
   const pathname = usePathname();
   const resolvedLogoSrc = getAssetSrc(logoSrc);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [soonNotice, setSoonNotice] = useState(false);
+  const isKidsPage = pathname === "/kids" || pathname.startsWith("/kids/");
+
+  const showSoonNotice = () => {
+    setSoonNotice(true);
+    window.setTimeout(() => setSoonNotice(false), 2200);
+  };
 
   const isCurrentPage = (href) => {
+    if (isKidsPage) return href === "/kids";
     if (href === "/") {
       return pathname === "/" || pathname === "/home";
     }
     return href === pathname;
+  };
+
+  const kidsAwareLink = (link, mobile = false) => {
+    const active = isCurrentPage(link.href);
+    const className = `${getNavLinkClassName(active, isKidsPage)} ${active && isKidsPage ? "text-[#0897b9]" : ""} ${mobile ? "w-full" : ""}`;
+    if (isKidsPage && link.href !== "/" && link.href !== "/kids") {
+      return <button key={link.name} type="button" className={`${className} bg-transparent text-left`} onClick={showSoonNotice}>{link.name}</button>;
+    }
+    return <Link key={link.name} href={link.href} aria-current={active ? "page" : undefined} className={className} onClick={mobile ? handleMenuLinkClick : undefined}>{link.name}</Link>;
   };
 
   const closeMenu = () => {
@@ -91,40 +110,30 @@ export default function Navbar({
   }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white text-black shadow-md transition-all">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-16">
-        <Link href={brandHref} className="flex items-center gap-2.5" onClick={handleMenuLinkClick}>
-          {resolvedLogoSrc && (
+    <header className={isKidsPage ? "kids-navbar relative sticky top-0 z-50 w-full bg-white px-5 pt-[13px] pb-0 text-black shadow-none transition-all" : "sticky top-0 z-50 w-full bg-white text-black shadow-md transition-all"}>
+      <div className={isKidsPage ? "kids-navbar-content mx-auto flex items-center justify-between border-b border-gray-300 pb-[13px]" : "mx-auto flex max-w-7xl items-center justify-between px-6 py-4 sm:px-8 lg:px-16"}>
+        <Link href={brandHref} className={isKidsPage ? "kids-navbar-logo flex items-center" : "flex items-center gap-2.5"} onClick={handleMenuLinkClick}>
+          {isKidsPage ? <img src="/images/kids/figma-assets/brand-logo.svg" alt={`${brandName} Logo`} className="kids-navbar-logo-image object-contain" /> : resolvedLogoSrc && (
             <img
               src={resolvedLogoSrc}
               alt={`${brandName} Logo`}
               className="h-8 w-8 shrink-0 object-contain sm:h-10 sm:w-10"
             />
           )}
-          <span className="truncate whitespace-nowrap text-[18px] font-bold leading-none tracking-tight sm:text-[28px]">
+          {!isKidsPage && <span className="truncate whitespace-nowrap text-[18px] font-bold leading-none tracking-tight sm:text-[28px]">
             {brandName}
-          </span>
+          </span>}
         </Link>
 
         <nav className="hidden shrink-0 items-center min-[1180px]:flex" aria-label="Основная навигация">
           <ul className="flex items-center gap-[23px]">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <Link
-                  href={link.href}
-                  aria-current={isCurrentPage(link.href) ? "page" : undefined}
-                  className={getNavLinkClassName(isCurrentPage(link.href))}
-                >
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+            {navLinks.map((link) => <li key={link.name}>{kidsAwareLink(link)}</li>)}
           </ul>
         </nav>
 
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
           {contactText && (
-            <Link
+            isKidsPage ? <button type="button" onClick={showSoonNotice} className={`hidden min-[1180px]:inline-block bg-transparent ${getNavLinkClassName(false)}`}>{contactText}</button> : <Link
               href={contactHref}
               aria-current={isCurrentPage(contactHref) ? "page" : undefined}
               className={`hidden min-[1180px]:inline-block ${getNavLinkClassName(isCurrentPage(contactHref))}`}
@@ -134,7 +143,7 @@ export default function Navbar({
           )}
 
           <Link
-            href={ctaHref}
+            href={isKidsPage ? "/kids/enroll" : ctaHref}
             onClick={onCtaClick}
             className="hidden h-[49px] shrink-0 items-center justify-center rounded-[5px] border border-transparent bg-[#D30B22] px-2.5 text-[16px] font-normal leading-[19px] text-white transition-colors hover:bg-[#bd091e] min-[1180px]:inline-flex min-[1180px]:w-[172px]"
           >
@@ -171,34 +180,23 @@ export default function Navbar({
         className="border-t border-black/10 bg-white min-[1180px]:hidden"
       >
         <ul className="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4 sm:px-8">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <Link
-                href={link.href}
-                aria-current={isCurrentPage(link.href) ? "page" : undefined}
-                className={getNavLinkClassName(isCurrentPage(link.href))}
-                onClick={handleMenuLinkClick}
-              >
-                {link.name}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((link) => <li key={link.name}>{kidsAwareLink(link, true)}</li>)}
           {contactText && (
             <li>
-              <Link
+              {isKidsPage ? <button type="button" onClick={showSoonNotice} className={`w-full bg-transparent text-left ${getNavLinkClassName(false)}`}>{contactText}</button> : <Link
                 href={contactHref}
                 aria-current={isCurrentPage(contactHref) ? "page" : undefined}
                 className={getNavLinkClassName(isCurrentPage(contactHref))}
                 onClick={handleMenuLinkClick}
               >
                 {contactText}
-              </Link>
+              </Link>}
             </li>
           )}
           {ctaText && (
             <li className="pt-2">
               <Link
-                href={ctaHref}
+                href={isKidsPage ? "/kids/enroll" : ctaHref}
                 onClick={handleMobileCtaClick}
                 className="inline-flex h-[49px] w-full items-center justify-center rounded-[5px] bg-[#D30B22] px-2.5 text-[16px] font-normal leading-[19px] text-white transition-colors hover:bg-[#bd091e]"
               >
@@ -208,6 +206,7 @@ export default function Navbar({
           )}
         </ul>
       </nav>
+      {isKidsPage && soonNotice && <div role="status" className="kids-soon-toast">Скоро будет</div>}
     </header>
   );
 }

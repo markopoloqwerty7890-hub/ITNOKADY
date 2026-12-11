@@ -124,8 +124,15 @@ function useRobotBlink() {
   return isBlinking;
 }
 
-export default function Robot({ className = "" }) {
+export default function Robot({ className = "", variant = "default" }) {
   const isBlinking = useRobotBlink();
+  if (variant === "kids") {
+    return (
+      <div role="img" aria-label={ROBOT_LABEL} className={`relative ${className}`}>
+        <img src="/images/kids/figma-assets/robot-main.svg" alt="" className="h-full w-full object-contain" />
+      </div>
+    );
+  }
   return (
     <div
       role="img"

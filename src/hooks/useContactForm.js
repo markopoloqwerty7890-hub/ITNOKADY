@@ -2,8 +2,8 @@ import { useState } from "react";
 import { submitApplication } from "../api/applications";
 import { formatTurkmenPhone, getTurkmenPhoneError } from "../lib/turkmen-phone";
 const INITIAL_STATE = { name: "", phone: "", course: "" };
-export function useContactForm() {
-    const [values, setValues] = useState(INITIAL_STATE);
+export function useContactForm(initialValues = INITIAL_STATE) {
+    const [values, setValues] = useState(() => ({ ...INITIAL_STATE, ...initialValues }));
     const [status, setStatus] = useState("idle");
     const [errorMessage, setErrorMessage] = useState("");
     const [phoneError, setPhoneError] = useState("");

@@ -1,6 +1,7 @@
 import { Roboto } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WebBackground from "@/components/WebBackground";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -19,7 +20,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ru">
       <body className={`${roboto.variable} font-['Roboto'] antialiased`}>
-        <div className="flex min-h-screen flex-col">
+        <WebBackground />
+        <div className="relative z-10 flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-grow">{children}</main>
           <Footer />

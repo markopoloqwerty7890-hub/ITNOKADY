@@ -32,7 +32,7 @@ export default function CourseBenefitsSection() {
   );
 
   return (
-    <section className="w-full bg-white px-6 py-14 sm:px-8 lg:px-16">
+    <section className="w-full px-6 py-14 sm:px-8 lg:px-16">
       <div className="mx-auto max-w-7xl xl:pt-[53px] xl:pb-[64px]">
         <div className="text-center">
           <p className="text-[16px] font-medium uppercase text-[#d30b22] sm:text-[18px] xl:text-[20px]">

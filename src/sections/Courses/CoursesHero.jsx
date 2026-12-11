@@ -4,7 +4,7 @@ import { getAssetSrc } from "../../lib/asset-src";
 
 export default function CoursesHero() {
   return (
-    <section className="w-full bg-white px-6 pt-10 pb-16 sm:px-8 lg:px-16">
+    <section className="w-full px-6 pt-10 pb-16 sm:px-8 lg:px-16">
       <div className="mx-auto max-w-7xl xl:pt-[114px] xl:pb-[67px]">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row md:items-center lg:gap-8">
           <div className="w-full max-w-[730px]">

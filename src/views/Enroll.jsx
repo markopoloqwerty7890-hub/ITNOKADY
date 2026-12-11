@@ -70,7 +70,7 @@ export default function Enroll({
   };
 
   return (
-    <div className="w-full bg-white font-['Roboto'] min-h-[calc(100vh-140px)] flex flex-col justify-start py-16 sm:py-24 md:py-32">
+    <div className="w-full font-['Roboto'] min-h-[calc(100vh-140px)] flex flex-col justify-start py-16 sm:py-24 md:py-32">
       <div className="w-full px-6 sm:px-12 md:px-20 max-w-7xl mx-auto">
         <div className="text-center mb-12">
           {eyebrow && (

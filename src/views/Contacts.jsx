@@ -62,7 +62,7 @@ export default function Contacts({
   const resolvedRobotImage = getAssetSrc(robotImage);
 
   return (
-    <div className="w-full bg-white font-['Roboto']">
+    <div className="w-full font-['Roboto']">
       
       {/* Hero Section */}
       <section className="w-full px-6 pt-16 pb-20 sm:px-8 lg:px-16 lg:pt-[129px] lg:pb-[105px]">
@@ -104,7 +104,7 @@ export default function Contacts({
       </section>
 
       {/* Cards & Mascot Section */}
-      <section className="w-full bg-white px-6 pb-24 pt-12 sm:px-8 lg:px-[46px] lg:pt-[39px]">
+      <section className="w-full px-6 pb-24 pt-12 sm:px-8 lg:px-[46px] lg:pt-[39px]">
         <h2 className="mb-[83px] text-center text-[36px] font-medium leading-normal text-black">Контакты</h2>
         
         <div className="mx-auto mb-16 grid w-full max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

@@ -9,7 +9,7 @@ import ContactForm from "../sections/ContactForm/ContactForm";
 
 export default function Courses() {
   return (
-    <div className="w-full bg-white">
+    <div className="w-full">
       <CoursesHero />
       <CoursesCatalogSection />
       <CourseBenefitsSection />

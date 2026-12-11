@@ -53,8 +53,8 @@ export default function CourseDetail({ course }) {
   };
 
   return (
-    <section className="w-full bg-white">
-      <div className="mx-auto max-w-[1440px] px-5 pt-8 pb-20 sm:px-8 lg:px-12 xl:px-[80px] xl:pt-[63px] xl:pb-[90px]">
+    <section className="w-full bg-white max-w-7xl px-6 pt-8 pb-20 sm:px-8 lg:px-16">
+      <div className="mx-auto xl:pt-[63px] xl:pb-[90px]">
         <div className="mb-6 lg:mb-0">
           <Link
             href="/courses"

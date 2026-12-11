@@ -36,7 +36,7 @@ export default function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white text-black shadow-md px-6 md:px-16 py-4 transition-all">
+    <header className="sticky top-0 z-50 w-full bg-white text-black shadow-md px-6 sm:px-8 lg:px-16 py-4 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href={brandHref} className="flex items-center gap-2.5">
           {resolvedLogoSrc && (

@@ -63,8 +63,8 @@ export default function CourseDetails({ direction }) {
   const canEnroll = cart.pricing.count > 0;
 
   return (
-    <section className="w-full px-6 py-10 sm:px-8 lg:px-12 lg:py-16" data-testid="course-details" data-course-id={direction.id}>
-      <div className="mx-auto grid w-full max-w-[1098px] grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12">
+    <section className="w-full py-10 px-6 sm:px-8 lg:px-16 lg:py-16" data-testid="course-details" data-course-id={direction.id}>
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12">
         {/* ───────── ЛЕВАЯ ЧАСТЬ ───────── */}
         <div className="flex flex-col">
           <Link href="/#courses" className="mb-6 text-[15px] font-medium text-[#D30B22] hover:underline">

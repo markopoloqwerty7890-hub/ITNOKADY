@@ -9,12 +9,14 @@ export default function Hero({
   badge = "Международная IT-академия",
   title = (
     <>
-      СВЯЖИТЕСЬ<br />С НАМИ
+      СВЯЖИТЕСЬ
+      <br />С НАМИ
     </>
   ),
   description = (
     <>
-      Мы всегда рады ответить на ваши<br />
+      Мы всегда рады ответить на ваши
+      <br />
       вопросы и помочь с выбором курса.
     </>
   ),
@@ -22,32 +24,39 @@ export default function Hero({
   buttonLink = "/enroll",
   icon = arrowIcon,
   rightContent = null,
-  titleClassName = "max-w-[397px]",
+  titleClassName = "",
 }) {
   const resolvedIcon = getAssetSrc(icon);
 
   return (
-    <section id="hero" className="w-full px-6 pt-16 pb-20 sm:px-8 lg:px-12 lg:pt-[129px] lg:pb-[105px]">
+    <section
+      id="hero"
+      className="w-full  pt-16 pb-20 px-6 sm:px-8 lg:px-16 lg:pt-[129px] lg:pb-[105px]"
+    >
       <AnimatedSection
-        className="mx-auto grid w-full max-w-[1098px] grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_537px] lg:gap-0"
+        className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-5 lg:gap-4"
         stagger={0.15}
       >
-        <div className="flex w-full flex-col lg:min-h-[501px]">
-          {badge && (
-            <span className="mb-5 block text-[18px] font-medium uppercase leading-normal text-black">
-              {badge}
-            </span>
-          )}
+        <div className="order-1 lg:order-none lg:col-span-3 w-full flex flex-col justify-between h-full">
+          <div className="flex w-full flex-col">
+            {badge && (
+              <span className="mb-5 block text-[18px] font-medium uppercase leading-normal text-black">
+                {badge}
+              </span>
+            )}
 
-          <h1 className={`${titleClassName} mb-[30px] text-[46px] font-bold leading-[1.17] text-[#D10C1E]`}>
-            {title}
-          </h1>
+            <h1
+              className={`${titleClassName} mb-[30px] text-[46px] font-bold leading-[1.17] text-[#D10C1E]`}
+            >
+              {title}
+            </h1>
 
-          {description && (
-            <p className="mb-0 max-w-[397px] text-[18px] font-medium leading-[1.28] text-black">
-              {description}
-            </p>
-          )}
+            {description && (
+              <p className="mb-0 text-[18px] font-medium leading-[1.28] text-black">
+                {description}
+              </p>
+            )}
+          </div>
 
           <Link
             href={buttonLink}
@@ -67,7 +76,7 @@ export default function Hero({
         {rightContent ? (
           rightContent
         ) : (
-          <div className="h-[461px] w-full max-w-[537px] bg-[#D9D9D9] lg:justify-self-end"></div>
+          <div className="lg:col-span-2 w-full h-[461px] bg-[#D9D9D9] lg:justify-self-end"></div>
         )}
       </AnimatedSection>
     </section>

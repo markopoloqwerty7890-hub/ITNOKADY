@@ -14,7 +14,7 @@ export default function WhyUs() {
     const [highlightedFeature, ...remainingFeatures] = FEATURES;
     const HighlightIcon = highlightedFeature.icon;
 
-    return (<section id="why-us" className="container-page pt-8 pb-20">
+    return (<section id="why-us" className="container-page pt-8 pb-20 px-6 sm:px-8 lg:px-16">
       <SectionTitle
         eyebrow="Почему мы?"
         title="Почему выбирают нас"
@@ -24,7 +24,7 @@ export default function WhyUs() {
         titleClassName="text-[36px] font-medium leading-normal text-black"
       />
 
-      <div className="mx-auto grid w-full max-w-[1048px] grid-cols-1 items-end gap-10 min-[900px]:grid-cols-[minmax(0,430px)_minmax(0,412px)] min-[900px]:gap-12 min-[1024px]:gap-[105px]">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-end gap-10 min-[900px]:grid-cols-[minmax(0,430px)_minmax(0,412px)] min-[900px]:gap-12 min-[1024px]:gap-[105px]">
         <div
           role="img"
           aria-label="Место для фотографии класса"
@@ -51,7 +51,7 @@ export default function WhyUs() {
       </div>
 
       {remainingFeatures.length > 0 && (
-        <AnimatedSection className="mx-auto mt-20 grid w-full max-w-[1048px] grid-cols-1 gap-4 sm:grid-cols-3" stagger={0.1}>
+        <AnimatedSection className="mx-auto mt-20 grid w-full max-w-7xl grid-cols-1 gap-4 sm:grid-cols-3" stagger={0.1}>
           {remainingFeatures.map((feature) => (
             <FeatureCard key={feature.label} icon={feature.icon} label={feature.label} />
           ))}

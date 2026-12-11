@@ -65,8 +65,8 @@ export default function Contacts({
     <div className="w-full bg-white font-['Roboto']">
       
       {/* Hero Section */}
-      <section className="w-full px-6 pt-16 pb-20 sm:px-8 lg:px-12 lg:pt-[129px] lg:pb-[105px]">
-        <div className="mx-auto grid w-full max-w-[1098px] grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_537px] lg:gap-0">
+      <section className="w-full px-6 pt-16 pb-20 sm:px-8 lg:px-16 lg:pt-[129px] lg:pb-[105px]">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_537px] lg:gap-0">
         <div className="flex w-full flex-col lg:min-h-[501px]">
           {badge && (
             <span className="mb-5 block text-[18px] font-medium uppercase leading-normal text-black">
@@ -107,7 +107,7 @@ export default function Contacts({
       <section className="w-full bg-white px-6 pb-24 pt-12 sm:px-8 lg:px-[46px] lg:pt-[39px]">
         <h2 className="mb-[83px] text-center text-[36px] font-medium leading-normal text-black">Контакты</h2>
         
-        <div className="mx-auto mb-16 grid w-full max-w-[1098px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mb-16 grid w-full max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {contactCards.map((card, idx) => (
             <div
               key={card.id || idx}

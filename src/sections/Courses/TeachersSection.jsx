@@ -20,6 +20,7 @@ export default function TeachersSection() {
             id="course-teachers"
             mode="local"
             pose="neutral"
+            enterSide="right"
             className="h-[132px] w-[122px] sm:h-[184px] sm:w-[172px] xl:h-[268px] xl:w-[250px] "
           />
         </div>

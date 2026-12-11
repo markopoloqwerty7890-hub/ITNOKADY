@@ -45,6 +45,7 @@ export default function WhyUs() {
             id="why-us"
             mode="local"
             pose="neutral"
+            enterSide="right"
             className="absolute bottom-0 right-0 h-[230px] w-[230px]"
           />
         </div>

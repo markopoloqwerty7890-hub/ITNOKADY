@@ -18,6 +18,7 @@ export default function RobotAnchor({
     className = "",
     mode = "fly",
     exitSide,
+    enterSide = "left",
 }) {
     const markerRef = useRef(null);
     const localRef = useRef(null);
@@ -49,7 +50,8 @@ export default function RobotAnchor({
             return;
         }
         const section = robotEl.closest("section") || robotEl;
-        const exitX = -getLeftExitOffset();
+        const exitDirection = enterSide === "right" ? 1 : -1;
+        const exitX = exitDirection * getLeftExitOffset();
         const applyLocalProgress = (scrollY) => {
             const sectionTop = section.getBoundingClientRect().top + window.scrollY;
             const sectionBottom = sectionTop + section.offsetHeight;
@@ -99,7 +101,7 @@ export default function RobotAnchor({
             trigger.kill();
             smoothScroll.destroy();
         };
-    }, [isDesktop, mode]);
+    }, [isDesktop, mode, enterSide]);
     if (mode === "local") {
         return (
           <div ref={localRef} className={className}>

@@ -1,12 +1,12 @@
 import nodemailer from "nodemailer";
 import { formatMoney } from "./coursePricing";
+import { getTurkmenPhoneError } from "./turkmen-phone";
 
 const NAME_MIN_LENGTH = 2;
 const NAME_MAX_LENGTH = 80;
 const PHONE_MAX_LENGTH = 40;
 const COURSE_MAX_LENGTH = 4000;
 const CURRENCY_MAX_LENGTH = 16;
-const MIN_PHONE_DIGITS = 5;
 const DEFAULT_SMTP_HOST = "smtp.yandex.ru";
 const DEFAULT_SMTP_PORT = 465;
 const DEFAULT_FROM_NAME = "IT Nokady";
@@ -26,16 +26,13 @@ function readText(value, maxLength) {
   return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLength);
 }
 
-function countDigits(value) {
-  return (value.match(/\d/g) ?? []).length;
-}
-
 function getValidationMessage(payload) {
   if (typeof payload !== "object" || payload === null) return "Некорректные данные заявки.";
   const name = readText(payload.name, NAME_MAX_LENGTH);
   const phone = readText(payload.phone, PHONE_MAX_LENGTH);
   if (name.length < NAME_MIN_LENGTH) return "Укажите имя.";
-  if (countDigits(phone) < MIN_PHONE_DIGITS) return "Укажите телефон.";
+  const phoneError = getTurkmenPhoneError(phone);
+  if (phoneError) return phoneError;
   return "";
 }
 

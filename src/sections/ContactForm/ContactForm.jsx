@@ -11,7 +11,7 @@ export default function ContactForm({
   robotExitSide,
   robotClassName = "w-[180px] h-[200px] sm:w-[241px] sm:h-[268px] object-contain",
 } = {}) {
-  const { values, updateField, handleSubmit, status, errorMessage } =
+  const { values, updateField, handleSubmit, status, errorMessage, phoneError } =
     useContactForm();
 
   return (
@@ -65,19 +65,31 @@ export default function ContactForm({
               <div>
                 <input
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   placeholder="Телефон"
                   value={values.phone}
                   onChange={(e) => updateField("phone", e.target.value)}
-                  className="h-[65px] w-full rounded-[5px] border border-[rgba(117,117,117,0.4)] bg-white px-[10px] text-[20px] text-black placeholder-[rgba(0,0,0,0.6)] transition focus:border-[#D30B22] focus:outline-none"
+                  aria-invalid={Boolean(phoneError)}
+                  aria-describedby={phoneError ? "contact-phone-error" : undefined}
+                  maxLength={22}
+                  className={`h-[65px] w-full rounded-[5px] border bg-white px-[10px] text-[20px] text-black placeholder-[rgba(0,0,0,0.6)] transition focus:border-[#D30B22] focus:outline-none ${
+                    phoneError ? "border-[#D30B22]" : "border-[rgba(117,117,117,0.4)]"
+                  }`}
                   required
                 />
+                {phoneError ? (
+                  <p id="contact-phone-error" className="mt-2 text-[16px] font-medium text-[#D30B22]" role="alert">
+                    {phoneError}
+                  </p>
+                ) : null}
               </div>
 
-              <div>
+              <div className="relative">
                 <select
                   value={values.course}
                   onChange={(e) => updateField("course", e.target.value)}
-                  className={`h-[65px] w-full rounded-[5px] border border-[rgba(117,117,117,0.4)] bg-white px-[10px] text-[20px] transition focus:border-[#D30B22] focus:outline-none ${
+                  className={`h-[65px] w-full appearance-none rounded-[5px] border border-[rgba(117,117,117,0.4)] bg-white px-[10px] pr-[44px] text-[20px] transition focus:border-[#D30B22] focus:outline-none ${
                     values.course ? "text-black" : "text-gray-400"
                   }`}
                 >
@@ -88,6 +100,20 @@ export default function ContactForm({
                     </option>
                   ))}
                 </select>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  className="pointer-events-none absolute top-1/2 right-[14px] h-5 w-5 -translate-y-1/2 text-[#757575]"
+                  fill="none"
+                >
+                  <path
+                    d="M5 7.5 10 12.5 15 7.5"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
               </div>
 
               <Button

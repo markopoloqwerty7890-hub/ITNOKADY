@@ -1,17 +1,31 @@
 import { useState } from "react";
 import { submitApplication } from "../api/applications";
+import { formatTurkmenPhone, getTurkmenPhoneError } from "../lib/turkmen-phone";
 const INITIAL_STATE = { name: "", phone: "", course: "" };
 export function useContactForm() {
     const [values, setValues] = useState(INITIAL_STATE);
     const [status, setStatus] = useState("idle");
     const [errorMessage, setErrorMessage] = useState("");
+    const [phoneError, setPhoneError] = useState("");
     const updateField = (field, value) => {
-        setValues((prev) => ({ ...prev, [field]: value }));
+        if (field !== "phone") {
+            setValues((prev) => ({ ...prev, [field]: value }));
+            return;
+        }
+        setValues((prev) => {
+            const nextPhone = formatTurkmenPhone(value, prev.phone);
+            setPhoneError(getTurkmenPhoneError(nextPhone, false));
+            return { ...prev, phone: nextPhone };
+        });
     };
     const handleSubmit = async (event) => {
         event.preventDefault();
-        if (!values.name.trim() || !values.phone.trim())
+        const nextPhoneError = getTurkmenPhoneError(values.phone);
+        if (!values.name.trim() || nextPhoneError) {
+            setPhoneError(nextPhoneError);
             return;
+        }
+        setPhoneError("");
         setErrorMessage("");
         setStatus("submitting");
         try {
@@ -24,5 +38,5 @@ export function useContactForm() {
             setErrorMessage(error instanceof Error ? error.message : "Не удалось отправить заявку. Попробуйте еще раз.");
         }
     };
-    return { values, updateField, handleSubmit, status, errorMessage };
+    return { values, updateField, handleSubmit, status, errorMessage, phoneError };
 }

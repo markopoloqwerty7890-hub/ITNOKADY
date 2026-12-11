@@ -3,6 +3,7 @@ import { useState } from "react";
 import robotImg from "../assets/Robot.png";
 import { getAssetSrc } from "../lib/asset-src";
 import { submitApplication } from "../api/applications";
+import { formatTurkmenPhone, getTurkmenPhoneError } from "../lib/turkmen-phone";
 import { useCourseCart } from "../hooks/useCourseCart";
 import { buildEnrollPayload } from "../lib/courseEnrollment";
 import CourseCartSummary from "../components/Courses/CourseCartSummary";
@@ -18,6 +19,7 @@ export default function Enroll({
 }) {
   const { pricing, clear } = useCourseCart();
   const [error, setError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
   const [formData, setFormData] = useState({ name: "", phone: "" });
 
@@ -25,17 +27,26 @@ export default function Enroll({
 
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (name === "phone") {
+      setFormData((prev) => {
+        const nextPhone = formatTurkmenPhone(value, prev.phone);
+        setPhoneError(getTurkmenPhoneError(nextPhone, false));
+        return { ...prev, phone: nextPhone };
+      });
+      return;
+    }
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (status === "submitting") return;
-
+    const nextPhoneError = getTurkmenPhoneError(formData.phone);
+    setPhoneError(nextPhoneError);
     if (pricing.count === 0) {
       setError("Сначала выберите хотя бы один курс.");
-      return;
     }
+    if (nextPhoneError || pricing.count === 0) return;
     setError("");
 
     // имя, телефон + направления, курсы, скидки, суммы (см. src/lib/courseEnrollment.js)
@@ -104,12 +115,24 @@ export default function Enroll({
                 <input
                   type="tel"
                   name="phone"
+                  inputMode="tel"
+                  autoComplete="tel"
                   placeholder="Телефон"
                   value={formData.phone}
                   onChange={handleChange}
-                  className="h-[65px] w-full rounded-[5px] border border-[rgba(117,117,117,0.4)] bg-white px-[10px] text-[20px] text-black placeholder-[rgba(0,0,0,0.6)] transition focus:border-[#D30B22] focus:outline-none"
+                  aria-invalid={Boolean(phoneError)}
+                  aria-describedby={phoneError ? "enroll-phone-error" : undefined}
+                  maxLength={22}
+                  className={`h-[65px] w-full rounded-[5px] border bg-white px-[10px] text-[20px] text-black placeholder-[rgba(0,0,0,0.6)] transition focus:border-[#D30B22] focus:outline-none ${
+                    phoneError ? "border-[#D30B22]" : "border-[rgba(117,117,117,0.4)]"
+                  }`}
                   required
                 />
+                {phoneError ? (
+                  <p id="enroll-phone-error" className="mt-2 text-[16px] font-medium text-[#D30B22]" role="alert">
+                    {phoneError}
+                  </p>
+                ) : null}
               </div>
 
               <div>

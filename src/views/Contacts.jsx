@@ -85,12 +85,12 @@ export default function Contacts({
           )}
 
           <Link
-            to={ctaHref}
+            href={ctaHref}
             className="mt-12 inline-flex h-[91px] w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[20px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl lg:mt-auto"
           >
             <span>{ctaText}</span>
-            {arrow && (
-              <img src={arrow} alt="arrow" className="h-[30px] w-[30px] shrink-0 object-contain" />
+            {resolvedArrow && (
+              <img src={resolvedArrow} alt="arrow" className="h-[30px] w-[30px] shrink-0 object-contain" />
             )}
           </Link>
         </div>
@@ -114,8 +114,8 @@ export default function Contacts({
               className="min-h-[171px] rounded-2xl border border-[#F2E3DC] bg-[#FAF2EE] p-6 shadow-md"
             >
               <div className="mb-6 flex items-center gap-2.5 text-[20px] font-medium text-[#D30B22]">
-                {cardIcon && (
-                  <img src={cardIcon} alt="Pin" className="h-6 w-6 object-contain" />
+                {resolvedCardIcon && (
+                  <img src={resolvedCardIcon} alt="Pin" className="h-6 w-6 object-contain" />
                 )}
                 <span>{card.title}</span>
               </div>
@@ -129,7 +129,7 @@ export default function Contacts({
         {showRobot && resolvedRobotImage && (
           <div className="flex justify-center">
             <img 
-              src={robotImage} 
+              src={resolvedRobotImage} 
               alt="Robot Mascot" 
               style={{ width: '270px', height: 'auto' }}
               className="object-contain" 

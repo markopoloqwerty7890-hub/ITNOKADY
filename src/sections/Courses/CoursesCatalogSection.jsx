@@ -138,8 +138,8 @@ export default function CoursesCatalogSection() {
   }, [activeCategory, searchQuery]);
 
   return (
-    <section id="courses-catalog" className="w-full px-6 pt-8 pb-14 sm:px-8 lg:px-16">
-      <div className="mx-auto max-w-7xl xl:pt-[33px] xl:pb-[46px]">
+    <section id="courses-catalog" className="w-full pt-8 pb-14">
+      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16 xl:pt-[33px] xl:pb-[46px]">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
            <label className="flex h-[40px] w-full items-center justify-between gap-3 rounded-[5px] border border-black/25 bg-white px-[10px] transition-colors focus-within:border-[#d30b22] xl:w-[413px] xl:shrink-0">
             <span className="sr-only">Поиск курса</span>

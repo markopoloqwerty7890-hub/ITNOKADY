@@ -31,10 +31,10 @@ export default function Hero({
   return (
     <section
       id="hero"
-      className="w-full  pt-16 pb-20 px-6 sm:px-8 lg:px-16 lg:pt-[129px] lg:pb-[105px]"
+      className="w-full  pt-16 pb-20 lg:pt-[129px] lg:pb-[105px]"
     >
       <AnimatedSection
-        className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-5 lg:gap-4"
+        className="mx-auto grid w-full px-6 sm:px-8 lg:px-16 max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-5 lg:gap-4"
         stagger={0.15}
       >
         <div className="order-1 lg:order-none lg:col-span-3 w-full flex flex-col justify-between h-full">

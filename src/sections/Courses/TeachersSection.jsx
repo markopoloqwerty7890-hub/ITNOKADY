@@ -18,9 +18,9 @@ export default function TeachersSection() {
         <div className="mt-8 flex justify-center xl:mt-[40px]">
           <RobotAnchor
             id="course-teachers"
+            mode="local"
             pose="neutral"
-            exitSide="right"
-            className="h-[132px] w-[122px] sm:h-[184px] sm:w-[172px] xl:h-[268px] xl:w-[250px]"
+            className="h-[132px] w-[122px] sm:h-[184px] sm:w-[172px] xl:h-[268px] xl:w-[250px] "
           />
         </div>
 

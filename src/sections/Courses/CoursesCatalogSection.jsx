@@ -210,15 +210,6 @@ export default function CoursesCatalogSection() {
             </button>
           </div>
         )}
-
-        <div className="mt-12 flex justify-center xl:mt-[64px]">
-          <RobotAnchor
-            id="courses-catalog"
-            pose="neutral"
-            exitSide="right"
-            className="h-[116px] w-[105px] sm:h-[145px] sm:w-[132px] xl:h-[182px] xl:w-[165px]"
-          />
-        </div>
       </div>
     </section>
   );

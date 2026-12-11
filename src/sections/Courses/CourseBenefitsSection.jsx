@@ -25,10 +25,10 @@ function BenefitCard({ benefit }) {
 export default function CourseBenefitsSection() {
   const leftBenefits = COURSE_BENEFITS.filter((item) => item.column === "left");
   const rightBenefits = COURSE_BENEFITS.filter(
-    (item) => item.column === "right"
+    (item) => item.column === "right",
   );
   const centerBenefit = COURSE_BENEFITS.find(
-    (item) => item.column === "center"
+    (item) => item.column === "center",
   );
 
   return (
@@ -50,12 +50,13 @@ export default function CourseBenefitsSection() {
             ))}
           </div>
 
-          <div className="order-last flex flex-col items-center gap-8 md:col-span-2 xl:order-none xl:col-span-1 xl:pt-[60px]">
+          <div className="flex order-last flex-col items-center gap-8 md:col-span-2 xl:order-none xl:col-span-1 xl:pt-[60px]">
             <RobotAnchor
               id="course-benefits"
+              mode="local"
               pose="neutral"
-              exitSide="left"
-              className="h-[132px] w-[118px] sm:h-[186px] sm:w-[166px] xl:h-[273px] xl:w-[244px]"
+              exitSide="right"
+              className="hidden xl:block h-[132px] w-[118px] sm:h-[186px] sm:w-[166px] xl:h-[273px] xl:w-[244px]"
             />
             {centerBenefit && <BenefitCard benefit={centerBenefit} />}
           </div>

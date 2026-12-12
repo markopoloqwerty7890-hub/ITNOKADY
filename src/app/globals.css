@@ -220,9 +220,10 @@
 .kids-detail-course-image { display: none; }
 .kids-pricing { width: 100%; max-width: 698px; justify-self: end; }
 .kids-pricing-robot { width: 180px; height: 198px; margin: 0 auto 12px; animation: kids-course-robot-enter 1.1s .1s cubic-bezier(.2,.7,.25,1) both; }
-.kids-pricing-tabs { --kids-tabs-radius: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border: 1px solid var(--color-kids-blue); border-radius: var(--kids-tabs-radius); background: var(--color-kids-blue); }
-.kids-pricing-tabs button { min-width: 0; min-height: 74px; border: 0; border-radius: calc(var(--kids-tabs-radius) - 1px); background: #fff; color: var(--color-kids-blue); cursor: pointer; font: inherit; font-size: 20px; }
-.kids-pricing-tabs button[aria-selected="true"] { background: var(--color-kids-blue); color: #fff; }
+.kids-pricing-tabs { --kids-tabs-radius: 32px; position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border: 1px solid var(--color-kids-blue); border-radius: var(--kids-tabs-radius); background: #fff; }
+.kids-pricing-tabs-indicator { position: absolute; top: 0; left: 0; z-index: 0; border-radius: calc(var(--kids-tabs-radius) - 1px); background: var(--color-kids-blue); pointer-events: none; }
+.kids-pricing-tabs button { position: relative; z-index: 10; min-width: 0; min-height: 74px; border: 0; border-radius: calc(var(--kids-tabs-radius) - 1px); background: transparent; color: var(--color-kids-blue); cursor: pointer; font: inherit; font-size: 20px; transition: color 0.25s ease; }
+.kids-pricing-tabs button[aria-selected="true"] { color: #fff; }
 .kids-price-rows { overflow: hidden; border: 1px solid #b7dfe8; border-top: 0; border-radius: 0 0 14px 14px; }
 .kids-price-row, .kids-price-total { display: grid; grid-template-columns: 1fr auto 25px; gap: 14px; align-items: center; min-height: 62px; padding: 8px 10px; border-bottom: 1px solid #e6e6e6; font-size: 20px; }
 .kids-price-row > span:nth-child(2) { order: 1; }
@@ -536,6 +537,25 @@ html.lenis body {
 
     .tilt-card::after {
       display: none;
+    }
+  }
+
+  .sliding-tab-indicator {
+    will-change: transform, width, height;
+    transition: none;
+  }
+
+  .sliding-tab-indicator[data-ready="true"] {
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sliding-tab-indicator,
+    .sliding-tab-indicator[data-ready="true"] {
+      transition: none !important;
     }
   }
 }

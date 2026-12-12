@@ -2,7 +2,6 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import RobotAnchor from "../../components/Robot/RobotAnchor";
 import {
   COURSE_CATEGORIES,
   COURSES_CATALOG,

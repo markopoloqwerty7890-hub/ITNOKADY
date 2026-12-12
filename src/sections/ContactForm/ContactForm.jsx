@@ -21,10 +21,7 @@ export default function ContactForm({
     >
       <div className="mx-auto px-6 sm:px-8 lg:px-16 grid w-full max-w-7xl grid-cols-1 items-center gap-10 min-[1180px]:translate-x-[15px] min-[1180px]:grid-cols-[250px_537px] min-[1180px]:gap-[280px]">
         {/* Column 1: Animated Robot Anchor */}
-        <AnimatedSection
-          className="hidden min-[1180px]:flex h-[235px] w-full justify-center min-[1180px]:justify-start"
-          y={16}
-        >
+        <div className="hidden min-[1180px]:flex h-[235px] w-full justify-center min-[1180px]:justify-start">
           <RobotAnchor
             id="contact"
             pose="neutral"
@@ -32,7 +29,7 @@ export default function ContactForm({
             exitSide={robotExitSide}
             className={robotClassName}
           />
-        </AnimatedSection>
+        </div>
 
         <div className="w-full">
           <AnimatedSection className="mb-[30px] text-center" y={16}>

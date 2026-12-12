@@ -54,18 +54,45 @@ export default function RobotAnchor({
         const exitDirection = enterSide === "right" ? 1 : -1;
         const exitX = exitDirection * getLeftExitOffset();
         const applyLocalProgress = (scrollY) => {
-            const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-            const sectionBottom = sectionTop + section.offsetHeight;
-            const enterStart = sectionTop - window.innerHeight * 0.75;
-            const enterEnd = enterStart + ROBOT_MOVE_SCROLL_PX;
-            const exitStart = sectionBottom - window.innerHeight * 0.55;
-            const exitEnd = exitStart + ROBOT_MOVE_SCROLL_PX;
+            const rect = section.getBoundingClientRect();
+            const sectionTop = rect.top + window.scrollY;
+            const sectionHeight = section.offsetHeight;
+            const sectionBottom = sectionTop + sectionHeight;
+            const vh = window.innerHeight;
+            const docHeight = document.documentElement.scrollHeight;
+            const maxScroll = Math.max(docHeight - vh, 0);
+            const isBottomSection = sectionBottom >= docHeight - vh * 0.7;
+
+            let enterStart = sectionTop - vh * 0.85;
+            if (isBottomSection && maxScroll > 0) {
+                enterStart = Math.min(enterStart, maxScroll - 160);
+            }
+            const idealEnterDuration = Math.min(
+                ROBOT_MOVE_SCROLL_PX,
+                Math.max(180, Math.min(sectionHeight * 0.65, vh * 0.45))
+            );
+            let enterEnd = enterStart + idealEnterDuration;
+            if (isBottomSection && maxScroll > enterStart) {
+                enterEnd = Math.min(
+                    enterEnd,
+                    enterStart + Math.max(80, (maxScroll - enterStart) * 0.85)
+                );
+            }
+
+            const exitStart = isBottomSection
+                ? Infinity
+                : Math.max(enterEnd + 60, sectionBottom - vh * 0.45);
+            const exitEnd = isBottomSection
+                ? Infinity
+                : Math.max(exitStart + 120, sectionBottom);
+
             if (scrollY <= enterStart) {
                 gsap.set(robotEl, { x: exitX, opacity: 0 });
                 return;
             }
             if (scrollY < enterEnd) {
-                const u = gsap.utils.clamp(0, 1, (scrollY - enterStart) / ROBOT_MOVE_SCROLL_PX);
+                const enterDuration = Math.max(enterEnd - enterStart, 1);
+                const u = gsap.utils.clamp(0, 1, (scrollY - enterStart) / enterDuration);
                 const eased = easeMove(u);
                 gsap.set(robotEl, {
                     x: gsap.utils.interpolate(exitX, 0, eased),
@@ -78,7 +105,8 @@ export default function RobotAnchor({
                 return;
             }
             if (scrollY < exitEnd) {
-                const u = gsap.utils.clamp(0, 1, (scrollY - exitStart) / ROBOT_MOVE_SCROLL_PX);
+                const exitDuration = Math.max(exitEnd - exitStart, 1);
+                const u = gsap.utils.clamp(0, 1, (scrollY - exitStart) / exitDuration);
                 const eased = easeMove(u);
                 gsap.set(robotEl, {
                     x: gsap.utils.interpolate(0, exitX, eased),
@@ -95,6 +123,8 @@ export default function RobotAnchor({
             start: "top bottom",
             end: "bottom top",
             onUpdate: () => smoothScroll.setTarget(window.scrollY || window.pageYOffset || 0),
+            onLeave: () => smoothScroll.setTarget(window.scrollY || window.pageYOffset || 0),
+            onLeaveBack: () => smoothScroll.setTarget(window.scrollY || window.pageYOffset || 0),
             onRefresh: () => smoothScroll.jumpTo(window.scrollY || window.pageYOffset || 0),
         });
         smoothScroll.jumpTo(window.scrollY || window.pageYOffset || 0);

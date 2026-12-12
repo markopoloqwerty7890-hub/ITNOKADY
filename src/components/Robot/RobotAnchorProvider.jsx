@@ -286,9 +286,28 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
             setIsReady(true);
         };
         const raf = requestAnimationFrame(setup);
+        let lastHeight = container.offsetHeight;
+        let refreshRaf = 0;
+        const scheduleRefresh = () => {
+            const nextHeight = container.offsetHeight;
+            if (nextHeight === lastHeight) {
+                return;
+            }
+            lastHeight = nextHeight;
+            cancelAnimationFrame(refreshRaf);
+            refreshRaf = requestAnimationFrame(() => {
+                setup();
+                ScrollTrigger.refresh();
+            });
+        };
+        const observer = typeof ResizeObserver !== "undefined"
+            ? new ResizeObserver(scheduleRefresh)
+            : null;
+        observer?.observe(container);
         const handleResize = () => {
             window.clearTimeout(resizeTimeout);
             resizeTimeout = window.setTimeout(() => {
+                lastHeight = container.offsetHeight;
                 setup();
                 ScrollTrigger.refresh();
             }, 200);
@@ -297,7 +316,9 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
         window.addEventListener("load", setup);
         return () => {
             cancelAnimationFrame(raf);
+            cancelAnimationFrame(refreshRaf);
             cancelAnimationFrame(settleFrame);
+            observer?.disconnect();
             window.removeEventListener("resize", handleResize);
             window.removeEventListener("load", setup);
             window.clearTimeout(resizeTimeout);
@@ -571,20 +592,33 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
             setIsReady(true);
         };
 
+        let lastHeight = container.offsetHeight;
+        const runSetupAndRefresh = () => {
+            setupFixed();
+            ScrollTrigger.refresh();
+        };
         const scheduleSetup = () => {
             cancelAnimationFrame(resizeRaf);
-            resizeRaf = requestAnimationFrame(setupFixed);
+            resizeRaf = requestAnimationFrame(runSetupAndRefresh);
+        };
+        const handleContentResize = () => {
+            const nextHeight = container.offsetHeight;
+            if (nextHeight === lastHeight) {
+                return;
+            }
+            lastHeight = nextHeight;
+            scheduleSetup();
         };
 
         const raf = requestAnimationFrame(setupFixed);
         const observer = typeof ResizeObserver !== "undefined"
-            ? new ResizeObserver(scheduleSetup)
+            ? new ResizeObserver(handleContentResize)
             : null;
         observer?.observe(container);
 
         const handleResize = () => {
+            lastHeight = container.offsetHeight;
             scheduleSetup();
-            ScrollTrigger.refresh();
         };
 
         window.addEventListener("resize", handleResize);

@@ -14,7 +14,8 @@ export function useScrollReveal(options = {}) {
             return;
         const targets = el.children.length > 0 ? Array.from(el.children) : [el];
         const ctx = gsap.context(() => {
-            gsap.from(targets, {
+            let tween = null;
+            tween = gsap.from(targets, {
                 opacity: 0,
                 y,
                 duration,
@@ -23,7 +24,15 @@ export function useScrollReveal(options = {}) {
                 scrollTrigger: {
                     trigger: el,
                     start,
+                    once: true,
+                    invalidateOnRefresh: true,
                     toggleActions: "play none none none",
+                    onRefresh: (self) => {
+                        const anim = self.animation || tween;
+                        if (anim && self.progress > 0 && anim.progress() === 0) {
+                            anim.play();
+                        }
+                    },
                 },
             });
         }, el);

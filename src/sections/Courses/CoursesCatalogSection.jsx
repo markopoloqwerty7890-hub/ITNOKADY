@@ -101,7 +101,9 @@ function CourseCard({ course }) {
           href="/enroll"
           className="inline-flex h-[37px]   items-center justify-between gap-[5px] rounded-[5px] bg-[#d30b22] px-[10px] text-[16px] font-medium text-white transition-all duration-200 hover:bg-[#b5091d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22]"
         >
-          <span className="whitespace-nowrap truncate ">Записаться на курс</span>
+          <span className="whitespace-nowrap truncate ">
+            Записаться на курс
+          </span>
           <img
             src={getAssetSrc(arrowForwardWhite)}
             alt=""
@@ -141,25 +143,8 @@ export default function CoursesCatalogSection() {
     <section id="courses-catalog" className="w-full pt-8 pb-14">
       <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-16 xl:pt-[33px] xl:pb-[46px]">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
-           <label className="flex h-[40px] w-full items-center justify-between gap-3 rounded-[5px] border border-black/25 bg-white px-[10px] transition-colors focus-within:border-[#d30b22] xl:w-[413px] xl:shrink-0">
-            <span className="sr-only">Поиск курса</span>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Найти курс..."
-              className="w-full bg-transparent text-[16px] font-normal text-black placeholder:text-black/50 focus:outline-none xl:text-[20px]"
-            />
-            <img
-              src={getAssetSrc(searchIcon)}
-              alt=""
-              width={18}
-              height={18}
-              className="h-[18px] w-[18px] shrink-0"
-            />
-          </label>
           <div
-            className="flex flex-wrap items-center gap-3 xl:gap-[20px]"
+            className="flex flex-wrap lg:flex-nowrap  items-center gap-3 xl:gap-[20px]"
             role="tablist"
             aria-label="Фильтр курсов по категориям"
           >
@@ -183,8 +168,23 @@ export default function CoursesCatalogSection() {
               );
             })}
           </div>
-
-         
+          <label className="flex w-full items-center justify-between gap-3 rounded-[5px] border border-black/25 bg-white px-[10px] transition-colors focus-within:border-[#d30b22] xl:w-[413px] xl:shrink-0">
+            <span className="sr-only">Поиск курса</span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Найти курс..."
+              className="w-full bg-transparent text-[16px] font-normal text-black placeholder:text-black/50 focus:outline-none xl:text-[20px]"
+            />
+            <img
+              src={getAssetSrc(searchIcon)}
+              alt=""
+              width={18}
+              height={18}
+              className="h-[18px] w-[18px] shrink-0"
+            />
+          </label>
         </div>
 
         {filteredCourses.length > 0 ? (

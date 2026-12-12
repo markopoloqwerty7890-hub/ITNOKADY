@@ -21,7 +21,10 @@ import {
 } from "../../lib/coursePricing";
 import CourseCartSummary from "./CourseCartSummary";
 import TiltCard from "../TiltCard/TiltCard";
+import AnimatedPrice from "../AnimatedPrice/AnimatedPrice";
 import "./courses-system.css";
+
+const formatPercent = (val) => String(Math.round(val));
 
 const TAB_FULL = "full";
 const TAB_CUSTOM = "custom";
@@ -248,28 +251,36 @@ export default function CourseDetails({ direction }) {
                 <span>
                   {tab === TAB_FULL ? "Общая сумма (все курсы)" : "Общая сумма"}
                 </span>
-                <span data-testid="course-total">
-                  {showEmpty ? "0" : formatMoney(view.subtotal)}{" "}
-                  {CURRENCY_LABEL_TABLE}
-                </span>
+                <AnimatedPrice
+                  value={showEmpty ? 0 : view.subtotal}
+                  suffix={` ${CURRENCY_LABEL_TABLE}`}
+                  data-testid="course-total"
+                />
               </div>
               <div className="flex justify-between text-black">
                 <span>Скидка направления</span>
-                <span data-testid="direction-percent">
-                  {showEmpty ? 0 : view.percent}%
-                </span>
+                <AnimatedPrice
+                  value={showEmpty ? 0 : view.percent}
+                  format={formatPercent}
+                  suffix="%"
+                  data-testid="direction-percent"
+                />
               </div>
               <div className="flex justify-between text-black">
                 <span>Экономия</span>
-                <span data-testid="direction-savings">
-                  {showEmpty ? "0" : formatMoney(view.savings)} {CURRENCY_LABEL}
-                </span>
+                <AnimatedPrice
+                  value={showEmpty ? 0 : view.savings}
+                  suffix={` ${CURRENCY_LABEL}`}
+                  data-testid="direction-savings"
+                />
               </div>
               <div className="flex justify-between border-t border-[#D9D9D9] pt-2 text-[#D30B22]">
                 <span>Итого</span>
-                <span data-testid="direction-total">
-                  {showEmpty ? "0" : formatMoney(view.total)} {CURRENCY_LABEL}
-                </span>
+                <AnimatedPrice
+                  value={showEmpty ? 0 : view.total}
+                  suffix={` ${CURRENCY_LABEL}`}
+                  data-testid="direction-total"
+                />
               </div>
             </div>
           </div>

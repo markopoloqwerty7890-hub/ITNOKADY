@@ -3,8 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import Robot from "@/components/Robot/Robot";
+import AnimatedPrice from "@/components/AnimatedPrice/AnimatedPrice";
 import { KIDS_COURSES, KIDS_COURSE_PRICE, KIDS_PRICE_ITEMS } from "@/constants/kids-courses";
 import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
+
+const PACKAGE_PRICE_AMOUNT =
+  Number.parseFloat(
+    String(KIDS_COURSE_PRICE).replace(/\s+/g, "").replace(",", "."),
+  ) || 4800;
+const formatKidsAmount = (val) => String(val);
 
 export default function KidsCourse({ courseId }) {
   const course = KIDS_COURSES.find((item) => item.id === courseId);
@@ -12,7 +19,7 @@ export default function KidsCourse({ courseId }) {
   const [selected, setSelected] = useState(KIDS_PRICE_ITEMS);
   const { listRef, indicatorRef, registerTab } = useSlidingTabIndicator(mode);
   if (!course) return <main className="kids-detail kids-page"><h1>Курс не найден</h1><Link href="/kids">Вернуться к курсам для детей</Link></main>;
-  const total = mode === "package" ? KIDS_COURSE_PRICE : `${selected.length * 1200} тмт.`;
+  const totalAmount = mode === "package" ? PACKAGE_PRICE_AMOUNT : selected.length * 1200;
   return <main className="kids-detail kids-page">
     <div className="kids-detail-back"><Link href="/kids">← Все курсы для детей</Link></div>
     <section className="kids-detail-card">
@@ -42,7 +49,7 @@ export default function KidsCourse({ courseId }) {
             {mode === "select" ? <input type="checkbox" checked={selected.includes(topic)} onChange={() => { const next = selected.includes(topic) ? selected.filter((value) => value !== topic) : [...selected, topic]; setSelected(next); if (next.length === KIDS_PRICE_ITEMS.length) setMode("package"); }} /> : <span className="kids-price-check" aria-hidden="true"><img src="/images/kids/figma-assets/course-check.svg" alt="" /></span>}
             <span>{topic}</span><strong>{mode === "package" ? KIDS_COURSE_PRICE : "1200 тмт."}</strong>
           </label>)}
-          <div className="kids-price-total"><strong>Общая сумма</strong><strong>{total}</strong></div>
+          <div className="kids-price-total"><strong>Общая сумма</strong><strong><AnimatedPrice value={totalAmount} format={formatKidsAmount} suffix=" тмт." /></strong></div>
         </div>
       </div>
     </section>

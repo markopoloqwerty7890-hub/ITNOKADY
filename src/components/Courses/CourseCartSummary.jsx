@@ -9,6 +9,9 @@ import { CURRENCY_LABEL, DISCOUNT_RULES } from "../../constants/coursesCatalog";
 import { useCourseCart } from "../../hooks/useCourseCart";
 import { formatMoney } from "../../lib/coursePricing";
 import TiltCard from "../TiltCard/TiltCard";
+import AnimatedPrice from "../AnimatedPrice/AnimatedPrice";
+
+const formatPercent = (val) => String(Math.round(val));
 
 function Row({ label, value, strong = false, accent = false, testId }) {
   return (
@@ -93,10 +96,27 @@ export default function CourseCartSummary({
               </ul>
 
               <div className="space-y-1 border-t border-black/10 pt-2">
-                <Row label="Стоимость без скидки:" value={`${formatMoney(group.subtotal)} ${CURRENCY_LABEL}`} />
-                <Row label="Скидка направления:" value={`${group.percent}%`} accent={group.percent > 0} testId={`cart-percent-${group.directionId}`} />
-                <Row label="Экономия:" value={`${formatMoney(group.savings)} ${CURRENCY_LABEL}`} accent={group.savings > 0} testId={`cart-savings-${group.directionId}`} />
-                <Row label="Итого по направлению:" value={`${formatMoney(group.total)} ${CURRENCY_LABEL}`} testId={`cart-group-total-${group.directionId}`} />
+                <Row
+                  label="Стоимость без скидки:"
+                  value={<AnimatedPrice value={group.subtotal} suffix={` ${CURRENCY_LABEL}`} />}
+                />
+                <Row
+                  label="Скидка направления:"
+                  value={<AnimatedPrice value={group.percent} format={formatPercent} suffix="%" />}
+                  accent={group.percent > 0}
+                  testId={`cart-percent-${group.directionId}`}
+                />
+                <Row
+                  label="Экономия:"
+                  value={<AnimatedPrice value={group.savings} suffix={` ${CURRENCY_LABEL}`} />}
+                  accent={group.savings > 0}
+                  testId={`cart-savings-${group.directionId}`}
+                />
+                <Row
+                  label="Итого по направлению:"
+                  value={<AnimatedPrice value={group.total} suffix={` ${CURRENCY_LABEL}`} />}
+                  testId={`cart-group-total-${group.directionId}`}
+                />
               </div>
               {group.isFull && (
                 <span className="mt-2 inline-block rounded-full bg-[#D30B22] px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-white">
@@ -111,10 +131,25 @@ export default function CourseCartSummary({
 
       <div className="mt-4 space-y-2 border-t border-black/10 pt-3">
         <Row label="Всего курсов:" value={count} testId="cart-count" />
-        <Row label="Общая стоимость без скидок:" value={`${formatMoney(subtotal)} ${CURRENCY_LABEL}`} testId="cart-subtotal" />
-        <Row label="Общая сумма скидок:" value={`${formatMoney(savings)} ${CURRENCY_LABEL}`} accent={savings > 0} testId="cart-savings" />
+        <Row
+          label="Общая стоимость без скидок:"
+          value={<AnimatedPrice value={subtotal} suffix={` ${CURRENCY_LABEL}`} />}
+          testId="cart-subtotal"
+        />
+        <Row
+          label="Общая сумма скидок:"
+          value={<AnimatedPrice value={savings} suffix={` ${CURRENCY_LABEL}`} />}
+          accent={savings > 0}
+          testId="cart-savings"
+        />
         <div className="border-t border-black/10 pt-2">
-          <Row label="Итого к оплате:" value={`${formatMoney(total)} ${CURRENCY_LABEL}`} strong accent testId="cart-total" />
+          <Row
+            label="Итого к оплате:"
+            value={<AnimatedPrice value={total} suffix={` ${CURRENCY_LABEL}`} />}
+            strong
+            accent
+            testId="cart-total"
+          />
         </div>
       </div>
 

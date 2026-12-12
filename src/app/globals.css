@@ -20,6 +20,11 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    scrollbar-gutter: stable;
+  }
+
+  footer {
+    overflow-anchor: none;
   }
 
   body {
@@ -331,6 +336,11 @@
 @layer base {
   html {
     scroll-behavior: auto;
+    scrollbar-gutter: stable;
+  }
+
+  footer {
+    overflow-anchor: none;
   }
 
   body {

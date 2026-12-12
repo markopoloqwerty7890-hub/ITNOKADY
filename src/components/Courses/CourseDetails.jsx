@@ -121,9 +121,9 @@ export default function CourseDetails({ direction }) {
       data-testid="course-details"
       data-course-id={direction.id}
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12">
         {/* ───────── ЛЕВАЯ ЧАСТЬ ───────── */}
-        <div className="flex flex-col">
+        <div className="flex flex-col lg:sticky lg:top-28 lg:pt-12">
           <Link
             href="/#courses"
             className="mb-6 text-[15px] font-medium text-[#D30B22] hover:underline"
@@ -155,11 +155,16 @@ export default function CourseDetails({ direction }) {
               className="h-[30px] w-[30px] shrink-0 object-contain"
             />
           </button>
-          {!canEnroll && (
-            <p className="mt-3 text-[13px] text-black/60">
-              Выберите курсы справа, чтобы записаться
-            </p>
-          )}
+          <p
+            aria-hidden={canEnroll}
+            className={`mt-3 text-[13px] text-black/60 transition-opacity duration-200 ${
+              canEnroll
+                ? "pointer-events-none opacity-0 select-none"
+                : "opacity-100"
+            }`}
+          >
+            Выберите курсы справа, чтобы записаться
+          </p>
         </div>
 
         {/* ───────── ПРАВАЯ ЧАСТЬ ───────── */}
@@ -270,7 +275,7 @@ export default function CourseDetails({ direction }) {
           </div>
           {/* tint */}
           <p
-            className="mt-3 w-full text-[14px] text-black/60"
+            className="mt-3 min-h-[42px] w-full text-[14px] text-black/60 sm:min-h-[24px]"
             data-testid="direction-hint"
           >
             {hint}
@@ -287,7 +292,9 @@ export default function CourseDetails({ direction }) {
                 ? "Снять выбор со всех курсов направления"
                 : `Выбрать все курсы направления${pack.percent ? ` (−${pack.percent}%)` : ""}`}
             </button>
-            <CourseCartSummary />
+            <div className="[overflow-anchor:none] lg:min-h-[560px]">
+              <CourseCartSummary />
+            </div>
           </div>
         </div>
       </div>

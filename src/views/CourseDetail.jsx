@@ -11,7 +11,7 @@ import { getAssetSrc } from "../lib/asset-src";
 export default function CourseDetail({ course }) {
   const [mode, setMode] = useState("package");
   const [selectedIds, setSelectedIds] = useState(() =>
-    course.modules.map((mod) => mod.id)
+    course.modules.map((mod) => mod.id),
   );
 
   const activeIds = useMemo(() => {
@@ -38,9 +38,7 @@ export default function CourseDetail({ course }) {
     if (mode === "package") {
       setMode("custom");
       setSelectedIds(
-        course.modules
-          .map((mod) => mod.id)
-          .filter((id) => id !== moduleId)
+        course.modules.map((mod) => mod.id).filter((id) => id !== moduleId),
       );
       return;
     }
@@ -48,7 +46,7 @@ export default function CourseDetail({ course }) {
     setSelectedIds((prev) =>
       prev.includes(moduleId)
         ? prev.filter((id) => id !== moduleId)
-        : [...prev, moduleId]
+        : [...prev, moduleId],
     );
   };
 
@@ -113,7 +111,7 @@ export default function CourseDetail({ course }) {
                   role="tab"
                   aria-selected={mode === "package"}
                   onClick={() => handleSelectMode("package")}
-                  className={`flex h-[60px] cursor-pointer items-center justify-center rounded-[30px] px-4 text-[16px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22] sm:h-[68px] sm:text-[18px] xl:h-[74px] xl:text-[20px] ${
+                  className={`flex h-[60px] cursor-pointer items-center justify-center rounded-[31px] px-4 text-[16px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22] sm:h-[68px] sm:text-[18px] xl:h-[74px] xl:text-[20px] ${
                     mode === "package"
                       ? "bg-[#d30b22] text-white"
                       : "border border-[#d30b22] bg-white text-[#d30b22] hover:bg-[#d30b22]/5"
@@ -127,7 +125,7 @@ export default function CourseDetail({ course }) {
                   role="tab"
                   aria-selected={mode === "custom"}
                   onClick={() => handleSelectMode("custom")}
-                  className={`flex h-[60px] cursor-pointer items-center justify-center rounded-[30px] px-4 text-[16px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22] sm:h-[68px] sm:text-[18px] xl:h-[74px] xl:text-[20px] ${
+                  className={`flex h-[60px] cursor-pointer items-center justify-center rounded-[31px] px-4 text-[16px] font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22] sm:h-[68px] sm:text-[18px] xl:h-[74px] xl:text-[20px] ${
                     mode === "custom"
                       ? "bg-[#d30b22] text-white"
                       : "border border-[#d30b22] bg-white text-[#d30b22] hover:bg-[#d30b22]/5"

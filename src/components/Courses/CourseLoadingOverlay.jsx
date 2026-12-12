@@ -32,7 +32,10 @@ export default function CourseLoadingOverlay({ courseId }) {
       className="course-loading-overlay fixed inset-0 z-[200] flex flex-col items-center justify-center gap-8 bg-white"
     >
       <div className="course-loading-emblem relative flex h-[min(52vw,260px)] w-[min(52vw,260px)] items-center justify-center">
-        <span aria-hidden="true" className="course-loading-ring absolute inset-[-18px] rounded-full border-4 border-[#D30B22]/15 border-t-[#D30B22]" />
+        <span
+          aria-hidden="true"
+          className="course-loading-ring absolute inset-[-18px] rounded-full border-4 border-[#D30B22]/15 border-t-[#D30B22]"
+        />
         <CourseEmblem courseId={courseId} className="h-full w-full" />
       </div>
       <p className="course-loading-text text-lg font-medium text-black">

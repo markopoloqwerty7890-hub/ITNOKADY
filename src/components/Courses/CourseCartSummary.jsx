@@ -49,7 +49,7 @@ export default function CourseCartSummary({ readOnly = false, className = "" }) 
         {groups.map((group) => {
           const hint = discountHint(group);
           return (
-            <div key={group.directionId} data-testid={`cart-group-${group.directionId}`} className="rounded-[14px] border border-black/10 p-4">
+            <div key={group.directionId} data-testid={`cart-group-${group.directionId}`} className="rounded-[4px] border border-black/10 p-4">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <Link href={`/courses/${group.directionId}`} className="text-[16px] font-bold text-black hover:text-[#D30B22]">
                   {group.title}

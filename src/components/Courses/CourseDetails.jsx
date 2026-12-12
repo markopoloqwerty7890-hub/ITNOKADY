@@ -19,7 +19,7 @@ const TAB_FULL = "full";
 const TAB_CUSTOM = "custom";
 
 const TAB_BASE =
-  "flex h-full items-center justify-center rounded-[16px] px-2 text-center text-[15px] font-medium leading-tight select-none transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D30B22]/40 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[16px]";
+  "flex h-full items-center justify-center rounded-[21px] px-2 text-center text-[15px] font-medium leading-tight select-none transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D30B22]/40 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[16px]";
 const TAB_ACTIVE =
   "border border-[#B30A1E] bg-[#D30B22] text-white shadow-[0_6px_14px_-4px_rgba(211,11,34,0.5),0_2px_4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] hover:shadow-[0_10px_20px_-6px_rgba(211,11,34,0.55),0_3px_6px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] active:shadow-[0_2px_4px_-1px_rgba(211,11,34,0.4),inset_0_2px_4px_rgba(0,0,0,0.2)]";
 const TAB_INACTIVE =

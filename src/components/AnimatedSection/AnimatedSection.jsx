@@ -1,13 +1,29 @@
 "use client";
 
 import { useScrollReveal } from "../../hooks/useScrollReveal";
-// Обёртка для scroll-reveal: прямые дети плавно появляются
-// (fade + slide-up) со сдвигом по времени, когда блок входит
-// в viewport. Не запускается повторно при обратном скролле.
-export default function AnimatedSection({ children, className = "", y, stagger, duration, as = "div", }) {
-    const ref = useScrollReveal({ y, stagger, duration });
-    const Tag = as;
-    return (<Tag ref={ref} className={className}>
+
+/**
+ * Обёртка для деликатного scroll-reveal: анимирует прямых детей каскадом
+ * (или сам блок при single={true}) один раз при первом появлении в viewport.
+ */
+export default function AnimatedSection({
+  children,
+  className = "",
+  y,
+  stagger,
+  duration,
+  delay,
+  start,
+  single = false,
+  as = "div",
+  ...rest
+}) {
+  const ref = useScrollReveal({ y, stagger, duration, delay, start, single });
+  const Tag = as;
+
+  return (
+    <Tag ref={ref} className={className} {...rest}>
       {children}
-    </Tag>);
+    </Tag>
+  );
 }

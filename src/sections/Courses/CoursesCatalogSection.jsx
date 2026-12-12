@@ -18,7 +18,7 @@ function CourseCard({ course }) {
   return (
     <article className="flex flex-col justify-between gap-[25px] rounded-[20px] border border-black/10 bg-white px-[10px] py-[15px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-1">
       <div className="flex items-center gap-[19px]">
-        <div className="flex size-[88px] shrink-0 items-center justify-center rounded-[10px] border border-[#d30b22] p-[15px]">
+        <div className="flex size-[88px] shrink-0 items-center justify-center rounded-[4px] border border-[#d30b22] p-[15px]">
           <img
             src={getAssetSrc(course.icon)}
             alt={course.title}
@@ -39,7 +39,7 @@ function CourseCard({ course }) {
       </div>
 
       <div className="flex flex-col gap-[10px]">
-        <div className="flex w-full max-w-[187px] items-center gap-[15px] rounded-[5px] bg-black/5 p-[10px]">
+        <div className="flex w-full max-w-[187px] items-center gap-[15px] rounded-[4px] bg-black/5 p-[10px]">
           <img
             src={getAssetSrc(scheduleIcon)}
             alt=""
@@ -53,7 +53,7 @@ function CourseCard({ course }) {
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:gap-[20px]">
-          <div className="flex items-center gap-[12px] rounded-[5px] bg-black/5 p-[10px] sm:gap-[15px]">
+          <div className="flex items-center gap-[12px] rounded-[4px] bg-black/5 p-[10px] sm:gap-[15px]">
             <img
               src={getAssetSrc(shieldIcon)}
               alt=""
@@ -66,7 +66,7 @@ function CourseCard({ course }) {
             </span>
           </div>
 
-          <div className="flex items-center gap-[12px] rounded-[5px] bg-black/5 p-[10px] sm:gap-[15px]">
+          <div className="flex items-center gap-[12px] rounded-[4px] bg-black/5 p-[10px] sm:gap-[15px]">
             <img
               src={getAssetSrc(computerIcon)}
               alt=""
@@ -84,7 +84,7 @@ function CourseCard({ course }) {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-[20px]">
         <Link
           href={`/courses/${course.slug}`}
-          className="inline-flex h-[37px] items-center justify-between rounded-[5px] border border-[#d30b22] px-[10px] text-[16px] font-medium text-[#d30b22] transition-all duration-200 hover:bg-[#d30b22]/5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22]"
+          className="inline-flex h-[37px] items-center justify-between rounded-[4px] border border-[#d30b22] px-[10px] text-[16px] font-medium text-[#d30b22] transition-all duration-200 hover:bg-[#d30b22]/5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22]"
         >
           <span>Подробнее</span>
           <img
@@ -98,7 +98,7 @@ function CourseCard({ course }) {
 
         <Link
           href="/enroll"
-          className="inline-flex h-[37px]   items-center justify-between gap-[5px] rounded-[5px] bg-[#d30b22] px-[10px] text-[16px] font-medium text-white transition-all duration-200 hover:bg-[#b5091d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22]"
+          className="inline-flex h-[37px]   items-center justify-between gap-[5px] rounded-[4px] bg-[#d30b22] px-[10px] text-[16px] font-medium text-white transition-all duration-200 hover:bg-[#b5091d] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22]"
         >
           <span className="whitespace-nowrap truncate ">
             Записаться на курс

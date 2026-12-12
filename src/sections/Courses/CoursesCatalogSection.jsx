@@ -13,10 +13,16 @@ import computerIcon from "../../assets/courses/computer.svg";
 import arrowForwardRed from "../../assets/courses/arrow-forward-red.svg";
 import arrowForwardWhite from "../../assets/courses/arrow-forward-white.svg";
 import { getAssetSrc } from "../../lib/asset-src";
+import TiltCard from "../../components/TiltCard/TiltCard";
 
 function CourseCard({ course }) {
   return (
-    <article className="flex flex-col justify-between gap-[25px] rounded-[20px] border border-black/10 bg-white px-[10px] py-[15px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-1">
+    <TiltCard
+      as="article"
+      maxTilt={14}
+      lift={-4}
+      className="flex flex-col justify-between gap-[25px] rounded-[20px] border border-black/10 bg-white px-[10px] py-[15px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)]"
+    >
       <div className="flex items-center gap-[19px]">
         <div className="flex size-[88px] shrink-0 items-center justify-center rounded-[4px] border border-[#d30b22] p-[15px]">
           <img
@@ -112,7 +118,7 @@ function CourseCard({ course }) {
           />
         </Link>
       </div>
-    </article>
+    </TiltCard>
   );
 }
 

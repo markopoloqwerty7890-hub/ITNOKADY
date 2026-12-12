@@ -8,6 +8,7 @@ import Link from "next/link";
 import { CURRENCY_LABEL, DISCOUNT_RULES } from "../../constants/coursesCatalog";
 import { useCourseCart } from "../../hooks/useCourseCart";
 import { formatMoney } from "../../lib/coursePricing";
+import TiltCard from "../TiltCard/TiltCard";
 
 function Row({ label, value, strong = false, accent = false, testId }) {
   return (
@@ -26,7 +27,11 @@ function discountHint(group) {
   return `Выберите все ${group.totalCourses} курсов направления — скидка ${DISCOUNT_RULES.fullPercent}%`;
 }
 
-export default function CourseCartSummary({ readOnly = false, className = "" }) {
+export default function CourseCartSummary({
+  readOnly = false,
+  className = "",
+  tilt = true,
+}) {
   const { pricing, removeCourse, clear } = useCourseCart();
   const { groups, count, subtotal, savings, total } = pricing;
 
@@ -42,7 +47,15 @@ export default function CourseCartSummary({ readOnly = false, className = "" }) 
   }
 
   return (
-    <section data-testid="cart-summary" aria-label="Выбранные курсы" className={`rounded-[20px] border border-[#D30B22] bg-white p-5 ${className}`}>
+    <TiltCard
+      as="section"
+      maxTilt={8}
+      lift={-3}
+      disabled={!tilt}
+      data-testid="cart-summary"
+      aria-label="Выбранные курсы"
+      className={`rounded-[20px] border border-[#D30B22] bg-white p-5 ${className}`}
+    >
       <h3 className="mb-3 text-[18px] font-bold text-black">Выбранные курсы</h3>
 
       <div className="space-y-4">
@@ -115,6 +128,6 @@ export default function CourseCartSummary({ readOnly = false, className = "" }) 
           </button>
         )}
       </div>
-    </section>
+    </TiltCard>
   );
 }

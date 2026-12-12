@@ -13,6 +13,7 @@ import { CURRENCY_LABEL, CURRENCY_LABEL_TABLE, DISCOUNT_RULES } from "../../cons
 import { useCourseCart } from "../../hooks/useCourseCart";
 import { calculateDirectionPricing, formatMoney } from "../../lib/coursePricing";
 import CourseCartSummary from "./CourseCartSummary";
+import TiltCard from "../TiltCard/TiltCard";
 import "./courses-system.css";
 
 const TAB_FULL = "full";
@@ -100,7 +101,11 @@ export default function CourseDetails({ direction }) {
         <div className="flex w-full flex-col items-center">
           <Robot className="mb-6 h-[176px] w-[160px] shrink-0" />
 
-          <div className="w-full overflow-hidden rounded-[30px] border border-[#D30B22] bg-white">
+          <TiltCard
+            maxTilt={8}
+            lift={-3}
+            className="w-full overflow-hidden rounded-[30px] border border-[#D30B22] bg-white"
+          >
             <div role="tablist" className="grid h-[66px] grid-cols-2 gap-2 border-b border-[#D30B22]/15 p-2">
               <button
                 type="button"
@@ -177,7 +182,7 @@ export default function CourseDetails({ direction }) {
                 <span data-testid="direction-total">{showEmpty ? "0" : formatMoney(view.total)} {CURRENCY_LABEL}</span>
               </div>
             </div>
-          </div>
+          </TiltCard>
 
           <p className="mt-3 w-full text-[14px] text-black/60" data-testid="direction-hint">{hint}</p>
 

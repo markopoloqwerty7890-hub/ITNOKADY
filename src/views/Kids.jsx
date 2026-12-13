@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { RobotAnchorProvider } from "@/components/Robot/RobotAnchorProvider";
 import RobotAnchor from "@/components/Robot/RobotAnchor";
-import Robot from "@/components/Robot/Robot";
 import { KIDS_COURSES } from "@/constants/kids-courses";
 import { useContactForm } from "@/hooks/useContactForm";
 
@@ -39,7 +38,7 @@ function CourseOrbit() {
     <section className="kids-section container-page" id="kids-courses">
       <h2 className="kids-section-title">Наши курсы</h2>
       <div className="kids-orbit" aria-label="Курсы для детей">
-        {/* На компьютере робот перемещается между отмеченными позициями; на телефоне он остаётся в центре орбиты. */}
+        {/* На компьютере робот перемещается между отмеченными позициями. */}
         <RobotAnchor
           id="kids-orbit"
           pose="orbit"
@@ -73,11 +72,7 @@ function CourseOrbit() {
         className="kids-course-mobile-grid"
         aria-label="Популярные курсы для детей"
       >
-        {KIDS_COURSES.slice(0, 2).map((course) => (
-          <KidsCourseCard key={course.id} course={course} />
-        ))}
-        <Robot className="kids-mobile-orbit-robot" color="blue" />
-        {KIDS_COURSES.slice(2, 4).map((course) => (
+        {KIDS_COURSES.map((course) => (
           <KidsCourseCard key={course.id} course={course} />
         ))}
       </div>
@@ -166,31 +161,31 @@ export default function Kids() {
           id="kids-hero"
           className="mx-auto grid w-full max-w-[80rem] grid-cols-1 items-start gap-16 px-6 pt-[77px] pb-[17px] sm:px-8 md:min-h-[645px] md:grid-cols-[1fr_0.9fr] md:items-center md:gap-12 md:py-14 lg:px-16"
         >
-          <div className="md:max-w-[540px] md:translate-y-11">
-            <p className="mb-[7px] text-[10px] font-medium tracking-[0.02em] text-brand-ink uppercase md:mb-5 md:text-xl">
+          <div className="order-last md:order-none md:max-w-[540px] md:translate-y-11">
+            <p className="mb-2 text-sm font-medium tracking-[0.02em] text-brand-ink uppercase sm:text-base md:mb-5 md:text-xl">
               МЕЖДУНАРОДНАЯ IT-АКАДЕМИЯ
             </p>
-            <h1 className="mb-5 w-[259px] text-[32px] leading-[1.08] font-extrabold text-kids-blue md:mb-[30px] md:w-auto md:text-[clamp(36px,3.34vw,48px)]">
+            <h1 className="mb-4 max-w-[17rem] text-[32px] leading-[1.08] font-extrabold text-kids-blue sm:max-w-none md:mb-[30px] md:text-[clamp(36px,3.34vw,48px)]">
               КУРСЫ ДЛЯ ДЕТЕЙ <br className="hidden md:block" />
               ОТ 6 ДО 15 ЛЕТ
             </h1>
-            <p className="mb-[30px] w-[216px] text-[10px] leading-[1.2] md:mb-[77px] md:w-auto md:max-w-[540px] md:text-xl md:leading-[1.15]">
+            <p className="mb-8 max-w-[20rem] text-sm leading-[1.35] sm:max-w-[32rem] sm:text-base md:mb-10 md:max-w-[540px] md:text-xl md:leading-[1.15] lg:mb-[77px]">
               IT NOKADY — это образовательная академия, где каждый может
               получить современные знания и начать карьеру в сфере IT.
             </p>
             <Link
-              className="inline-flex h-[57px] w-[167px] items-center justify-center gap-2 rounded-[10px] bg-kids-blue px-2 text-[10px] font-medium whitespace-nowrap text-white shadow-[0_15px_8px_#0003] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#087e96] md:h-[91px] md:w-[305px] md:gap-3 md:px-4 md:text-[22px]"
+              className="inline-flex h-14 w-fit max-w-full items-center justify-center gap-2.5 rounded-[10px] bg-kids-blue px-6 text-base font-medium whitespace-nowrap text-white shadow-[0_15px_8px_#0003] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#087e96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kids-blue sm:h-16 sm:gap-3 sm:px-7 sm:text-lg md:h-[72px] md:text-xl lg:h-[91px] lg:w-[305px] lg:px-4 lg:text-[22px]"
               href="/kids/enroll"
             >
-              Записаться на курс{" "}
+              Записаться на курс
               <img
-                className="size-[15px] shrink-0 object-contain md:size-[35px]"
+                className="size-5 shrink-0 object-contain sm:size-6 md:size-7 lg:size-[35px]"
                 src="/images/kids/figma-assets/arrow-forward.svg"
                 alt=""
               />
             </Link>
           </div>
-          <div className="h-[461px] w-full bg-brand-placeholder md:justify-self-end" />
+          <div className="order-first h-[461px] w-full bg-brand-placeholder md:order-none md:justify-self-end" />
         </section>
         <CourseOrbit />
         <KidsEnrollment />

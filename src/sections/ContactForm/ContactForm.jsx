@@ -19,7 +19,7 @@ export default function ContactForm({
       id="contact"
       className="w-full py-16 font-['Roboto']"
     >
-      <div className="mx-auto px-6 sm:px-8 lg:px-16 grid w-full max-w-7xl grid-cols-1 items-center gap-10 min-[1180px]:translate-x-[15px] min-[1180px]:grid-cols-[250px_537px] min-[1180px]:gap-[280px]">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 sm:px-8 lg:px-16 min-[1180px]:grid-cols-[minmax(0,250px)_minmax(0,1fr)] min-[1180px]:gap-8">
         {/* Column 1: Animated Robot Anchor */}
         <div className="hidden min-[1180px]:flex h-[235px] w-full justify-center min-[1180px]:justify-start">
           <RobotAnchor
@@ -31,7 +31,7 @@ export default function ContactForm({
           />
         </div>
 
-        <div className="w-full">
+        <div className="w-full min-w-0 min-[1180px]:max-w-[537px] min-[1180px]:justify-self-end">
           <AnimatedSection className="mb-[30px] text-center" y={16}>
             <SectionTitle
               eyebrow="ЗАПИСАТЬСЯ НА КУРС"

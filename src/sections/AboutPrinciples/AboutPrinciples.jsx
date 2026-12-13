@@ -13,35 +13,35 @@ const PRINCIPLES = [
     title: "Качество",
     description: "Практика на реальных задачах",
     icon: principleFolder,
-    place: "wide:col-start-1 wide:row-start-1",
+    place: "xl:col-start-1 xl:row-start-1 xl:justify-self-start",
   },
   {
     id: "growth",
     title: "Развитие",
     description: "Помощь в поиске работы после курса",
     icon: principleBusiness,
-    place: "wide:col-start-3 wide:row-start-1",
+    place: "xl:col-start-3 xl:row-start-1 xl:justify-self-end",
   },
   {
     id: "practice",
     title: "Практика",
     description: "Поддержка опытных преподавателей",
     icon: principleGroup,
-    place: "wide:col-start-1 wide:row-start-2",
+    place: "xl:col-start-1 xl:row-start-2 xl:justify-self-start",
   },
   {
     id: "support",
     title: "Поддержка",
     description: "Помощь и ответы на вопросы",
     icon: principleChat,
-    place: "wide:col-start-3 wide:row-start-2",
+    place: "xl:col-start-3 xl:row-start-2 xl:justify-self-end",
   },
 ];
 
 function PrincipleCard({ principle }) {
   const iconSrc = getAssetSrc(principle.icon);
   return (
-    <li className={`flex w-full flex-col items-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] wide:w-[305px] ${principle.place}`}>
+    <li className={`flex w-full min-w-0 flex-col items-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] xl:max-w-[305px] ${principle.place}`}>
       {iconSrc && (
         <img src={iconSrc} alt="" width={ICON_SIZE_PX} height={ICON_SIZE_PX} className="shrink-0" />
       )}
@@ -57,25 +57,25 @@ function PrincipleCard({ principle }) {
 
 export default function AboutPrinciples() {
   return (
-    <section className="w-full px-6 pb-16 pt-[21px] sm:px-8 lg:px-16 wide:px-20 wide:pb-[90px]" aria-labelledby="about-principles-title">
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center">
+    <section className="w-full pb-16 pt-[21px] lg:pb-20" aria-labelledby="about-principles-title">
+      <div className="mx-auto flex w-full max-w-7xl flex-col items-center px-6 sm:px-8 lg:px-16">
         <p className="text-center text-[20px] font-medium leading-[23px] text-[#d30b22]">
           НАШИ ПРИНЦИПЫ
         </p>
         <h2 id="about-principles-title" className="mt-[10px] text-center text-[32px] font-medium leading-[1.18] text-black sm:text-[40px] sm:leading-[47px]">
           Что для нас важно
         </h2>
-        <div className="relative mt-8 w-full wide:mt-[45px]">
-          <div className="relative z-10 mx-auto mb-8 w-fit wide:absolute wide:left-1/2 wide:top-[60px] wide:mb-0 wide:-translate-x-1/2">
+        <div className="relative mt-8 w-full min-w-0 xl:mt-[45px]">
+          <div className="relative z-10 mx-auto mb-8 w-fit xl:absolute xl:left-1/2 xl:top-[60px] xl:mb-0 xl:-translate-x-1/2">
             <RobotAnchor
               id="about-principles"
               mode="local"
               pose="neutral"
               enterSide="left"
-              className="h-[268px] w-[244px]"
+              className="h-[200px] w-[180px] sm:h-[240px] sm:w-[220px] xl:h-[268px] xl:w-[244px]"
             />
           </div>
-          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 wide:grid-cols-[305px_minmax(0,1fr)_305px] wide:gap-x-0 wide:gap-y-5">
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-[minmax(0,305px)_minmax(240px,1fr)_minmax(0,305px)] xl:gap-x-6 xl:gap-y-5">
             {PRINCIPLES.map((principle) => (
               <PrincipleCard key={principle.id} principle={principle} />
             ))}

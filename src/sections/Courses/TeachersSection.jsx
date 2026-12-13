@@ -25,7 +25,7 @@ export default function TeachersSection() {
           />
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 xl:mt-[63px] xl:gap-[20px]">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:mt-[63px] xl:grid-cols-3 xl:gap-[20px]">
           {TEACHERS.map((teacher) => (
             <article
               key={teacher.id}

@@ -37,7 +37,7 @@ export default function Hero({
         className="mx-auto grid w-full px-6 sm:px-8 lg:px-16 max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-5 lg:gap-4"
         stagger={0.15}
       >
-        <div className="order-1 lg:order-none lg:col-span-3 w-full flex flex-col justify-between h-full">
+        <div className="order-last lg:order-none lg:col-span-3 w-full flex flex-col justify-between h-full">
           <div className="flex w-full flex-col">
             {badge && (
               <span className="mb-5 block text-[18px] font-medium uppercase leading-normal text-black">
@@ -74,9 +74,9 @@ export default function Hero({
         </div>
 
         {rightContent ? (
-          rightContent
+          <div className="order-first w-full lg:order-none lg:col-span-2">{rightContent}</div>
         ) : (
-          <div className="lg:col-span-2 w-full h-[461px] bg-[#D9D9D9] lg:justify-self-end"></div>
+          <div className="order-first lg:order-none lg:col-span-2 w-full h-[461px] bg-[#D9D9D9] lg:justify-self-end"></div>
         )}
       </AnimatedSection>
     </section>

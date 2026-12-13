@@ -63,79 +63,77 @@ export default function Contacts({
 
   return (
     <div className="w-full font-['Roboto']">
-      
-      {/* Hero Section */}
-      <section className="w-full px-6 pt-16 pb-20 sm:px-8 lg:px-16 lg:pt-[129px] lg:pb-[105px]">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_537px] lg:gap-0">
-        <div className="flex w-full flex-col lg:min-h-[501px]">
-          {badge && (
-            <span className="mb-5 block text-[18px] font-medium uppercase leading-normal text-black">
-              {badge}
-            </span>
-          )}
-          
-          <h1 className="mb-[30px] max-w-[397px] text-[46px] font-bold leading-[1.17] text-[#D10C1E]">
-            {title}
-          </h1>
-
-          {description && (
-            <p className="mb-0 max-w-[397px] text-[18px] font-medium leading-[1.28] text-black">
-              {description}
-            </p>
-          )}
-
-          <Link
-            href={ctaHref}
-            className="mt-12 inline-flex h-[91px] w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[20px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl lg:mt-auto"
-          >
-            <span>{ctaText}</span>
-            {resolvedArrow && (
-              <img src={resolvedArrow} alt="arrow" className="h-[30px] w-[30px] shrink-0 object-contain" />
+      <section className="w-full pb-16 pt-12 lg:pb-20 lg:pt-24">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-10 px-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,537px)] lg:gap-8 lg:px-16">
+          <div className="order-last flex min-w-0 flex-col lg:order-none">
+            {badge && (
+              <span className="mb-5 block text-[16px] font-medium uppercase leading-normal text-black sm:text-[18px]">
+                {badge}
+              </span>
             )}
-          </Link>
-        </div>
-
-        {rightHeroContent ? (
-          rightHeroContent
-        ) : (
-          <div className="h-[461px] w-full max-w-[537px] bg-[#D9D9D9] lg:justify-self-end"></div>
-        )}
+            <h1 className="mb-6 max-w-[397px] text-[32px] font-bold leading-[1.17] text-[#D10C1E] sm:text-[40px] lg:mb-[30px] lg:text-[46px]">
+              {title}
+            </h1>
+            {description && (
+              <p className="mb-0 max-w-[397px] text-[16px] font-medium leading-[1.28] text-black sm:text-[18px]">
+                {description}
+              </p>
+            )}
+            <Link
+              href={ctaHref}
+              className="mt-10 inline-flex h-[64px] w-full max-w-[257px] items-center justify-center gap-3 rounded-[10px] bg-[#D30B22] px-4 text-[18px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl sm:h-[72px] sm:text-[20px] lg:mt-auto lg:h-[91px] lg:gap-[15px] lg:px-[13px]"
+            >
+              <span>{ctaText}</span>
+              {resolvedArrow && (
+                <img src={resolvedArrow} alt="" className="h-7 w-7 shrink-0 object-contain lg:h-[30px] lg:w-[30px]" />
+              )}
+            </Link>
+          </div>
+          {rightHeroContent ? (
+            <div className="order-first min-w-0 w-full max-w-[537px] justify-self-center lg:order-none lg:justify-self-end">
+              {rightHeroContent}
+            </div>
+          ) : (
+            <div
+              className="order-first mx-auto aspect-[537/461] w-full min-w-0 max-w-[537px] self-center bg-[#D9D9D9] lg:order-none lg:mx-0 lg:self-start lg:justify-self-end"
+              aria-hidden="true"
+            />
+          )}
         </div>
       </section>
-
-      {/* Cards & Mascot Section */}
-      <section className="w-full px-6 pb-24 pt-12 sm:px-8 lg:px-[46px] lg:pt-[39px]">
-        <h2 className="mb-[83px] text-center text-[36px] font-medium leading-normal text-black">Контакты</h2>
-        
-        <div className="mx-auto mb-16 grid w-full max-w-7xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {contactCards.map((card, idx) => (
-            <div
-              key={card.id || idx}
-              className="min-h-[171px] rounded-2xl border border-[#F2E3DC] bg-[#FAF2EE] p-6 shadow-md"
-            >
-              <div className="mb-6 flex items-center gap-2.5 text-[20px] font-medium text-[#D30B22]">
-                {resolvedCardIcon && (
-                  <img src={resolvedCardIcon} alt="Pin" className="h-6 w-6 object-contain" />
-                )}
-                <span>{card.title}</span>
+      <section className="w-full pb-16 pt-4 lg:pb-24 lg:pt-8">
+        <div className="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16">
+          <h2 className="mb-10 text-center text-[28px] font-medium leading-normal text-black sm:text-[32px] lg:mb-[83px] lg:text-[36px]">
+            Контакты
+          </h2>
+          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+            {contactCards.map((card, idx) => (
+              <div
+                key={card.id || idx}
+                className="min-h-[171px] min-w-0 rounded-2xl border border-[#F2E3DC] bg-[#FAF2EE] p-6 shadow-md"
+              >
+                <div className="mb-6 flex items-center gap-2.5 text-[18px] font-medium text-[#D30B22] sm:text-[20px]">
+                  {resolvedCardIcon && (
+                    <img src={resolvedCardIcon} alt="" className="h-6 w-6 shrink-0 object-contain" />
+                  )}
+                  <span className="min-w-0">{card.title}</span>
+                </div>
+                <p className="break-words text-[16px] leading-[1.2] text-black sm:text-[18px]">
+                  {card.text}
+                </p>
               </div>
-              <p className="text-[18px] leading-[1.2] text-black">
-                {card.text}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {showRobot && resolvedRobotImage && (
-          <div className="flex justify-center">
-            <img 
-              src={resolvedRobotImage} 
-              alt="Robot Mascot" 
-              style={{ width: '270px', height: 'auto' }}
-              className="object-contain" 
-            />
+            ))}
           </div>
-        )}
+          {showRobot && resolvedRobotImage && (
+            <div className="mt-12 flex justify-center lg:mt-16">
+              <img
+                src={resolvedRobotImage}
+                alt=""
+                className="h-auto w-full max-w-[270px] object-contain"
+              />
+            </div>
+          )}
+        </div>
       </section>
     </div>
   );

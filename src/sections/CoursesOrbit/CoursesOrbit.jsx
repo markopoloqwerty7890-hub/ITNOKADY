@@ -23,13 +23,15 @@ function polarToPercent(angleDeg, radius) {
     top: `${roundPercent(50 - radius * Math.cos(rad))}%`,
   };
 }
-export default function CoursesOrbit() {
+const DEFAULT_TITLE = "Наши курсы";
+
+export default function CoursesOrbit({ title = DEFAULT_TITLE }) {
   const { openCourse, loadingCourseId, isLoading } = useCourseOpener();
 
   return (
     <section id="courses" className="container-page py-20">
       <SectionTitle
-        title="Наши курсы"
+        title={title}
         align="center"
         className="mx-auto mb-10"
       />

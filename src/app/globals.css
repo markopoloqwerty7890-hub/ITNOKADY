@@ -15,6 +15,7 @@
   --font-sans: "Roboto", "Inter", "Manrope", system-ui, -apple-system, sans-serif;
 
   --container-page: 80rem;
+  --breakpoint-wide: 90rem;
 }
 
 @layer base {

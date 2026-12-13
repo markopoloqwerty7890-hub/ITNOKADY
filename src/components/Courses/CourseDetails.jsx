@@ -20,7 +20,6 @@ import {
   formatMoney,
 } from "../../lib/coursePricing";
 import CourseCartSummary from "./CourseCartSummary";
-import TiltCard from "../TiltCard/TiltCard";
 import AnimatedPrice from "../AnimatedPrice/AnimatedPrice";
 import "./courses-system.css";
 
@@ -29,14 +28,45 @@ const formatPercent = (val) => String(Math.round(val));
 const TAB_FULL = "full";
 const TAB_CUSTOM = "custom";
 
-const TAB_BASE =
-  "flex h-full items-center justify-center rounded-[21px] px-2 text-center text-[15px] font-medium leading-tight select-none transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D30B22]/40 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[16px]";
-const TAB_ACTIVE =
-  "border border-[#B30A1E] bg-[#D30B22] text-white shadow-[0_6px_14px_-4px_rgba(211,11,34,0.5),0_2px_4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] hover:shadow-[0_10px_20px_-6px_rgba(211,11,34,0.55),0_3px_6px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] active:shadow-[0_2px_4px_-1px_rgba(211,11,34,0.4),inset_0_2px_4px_rgba(0,0,0,0.2)]";
-const TAB_INACTIVE =
-  "border border-[#D30B22]/35 bg-white text-[#D30B22] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_3px_6px_-2px_rgba(0,0,0,0.08),inset_0_-2px_0_rgba(211,11,34,0.06)] hover:border-[#D30B22]/60 hover:bg-[#FFF7F8] hover:shadow-[0_6px_12px_-4px_rgba(0,0,0,0.14),0_2px_3px_rgba(0,0,0,0.06),inset_0_-2px_0_rgba(211,11,34,0.08)] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.12)]";
+const TAB_MOTION =
+  "flex h-full items-center justify-center rounded-[21px] px-2 text-center text-[15px] font-medium leading-tight select-none transition-all duration-200 ease-out hover:-translate-y-0.5 active:translate-y-px focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:text-[16px]";
 
-function CheckCircle({ checked }) {
+const ACCENTS = {
+  red: {
+    tabBase: `${TAB_MOTION} focus-visible:ring-[#D30B22]/40`,
+    tabActive:
+      "border border-[#B30A1E] bg-[#D30B22] text-white shadow-[0_6px_14px_-4px_rgba(211,11,34,0.5),0_2px_4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] hover:shadow-[0_10px_20px_-6px_rgba(211,11,34,0.55),0_3px_6px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] active:shadow-[0_2px_4px_-1px_rgba(211,11,34,0.4),inset_0_2px_4px_rgba(0,0,0,0.2)]",
+    tabInactive:
+      "border border-[#D30B22]/35 bg-white text-[#D30B22] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_3px_6px_-2px_rgba(0,0,0,0.08),inset_0_-2px_0_rgba(211,11,34,0.06)] hover:border-[#D30B22]/60 hover:bg-[#FFF7F8] hover:shadow-[0_6px_12px_-4px_rgba(0,0,0,0.14),0_2px_3px_rgba(0,0,0,0.06),inset_0_-2px_0_rgba(211,11,34,0.08)] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.12)]",
+    text: "text-[#D30B22]",
+    button: "bg-[#D30B22] hover:bg-[#bd091e]",
+    card: "border-[#D30B22]",
+    tablist: "border-[#D30B22]/15",
+    rowHover: "hover:bg-[#D30B22]/5",
+    rowChecked: "bg-[#D30B22]/[0.04]",
+    selectAllOn: "border-[#D30B22] bg-white text-[#D30B22] hover:bg-[#D30B22]/5",
+    selectAllOff: "border-[#D30B22] bg-[#D30B22] text-white hover:bg-[#bd091e]",
+    check: "#D30B22",
+  },
+  blue: {
+    tabBase: `${TAB_MOTION} focus-visible:ring-[#0897b9]/40`,
+    tabActive:
+      "border border-[#067e96] bg-[#0897b9] text-white shadow-[0_6px_14px_-4px_rgba(8,151,185,0.5),0_2px_4px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] hover:shadow-[0_10px_20px_-6px_rgba(8,151,185,0.55),0_3px_6px_rgba(0,0,0,0.14),inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-3px_0_rgba(0,0,0,0.14)] active:shadow-[0_2px_4px_-1px_rgba(8,151,185,0.4),inset_0_2px_4px_rgba(0,0,0,0.2)]",
+    tabInactive:
+      "border border-[#0897b9]/35 bg-white text-[#0897b9] shadow-[0_1px_2px_rgba(0,0,0,0.06),0_3px_6px_-2px_rgba(0,0,0,0.08),inset_0_-2px_0_rgba(8,151,185,0.06)] hover:border-[#0897b9]/60 hover:bg-[#F3FBFD] hover:shadow-[0_6px_12px_-4px_rgba(0,0,0,0.14),0_2px_3px_rgba(0,0,0,0.06),inset_0_-2px_0_rgba(8,151,185,0.08)] active:shadow-[inset_0_2px_4px_rgba(0,0,0,0.12)]",
+    text: "text-[#0897b9]",
+    button: "bg-[#0897b9] hover:bg-[#087e96]",
+    card: "border-[#0897b9]",
+    tablist: "border-[#0897b9]/15",
+    rowHover: "hover:bg-[#0897b9]/5",
+    rowChecked: "bg-[#0897b9]/[0.04]",
+    selectAllOn: "border-[#0897b9] bg-white text-[#0897b9] hover:bg-[#0897b9]/5",
+    selectAllOff: "border-[#0897b9] bg-[#0897b9] text-white hover:bg-[#087e96]",
+    check: "#0897b9",
+  },
+};
+
+function CheckCircle({ checked, color }) {
   return (
     <svg
       width="24"
@@ -49,15 +79,15 @@ function CheckCircle({ checked }) {
         cx="12"
         cy="12"
         r="10.5"
-        stroke={checked ? "#D30B22" : "#C9C9C9"}
+        stroke={checked ? color : "#C9C9C9"}
         strokeWidth="1.3"
-        fill={checked ? "#D30B22" : "none"}
+        fill={checked ? color : "none"}
         fillOpacity={checked ? 0.08 : 0}
       />
       {checked && (
         <path
           d="M7.5 12.4l3 3 6-6.4"
-          stroke="#D30B22"
+          stroke={color}
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -67,12 +97,26 @@ function CheckCircle({ checked }) {
   );
 }
 
-export default function CourseDetails({ direction }) {
+export default function CourseDetails({
+  direction,
+  accent = "red",
+  selection = "cart",
+  backHref = "/#courses",
+  backLabel = "← Все направления",
+  enrollHref = "/enroll",
+  robotColor = "default",
+  robotClassName = "mb-6 h-[176px] w-[160px] shrink-0",
+  showCart = true,
+  showIntro = true,
+  rules = DISCOUNT_RULES,
+}) {
+  const theme = ACCENTS[accent] ?? ACCENTS.red;
   const router = useRouter();
   const cart = useCourseCart();
   const allIds = direction.courses.map((c) => c.id);
-
-  const selectedIds = cart.getSelected(direction.id);
+  const [localSelectedIds, setLocalSelectedIds] = useState(allIds);
+  const isLocalSelection = selection === "local";
+  const selectedIds = isLocalSelection ? localSelectedIds : cart.getSelected(direction.id);
   const allSelected = selectedIds.length === allIds.length;
   const [tabOverride, setTabOverride] = useState(null);
   const tab =
@@ -80,58 +124,75 @@ export default function CourseDetails({ direction }) {
     (selectedIds.length > 0 && !allSelected ? TAB_CUSTOM : TAB_FULL);
 
   // Расчёт ТОЛЬКО этого направления: по выбору (вкладка "Подобрать") или по полному пакету
-  const current = calculateDirectionPricing(direction, selectedIds);
-  const pack = calculateDirectionPricing(direction, allIds);
+  const current = calculateDirectionPricing(direction, selectedIds, rules);
+  const pack = calculateDirectionPricing(direction, allIds, rules);
   const view = tab === TAB_FULL ? pack : current;
   const showEmpty = tab === TAB_CUSTOM && current.selectedCount === 0;
 
+  const applySelection = (nextIds) => {
+    if (isLocalSelection) {
+      setLocalSelectedIds(nextIds);
+      return;
+    }
+    cart.setDirectionCourses(direction.id, nextIds);
+  };
+
   const toggleAll = () => {
     const nextIds = allSelected ? [] : allIds;
-    cart.setDirectionCourses(direction.id, nextIds);
+    applySelection(nextIds);
     setTabOverride(nextIds.length === allIds.length ? TAB_FULL : null);
   };
 
   const handleToggleCourse = (courseId) => {
     const isRemoving = selectedIds.includes(courseId);
-    const nextCount = isRemoving
-      ? selectedIds.length - 1
-      : selectedIds.length + 1;
-
-    cart.toggleCourse(direction.id, courseId);
+    const nextIds = isRemoving
+      ? selectedIds.filter((id) => id !== courseId)
+      : [...selectedIds, courseId];
+    const nextCount = nextIds.length;
+    if (isLocalSelection) {
+      setLocalSelectedIds(nextIds);
+    } else {
+      cart.toggleCourse(direction.id, courseId);
+    }
     setTabOverride(nextCount === allIds.length ? TAB_FULL : TAB_CUSTOM);
   };
 
   let hint;
-  if (tab === TAB_FULL) {
+  if (rules.fullPercent === 0 && rules.partialPercent === 0) {
+    hint = tab === TAB_FULL
+      ? "Полный пакет включает все курсы"
+      : "Отметьте курсы, чтобы пересчитать стоимость";
+  } else if (tab === TAB_FULL) {
     hint = pack.percent
       ? `Все ${pack.totalCourses} курсов направления со скидкой ${pack.percent}%`
       : "Скидка за полный пакет недоступна для этого направления";
   } else if (current.isFull) {
     hint = `Выбраны все курсы направления — максимальная скидка ${current.percent}%`;
   } else if (current.selectedCount === 0) {
-    hint = `Выберите 2 и более курса — скидка ${DISCOUNT_RULES.partialPercent}%, все ${allIds.length} — ${DISCOUNT_RULES.fullPercent}%`;
-  } else if (current.selectedCount < DISCOUNT_RULES.minCoursesForDiscount) {
-    hint = `Добавьте ещё курс — скидка ${DISCOUNT_RULES.partialPercent}%`;
+    hint = `Выберите 2 и более курса — скидка ${rules.partialPercent}%, все ${allIds.length} — ${rules.fullPercent}%`;
+  } else if (current.selectedCount < rules.minCoursesForDiscount) {
+    hint = `Добавьте ещё курс — скидка ${rules.partialPercent}%`;
   } else {
-    hint = `Выберите все ${allIds.length} курсов — скидка ${DISCOUNT_RULES.fullPercent}%`;
+    hint = `Выберите все ${allIds.length} курсов — скидка ${rules.fullPercent}%`;
   }
 
-  const canEnroll = cart.pricing.count > 0;
+  const canEnroll = isLocalSelection ? selectedIds.length > 0 : cart.pricing.count > 0;
+  const hasDiscount = rules.fullPercent > 0 || rules.partialPercent > 0;
 
   return (
     <section
-      className="w-full py-10 px-6 sm:px-8 lg:px-16 lg:py-16"
+      className={showIntro ? "w-full py-10 px-6 sm:px-8 lg:px-16 lg:py-16" : "w-full"}
       data-testid="course-details"
       data-course-id={direction.id}
+      data-accent={accent}
     >
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12">
-        {/* ───────── ЛЕВАЯ ЧАСТЬ ───────── */}
-        <div className="flex flex-col lg:sticky lg:top-28 lg:pt-12">
+      <div className={showIntro ? "mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12" : "flex w-full flex-col items-center"}>
+        {showIntro && <div className="flex flex-col lg:sticky lg:top-28 lg:pt-12">
           <Link
-            href="/#courses"
-            className="mb-6 text-[15px] font-medium text-[#D30B22] hover:underline"
+            href={backHref}
+            className={`mb-6 text-[15px] font-medium hover:underline ${theme.text}`}
           >
-            ← Все направления
+            {backLabel}
           </Link>
           <h1
             className="mb-8 text-[32px] font-medium leading-tight text-black"
@@ -145,11 +206,11 @@ export default function CourseDetails({ direction }) {
 
           <button
             type="button"
-            onClick={() => canEnroll && router.push("/enroll")}
+            onClick={() => canEnroll && router.push(enrollHref)}
             disabled={!canEnroll}
             title={canEnroll ? undefined : "Сначала выберите хотя бы один курс"}
             data-testid="enroll-button"
-            className="inline-flex h-[80px] w-full max-w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[18px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] disabled:cursor-not-allowed disabled:opacity-50"
+            className={`inline-flex h-[80px] w-full max-w-[257px] items-center justify-center gap-[15px] rounded-[10px] px-[13px] text-[18px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${theme.button}`}
           >
             <span>Записаться на курс</span>
             <img
@@ -168,20 +229,16 @@ export default function CourseDetails({ direction }) {
           >
             Выберите курсы справа, чтобы записаться
           </p>
-        </div>
+        </div>}
 
         {/* ───────── ПРАВАЯ ЧАСТЬ ───────── */}
         <div className="flex w-full flex-col items-center">
-          <Robot className="mb-6 h-[176px] w-[160px] shrink-0" />
+          <Robot color={robotColor} className={robotClassName} />
 
-          <div
-            maxTilt={8}
-            lift={-3}
-            className="w-full overflow-hidden rounded-[30px] border border-[#D30B22] bg-white"
-          >
+          <div className={`w-full overflow-hidden rounded-[30px] border bg-white ${theme.card}`}>
             <div
               role="tablist"
-              className="grid h-[66px] grid-cols-2 gap-2 border-b border-[#D30B22]/15 p-2"
+              className={`grid h-[66px] grid-cols-2 gap-2 border-b p-2 ${theme.tablist}`}
             >
               <button
                 type="button"
@@ -189,7 +246,7 @@ export default function CourseDetails({ direction }) {
                 aria-selected={tab === TAB_FULL}
                 data-testid="tab-full"
                 onClick={() => setTabOverride(TAB_FULL)}
-                className={`${TAB_BASE} ${tab === TAB_FULL ? TAB_ACTIVE : TAB_INACTIVE}`}
+                className={`${theme.tabBase} ${tab === TAB_FULL ? theme.tabActive : theme.tabInactive}`}
               >
                 Полный пакет
               </button>
@@ -199,7 +256,7 @@ export default function CourseDetails({ direction }) {
                 aria-selected={tab === TAB_CUSTOM}
                 data-testid="tab-custom"
                 onClick={() => setTabOverride(TAB_CUSTOM)}
-                className={`${TAB_BASE} ${tab === TAB_CUSTOM ? TAB_ACTIVE : TAB_INACTIVE}`}
+                className={`${theme.tabBase} ${tab === TAB_CUSTOM ? theme.tabActive : theme.tabInactive}`}
               >
                 Подобрать курсы
               </button>
@@ -217,21 +274,23 @@ export default function CourseDetails({ direction }) {
                       aria-checked={checked}
                       data-testid={`course-${course.id}`}
                       onClick={() => handleToggleCourse(course.id)}
-                      className={`grid w-full grid-cols-[minmax(0,1fr)_96px_32px] items-center gap-2 border-b border-[#D9D9D9] px-[10px] py-[14px] text-left transition-colors hover:bg-[#D30B22]/5 ${checked ? "bg-[#D30B22]/[0.04]" : ""}`}
+                      className={`grid w-full grid-cols-[minmax(0,1fr)_96px_32px] items-center gap-2 border-b border-[#D9D9D9] px-[10px] py-[14px] text-left transition-colors ${theme.rowHover} ${checked ? theme.rowChecked : ""}`}
                     >
                       <span className="min-w-0">
                         <span className="block text-[16px] font-medium text-black">
                           {course.title}
                         </span>
-                        <span className="block text-[13px] font-normal leading-snug text-black/60">
-                          {course.description}
-                        </span>
+                        {course.description ? (
+                          <span className="block text-[13px] font-normal leading-snug text-black/60">
+                            {course.description}
+                          </span>
+                        ) : null}
                       </span>
                       <span className="text-center text-[16px] font-medium whitespace-nowrap text-black">
                         {formatMoney(course.price)} {CURRENCY_LABEL_TABLE}
                       </span>
                       <span className="flex justify-end">
-                        <CheckCircle checked={checked} />
+                        <CheckCircle checked={checked} color={theme.check} />
                       </span>
                     </button>
                   </li>
@@ -247,7 +306,7 @@ export default function CourseDetails({ direction }) {
                   {current.selectedCount} из {allIds.length}
                 </span>
               </div>
-              <div className="flex justify-between text-[#D30B22]">
+              <div className={`flex justify-between ${theme.text}`}>
                 <span>
                   {tab === TAB_FULL ? "Общая сумма (все курсы)" : "Общая сумма"}
                 </span>
@@ -257,24 +316,28 @@ export default function CourseDetails({ direction }) {
                   data-testid="course-total"
                 />
               </div>
-              <div className="flex justify-between text-black">
-                <span>Скидка направления</span>
-                <AnimatedPrice
-                  value={showEmpty ? 0 : view.percent}
-                  format={formatPercent}
-                  suffix="%"
-                  data-testid="direction-percent"
-                />
-              </div>
-              <div className="flex justify-between text-black">
-                <span>Экономия</span>
-                <AnimatedPrice
-                  value={showEmpty ? 0 : view.savings}
-                  suffix={` ${CURRENCY_LABEL}`}
-                  data-testid="direction-savings"
-                />
-              </div>
-              <div className="flex justify-between border-t border-[#D9D9D9] pt-2 text-[#D30B22]">
+              {hasDiscount && (
+                <div className="flex justify-between text-black">
+                  <span>Скидка направления</span>
+                  <AnimatedPrice
+                    value={showEmpty ? 0 : view.percent}
+                    format={formatPercent}
+                    suffix="%"
+                    data-testid="direction-percent"
+                  />
+                </div>
+              )}
+              {hasDiscount && (
+                <div className="flex justify-between text-black">
+                  <span>Экономия</span>
+                  <AnimatedPrice
+                    value={showEmpty ? 0 : view.savings}
+                    suffix={` ${CURRENCY_LABEL}`}
+                    data-testid="direction-savings"
+                  />
+                </div>
+              )}
+              <div className={`flex justify-between border-t border-[#D9D9D9] pt-2 ${theme.text}`}>
                 <span>Итого</span>
                 <AnimatedPrice
                   value={showEmpty ? 0 : view.total}
@@ -297,15 +360,17 @@ export default function CourseDetails({ direction }) {
               type="button"
               onClick={toggleAll}
               data-testid="select-all"
-              className={`h-[52px] rounded-[10px] border border-[#D30B22] text-[16px] font-medium transition-colors ${allSelected ? "bg-white text-[#D30B22] hover:bg-[#D30B22]/5" : "bg-[#D30B22] text-white hover:bg-[#bd091e]"}`}
+              className={`h-[52px] rounded-[10px] border text-[16px] font-medium transition-colors ${allSelected ? theme.selectAllOn : theme.selectAllOff}`}
             >
               {allSelected
                 ? "Снять выбор со всех курсов направления"
                 : `Выбрать все курсы направления${pack.percent ? ` (−${pack.percent}%)` : ""}`}
             </button>
-            <div className="[overflow-anchor:none] lg:min-h-[560px]">
-              <CourseCartSummary />
-            </div>
+            {showCart && (
+              <div className="[overflow-anchor:none] lg:min-h-[560px]">
+                <CourseCartSummary />
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -3,8 +3,17 @@
 import Link from "next/link";
 import { RobotAnchorProvider } from "@/components/Robot/RobotAnchorProvider";
 import RobotAnchor from "@/components/Robot/RobotAnchor";
+import CourseLoadingOverlay from "@/components/Courses/CourseLoadingOverlay";
 import { KIDS_COURSES } from "@/constants/kids-courses";
 import { useContactForm } from "@/hooks/useContactForm";
+import { useCourseOpener } from "@/hooks/useCourseOpener";
+
+const KIDS_LOADING_RING = "#0897b9";
+const getKidsCourseHref = (courseId) => `/kids/courses/${courseId}`;
+
+function canOpenKidsCourse(courseId) {
+  return KIDS_COURSES.some((course) => course.id === courseId);
+}
 
 const ORBIT_ORDER = [
   "minecraft",
@@ -16,10 +25,12 @@ const ORBIT_ORDER = [
   "roblox",
 ];
 
-function KidsCourseCard({ course }) {
+function KidsCourseCard({ course, onOpen, isLoading }) {
   return (
-    <Link
-      href={`/kids/courses/${course.id}`}
+    <button
+      type="button"
+      onClick={() => onOpen(course.id)}
+      disabled={isLoading}
       className="kids-mobile-course-card"
     >
       <img src={course.image} alt="" />
@@ -29,11 +40,16 @@ function KidsCourseCard({ course }) {
         Подробнее{" "}
         <img src="/images/kids/figma-assets/arrow-forward-blue.svg" alt="" />
       </span>
-    </Link>
+    </button>
   );
 }
 
 function CourseOrbit() {
+  const { openCourse, loadingCourseId, isLoading } = useCourseOpener({
+    getHref: getKidsCourseHref,
+    canOpen: canOpenKidsCourse,
+  });
+  const loadingCourse = KIDS_COURSES.find((course) => course.id === loadingCourseId) ?? null;
   return (
     <section className="kids-section container-page" id="kids-courses">
       <h2 className="kids-section-title">Наши курсы</h2>
@@ -52,18 +68,20 @@ function CourseOrbit() {
             const course = KIDS_COURSES.find((item) => item.id === id);
             const angle = (index * (360 / ORBIT_ORDER.length) * Math.PI) / 180;
             return (
-              <Link
+              <button
                 key={course.id}
-                href={`/kids/courses/${course.id}`}
+                type="button"
                 className="kids-course-icon"
                 aria-label={`Подробнее о курсе ${course.title}`}
+                onClick={() => openCourse(course.id)}
+                disabled={isLoading}
                 style={{
                   left: `${50 + 43 * Math.sin(angle)}%`,
                   top: `${50 - 43 * Math.cos(angle)}%`,
                 }}
               >
                 <img src={course.image} alt="" />
-              </Link>
+              </button>
             );
           })}
         </div>
@@ -73,12 +91,18 @@ function CourseOrbit() {
         aria-label="Популярные курсы для детей"
       >
         {KIDS_COURSES.map((course) => (
-          <KidsCourseCard key={course.id} course={course} />
+          <KidsCourseCard key={course.id} course={course} onOpen={openCourse} isLoading={isLoading} />
         ))}
       </div>
       <p className="kids-orbit-hint">
         Нажмите на иконку, чтобы узнать о курсе и посмотреть стоимость
       </p>
+      <CourseLoadingOverlay
+        courseId={loadingCourseId}
+        title={loadingCourse?.title}
+        imageSrc={loadingCourse?.image}
+        ringColor={KIDS_LOADING_RING}
+      />
     </section>
   );
 }

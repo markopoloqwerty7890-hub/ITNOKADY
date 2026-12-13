@@ -17,7 +17,7 @@ export default function ContactForm({
   return (
     <section
       id="contact"
-      className="w-full py-16 font-['Roboto']"
+      className="w-full pt-16 font-['Roboto']"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 sm:px-8 lg:px-16 min-[1180px]:grid-cols-[minmax(0,250px)_minmax(0,1fr)] min-[1180px]:gap-8">
         {/* Column 1: Animated Robot Anchor */}

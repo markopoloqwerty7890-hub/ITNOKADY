@@ -68,7 +68,7 @@ export default function Footer({
   };
 
   return (
-    <footer className={kidsFooter ? "kids-footer w-full bg-black text-gray-300" : "w-full bg-black  py-10 text-gray-300"}>
+    <footer className={kidsFooter ? "kids-footer mt-16 w-full bg-black text-gray-300" : "mt-16 w-full bg-black py-10 text-gray-300"}>
       <div className={kidsFooter ? "kids-footer-content mx-auto  px-6 sm:px-8 lg:px-16 py-9 grid grid-cols-2 items-start gap-6 sm:grid-cols-4" : "mx-auto grid max-w-7xl grid-cols-1 items-start px-6 sm:px-8 lg:px-16 py-10 gap-8 md:grid-cols-2 lg:grid-cols-4"}>
         <div className="flex flex-col gap-4">
           <div className="flex items-center gap-2">

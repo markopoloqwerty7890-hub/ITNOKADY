@@ -101,7 +101,7 @@ export default function Contacts({
           )}
         </div>
       </section>
-      <section className="w-full pb-16 pt-4 lg:pb-24 lg:pt-8">
+      <section className="w-full pt-4 lg:pt-8">
         <div className="mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-16">
           <h2 className="mb-10 text-center text-[28px] font-medium leading-normal text-black sm:text-[32px] lg:mb-[83px] lg:text-[36px]">
             Контакты

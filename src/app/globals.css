@@ -201,10 +201,10 @@
 .kids-section-title { margin: 0 0 22px; text-align: center; font-size: 40px; line-height: 1.2; font-weight: 500; }
 .kids-orbit { position: relative; width: min(100%, 520px); aspect-ratio: 1; margin-inline: auto; }
 .kids-orbit-ring { position: absolute; inset: 0; animation: orbit-spin 70s linear infinite; }
-.kids-course-icon { position: absolute; display: grid; width: 73px; height: 73px; place-items: center; padding: 0; border: 0; transform: translate(-50%, -50%); border-radius: 14px; background: #fff; cursor: pointer; transition: box-shadow .2s, scale .2s; }
+.kids-course-icon { position: absolute; display: grid; width: 73px; height: 73px; place-items: center; padding: 8px; border: 0; appearance: none; overflow: hidden; transform: translate(-50%, -50%); border-radius: 14px; background: #fff; box-shadow: 0 6px 16px #00000040; cursor: pointer; transition: box-shadow .2s, scale .2s; }
 .kids-course-icon:disabled { cursor: wait; opacity: .7; }
-.kids-course-icon:hover, .kids-course-icon:focus-visible { scale: 1.1; box-shadow: 0 5px 18px #0002; outline: 2px solid var(--kids-blue); }
-.kids-course-icon img { width: 73px; height: 73px; object-fit: contain; animation: orbit-counter-spin 70s linear infinite; }
+.kids-course-icon:hover, .kids-course-icon:focus-visible { scale: 1.1; box-shadow: 0 8px 22px #00000059; outline: 2px solid var(--kids-blue); }
+.kids-course-icon img { width: 100%; height: 100%; object-fit: contain; overflow: hidden; border-radius: 12px; background: #fff; animation: orbit-counter-spin 70s linear infinite; }
 .kids-orbit-robot { position: absolute; z-index: 1; left: 50%; top: 50%; width: 243px; height: 268px; transform: translate(-50%, -50%); }
 .kids-orbit-hint { margin: 52px auto 0; text-align: center; color: var(--kids-blue); font-size: 20px; }
 .kids-course-mobile-grid { display: none; }
@@ -229,7 +229,7 @@
 .kids-form p { margin: 3px 0 0; text-align: center; font-size: 20px; font-weight: 500; }
 .kids-detail { min-height: 718px; }
 .kids-detail-back { display: none; margin-bottom: 18px; color: var(--color-kids-blue); font-size: 14px; }
-.kids-detail-card { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: clamp(40px, 10.55vw, 152px); align-items: start; min-height: 718px; padding: 0; background: #fff; animation: kids-course-enter .8s cubic-bezier(.22,.75,.25,1) both; }
+.kids-detail-card { display: grid; grid-template-columns: 430px minmax(0, 1fr); gap: clamp(40px, 10.55vw, 152px); align-items: start; min-height: 718px; padding: 0; animation: kids-course-enter .8s cubic-bezier(.22,.75,.25,1) both; }
 .kids-detail-copy { align-self: start; padding-top: 104px; }
 .kids-detail-copy h1 { margin: 0 0 18px; font-size: 40px; font-weight: 500; }
 .kids-detail-copy > p:not(.kids-eyebrow) { margin: 0 0 28px; line-height: 1.6; }
@@ -257,7 +257,7 @@
 .kids-price-row strong, .kids-price-total strong:last-child { white-space: nowrap; font-weight: 500; }
 .kids-price-total { grid-template-columns: 1fr auto; border: 0; color: var(--color-kids-blue); }
 @media (min-width: 768px) and (max-width: 1023px) {
-  .kids-detail { width: 100%; min-height: 0; margin-inline: auto; padding-block: 20px 48px; }
+  .kids-detail { width: 100%; min-height: 0; margin-inline: auto; padding-block: 20px 0; }
   .kids-detail-card { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 3.5vw, 36px); min-height: 0; align-items: center; }
   .kids-detail-copy { min-width: 0; padding-top: 32px; }
   .kids-detail-copy h1 { font-size: clamp(30px, 4vw, 38px); }
@@ -276,7 +276,7 @@
   .kids-footer-content { width: 100%; margin-inline: auto; }
   .kids-footer-course-extra { display: none; }
   .kids-page .container-page { width: 100%; margin-inline: auto; }
-  .kids-page .kids-enroll { width: 100%; min-height: 0; padding-block: 0 58px; }
+  .kids-page .kids-enroll { width: 100%; min-height: 0; padding-block: 0; }
   .kids-eyebrow { margin-bottom: 7px; font-size: 10px; }
   .kids-section { padding-block: 36px 12px; }
   .kids-section-title { margin-bottom: 0; font-size: 20px; }
@@ -291,7 +291,7 @@
   .kids-mobile-course-card .kids-card-more img { width: 15px; height: 15px; object-fit: contain; }
   .kids-mobile-course-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - 16px) / 2); }
   .kids-orbit-hint { margin-top: 26px; font-size: 13px; }
-  .kids-enroll { width: 100%; min-height: 0; padding-block: 0 58px; }
+  .kids-enroll { width: 100%; min-height: 0; padding-block: 0; }
   .kids-enroll-heading { margin-bottom: 60px; }
   .kids-enroll-heading p { margin-bottom: 10px; font-size: 13px; }
   .kids-enroll-heading h2 { font-size: 20px; line-height: 1.15; }
@@ -302,7 +302,7 @@
   .kids-form input, .kids-form select, .kids-form button { height: 48px; min-height: 48px; font-size: 16px; }
   .kids-form select { background-size: 25px 25px; }
   .kids-form p { margin-top: 10px; font-size: 14px; }
-  .kids-detail { width: 100%; min-height: 0; margin-inline: auto; padding-block: 20px 42px; }
+  .kids-detail { width: 100%; min-height: 0; margin-inline: auto; padding-block: 20px 0; }
   .kids-detail-back, .kids-detail-mobile-title { display: none; }
   .kids-detail-card { display: flex; flex-direction: column; gap: 0; min-height: 0; padding: 0; }
   .kids-detail-copy { order: 2; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding-top: 20px; }

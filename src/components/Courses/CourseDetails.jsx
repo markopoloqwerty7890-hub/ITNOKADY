@@ -181,7 +181,7 @@ export default function CourseDetails({
 
   return (
     <section
-      className={showIntro ? "w-full py-10 px-6 sm:px-8 lg:px-16 lg:py-16" : "w-full"}
+      className={showIntro ? "w-full pt-10 px-6 sm:px-8 lg:px-16 lg:pt-16" : "w-full"}
       data-testid="course-details"
       data-course-id={direction.id}
       data-accent={accent}

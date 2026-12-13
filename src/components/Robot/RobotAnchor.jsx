@@ -19,6 +19,7 @@ export default function RobotAnchor({
     mode = "fly",
     exitSide,
     enterSide = "left",
+    color = "default",
 }) {
     const markerRef = useRef(null);
     const localRef = useRef(null);
@@ -39,9 +40,9 @@ export default function RobotAnchor({
         if (!el) {
             return;
         }
-        registerAnchor(id, el, pose, { exitSide });
+        registerAnchor(id, el, pose, { exitSide, color });
         return () => unregisterAnchor(id);
-    }, [id, pose, mode, exitSide, isDesktop, isFixedProvider, registerAnchor, unregisterAnchor]);
+    }, [id, pose, mode, exitSide, color, isDesktop, isFixedProvider, registerAnchor, unregisterAnchor]);
     useEffect(() => {
         if (!isDesktop || mode !== "local") {
             return;
@@ -136,12 +137,12 @@ export default function RobotAnchor({
     if (mode === "local") {
         return (
           <div ref={localRef} className={className}>
-            <Robot className="h-full w-full" variant={robotVariant} />
+            <Robot className="h-full w-full" variant={robotVariant} color={color} />
           </div>
         );
     }
     if (!isDesktop && !isFixedProvider) {
-        return <Robot className={className} variant={robotVariant} />;
+        return <Robot className={className} variant={robotVariant} color={color} />;
     }
     return <div ref={markerRef} className={`invisible ${className}`} aria-hidden="true" />;
 }

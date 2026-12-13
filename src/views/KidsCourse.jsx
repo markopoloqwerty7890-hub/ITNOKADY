@@ -38,7 +38,7 @@ export default function KidsCourse({ courseId }) {
         <Link href={`/kids/enroll?course=${encodeURIComponent(course.title)}`} className="kids-primary-button">Записаться на курс <img className="kids-button-arrow" src="/images/kids/figma-assets/arrow-forward.svg" alt="" /></Link>
       </div>
       <div className="kids-pricing">
-        <div className="kids-pricing-robot"><Robot className="h-full w-full" variant="kids" /></div>
+        <div className="kids-pricing-robot"><Robot className="h-full w-full" color="blue" /></div>
         <div ref={listRef} className="kids-pricing-tabs" role="tablist" aria-label="Вариант обучения">
           <span ref={indicatorRef} aria-hidden="true" className="sliding-tab-indicator kids-pricing-tabs-indicator" />
           <button ref={registerTab("package")} type="button" role="tab" aria-selected={mode === "package"} onClick={() => setMode("package")}>Полный пакет</button>

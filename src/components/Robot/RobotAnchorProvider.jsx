@@ -26,6 +26,15 @@ const BASE_HEIGHT = 230;
 const easeMove = gsap.parseEase("sine.inOut");
 const RobotAnchorContext = createContext(null);
 
+function normalizeRobotColor(color) {
+    return color === "blue" ? "blue" : "default";
+}
+
+function readAnchorColor(anchorsMap, anchor) {
+    const liveColor = anchorsMap.get(anchor.id)?.color;
+    return normalizeRobotColor(liveColor ?? anchor.color);
+}
+
 export function useRobotAnchor() {
     const ctx = useContext(RobotAnchorContext);
     if (!ctx) {
@@ -50,14 +59,18 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
     const walkRef = useRef({ phase: 0, lastX: null, swing: 0, isWalking: false });
     const [isReady, setIsReady] = useState(false);
     const [anchorsVersion, setAnchorsVersion] = useState(0);
+    const [robotColor, setRobotColor] = useState("default");
+    const robotColorRef = useRef("default");
     const isDesktop = useMediaQuery("(min-width: 1024px)");
     const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 
     const registerAnchor = useCallback((id, el, anchorPose, options = {}) => {
         anchorsMapRef.current.set(id, {
+            id,
             el,
             pose: anchorPose,
             exitSide: options.exitSide,
+            color: options.color,
         });
         if (isFixedMode) {
             setAnchorsVersion((v) => v + 1);
@@ -131,9 +144,11 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
                 return [];
             }
             return entries
-                .map(({ el, pose: anchorPose }) => {
+                .map(({ id, el, pose: anchorPose, color }) => {
                     const rect = el.getBoundingClientRect();
                     return {
+                        id,
+                        color,
                         pose: anchorPose,
                         centerX: rect.left + window.scrollX + rect.width / 2,
                         centerY: rect.top + window.scrollY + rect.height / 2,
@@ -234,10 +249,40 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
                 opacity: 1,
             };
         };
+        const syncRobotColor = (color) => {
+            const nextColor = normalizeRobotColor(color);
+            if (robotColorRef.current === nextColor) {
+                return;
+            }
+            robotColorRef.current = nextColor;
+            setRobotColor(nextColor);
+        };
+        const colorOf = (anchor) => readAnchorColor(anchorsMapRef.current, anchor);
+        const resolveAnchorColor = (scrollY) => {
+            const first = docAnchors[0];
+            const last = docAnchors[docAnchors.length - 1];
+            if (scrollY <= first.scrollY) {
+                return colorOf(first);
+            }
+            if (scrollY >= last.scrollY) {
+                return colorOf(last);
+            }
+            for (let i = 0; i < docAnchors.length - 1; i += 1) {
+                const prev = docAnchors[i];
+                const next = docAnchors[i + 1];
+                if (scrollY < prev.scrollY || scrollY > next.scrollY) {
+                    continue;
+                }
+                const mid = (prev.scrollY + next.scrollY) / 2;
+                return scrollY < mid ? colorOf(prev) : colorOf(next);
+            }
+            return colorOf(last);
+        };
         const applyScroll = (scrollY) => {
             if (docAnchors.length === 0) {
                 return;
             }
+            syncRobotColor(resolveAnchorColor(scrollY));
             const first = docAnchors[0];
             const last = docAnchors[docAnchors.length - 1];
             if (scrollY <= first.scrollY) {
@@ -398,9 +443,11 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
                 return [];
             }
             const raw = entries
-                .map(({ el, pose: anchorPose, exitSide }) => {
+                .map(({ id, el, pose: anchorPose, exitSide, color }) => {
                     const rect = el.getBoundingClientRect();
                     return {
+                        id,
+                        color,
                         pose: anchorPose,
                         exitSide,
                         centerX: rect.left + window.scrollX + rect.width / 2,
@@ -448,10 +495,54 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
             setWalk(0);
         };
 
+        const syncRobotColor = (color) => {
+            const nextColor = normalizeRobotColor(color);
+            if (robotColorRef.current === nextColor) {
+                return;
+            }
+            robotColorRef.current = nextColor;
+            setRobotColor(nextColor);
+        };
+        const colorOf = (anchor) => readAnchorColor(anchorsMapRef.current, anchor);
+        const resolveFixedColor = (scrollY) => {
+            const first = docAnchors[0];
+            const last = docAnchors[docAnchors.length - 1];
+            if (prefersReducedMotion) {
+                let nearest = first;
+                let nearestDist = Infinity;
+                const viewportCenterDoc = scrollY + window.innerHeight * 0.5;
+                docAnchors.forEach((anchor) => {
+                    const dist = Math.abs(anchor.centerY - viewportCenterDoc);
+                    if (dist < nearestDist) {
+                        nearestDist = dist;
+                        nearest = anchor;
+                    }
+                });
+                return colorOf(nearest);
+            }
+            if (docAnchors.length === 1 || scrollY <= first.scrollY) {
+                return colorOf(first);
+            }
+            if (scrollY >= last.scrollY) {
+                return colorOf(last);
+            }
+            for (let i = 0; i < docAnchors.length - 1; i += 1) {
+                const prev = docAnchors[i];
+                const next = docAnchors[i + 1];
+                if (scrollY < prev.scrollY || scrollY > next.scrollY) {
+                    continue;
+                }
+                const span = Math.max(next.scrollY - prev.scrollY, 1);
+                const progress = (scrollY - prev.scrollY) / span;
+                return progress < 0.5 ? colorOf(prev) : colorOf(next);
+            }
+            return colorOf(last);
+        };
         const applyFixedScroll = (scrollY) => {
             if (docAnchors.length === 0) {
                 return;
             }
+            syncRobotColor(resolveFixedColor(scrollY));
             if (prefersReducedMotion) {
                 let nearestIndex = 0;
                 let nearestDist = Infinity;
@@ -659,7 +750,7 @@ export function RobotAnchorProvider({ children, mode = "default", robotVariant =
             style={{ width: BASE_WIDTH, height: BASE_HEIGHT }}
             aria-hidden="true"
           >
-            <Robot className="h-full w-full drop-shadow-md" variant={robotVariant} />
+            <Robot className="h-full w-full drop-shadow-md" variant={robotVariant} color={robotColor} />
           </div>
         </div>
       </RobotAnchorContext.Provider>

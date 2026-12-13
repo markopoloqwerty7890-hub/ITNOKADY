@@ -43,6 +43,9 @@ function CourseOrbit() {
         <RobotAnchor
           id="kids-orbit"
           pose="orbit"
+          color="blue"
+          mode="local"
+          enterSide="right"
           className="kids-orbit-robot"
         />
         <div className="kids-orbit-ring">
@@ -73,7 +76,7 @@ function CourseOrbit() {
         {KIDS_COURSES.slice(0, 2).map((course) => (
           <KidsCourseCard key={course.id} course={course} />
         ))}
-        <Robot className="kids-mobile-orbit-robot" variant="kids" />
+        <Robot className="kids-mobile-orbit-robot" color="blue" />
         {KIDS_COURSES.slice(2, 4).map((course) => (
           <KidsCourseCard key={course.id} course={course} />
         ))}
@@ -101,6 +104,8 @@ export function KidsEnrollment({ initialCourse = "" }) {
         <RobotAnchor
           id="kids-form"
           pose="neutral"
+          color="blue"
+          mode="local"
           className="kids-form-robot"
         />
         <form onSubmit={handleSubmit} className="kids-form">
@@ -155,38 +160,37 @@ export function KidsEnrollment({ initialCourse = "" }) {
 
 export default function Kids() {
   return (
-    <RobotAnchorProvider
-      moveRatio={0.48}
-      moveScrollPx={900}
-      robotVariant="kids"
-    >
+    <RobotAnchorProvider moveRatio={0.48} moveScrollPx={900}>
       <main className="kids-page">
-        <section className="kids-hero container-page" id="kids-hero">
-          <div className="kids-hero-copy">
-            <p className="kids-eyebrow">МЕЖДУНАРОДНАЯ IT-АКАДЕМИЯ</p>
-            <h1>
-              КУРСЫ ДЛЯ ДЕТЕЙ
-              <br className="kids-desktop-break" />
+        <section
+          id="kids-hero"
+          className="mx-auto grid w-full max-w-[80rem] grid-cols-1 items-start gap-16 px-6 pt-[77px] pb-[17px] sm:px-8 md:min-h-[645px] md:grid-cols-[1fr_0.9fr] md:items-center md:gap-12 md:py-14 lg:px-16"
+        >
+          <div className="md:max-w-[540px] md:translate-y-11">
+            <p className="mb-[7px] text-[10px] font-medium tracking-[0.02em] text-brand-ink uppercase md:mb-5 md:text-xl">
+              МЕЖДУНАРОДНАЯ IT-АКАДЕМИЯ
+            </p>
+            <h1 className="mb-5 w-[259px] text-[32px] leading-[1.08] font-extrabold text-kids-blue md:mb-[30px] md:w-auto md:text-[clamp(36px,3.34vw,48px)]">
+              КУРСЫ ДЛЯ ДЕТЕЙ <br className="hidden md:block" />
               ОТ 6 ДО 15 ЛЕТ
             </h1>
-            <p className="kids-hero-text">
+            <p className="mb-[30px] w-[216px] text-[10px] leading-[1.2] md:mb-[77px] md:w-auto md:max-w-[540px] md:text-xl md:leading-[1.15]">
               IT NOKADY — это образовательная академия, где каждый может
               получить современные знания и начать карьеру в сфере IT.
             </p>
-            <Link className="kids-primary-button" href="/kids/enroll">
+            <Link
+              className="inline-flex h-[57px] w-[167px] items-center justify-center gap-2 rounded-[10px] bg-kids-blue px-2 text-[10px] font-medium whitespace-nowrap text-white shadow-[0_15px_8px_#0003] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#087e96] md:h-[91px] md:w-[305px] md:gap-3 md:px-4 md:text-[22px]"
+              href="/kids/enroll"
+            >
               Записаться на курс{" "}
               <img
-                className="kids-button-arrow"
+                className="size-[15px] shrink-0 object-contain md:size-[35px]"
                 src="/images/kids/figma-assets/arrow-forward.svg"
                 alt=""
               />
             </Link>
           </div>
-          <RobotAnchor
-            id="kids-hero-robot"
-            pose="neutral"
-            className="kids-hero-robot"
-          />
+          <div className="h-[461px] w-full bg-brand-placeholder md:justify-self-end" />
         </section>
         <CourseOrbit />
         <KidsEnrollment />
@@ -197,11 +201,7 @@ export default function Kids() {
 
 export function KidsEnrollPage({ initialCourse = "" }) {
   return (
-    <RobotAnchorProvider
-      moveRatio={0.48}
-      moveScrollPx={900}
-      robotVariant="kids"
-    >
+    <RobotAnchorProvider moveRatio={0.48} moveScrollPx={900}>
       <main className="kids-page">
         <KidsEnrollment initialCourse={initialCourse} />
       </main>

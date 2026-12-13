@@ -6,6 +6,11 @@ import robotNeutralArmLeft from "../../assets/robot/robot-neutral-arm-left.svg";
 import robotNeutralArmRight from "../../assets/robot/robot-neutral-arm-right.svg";
 import robotNeutralEarLeft from "../../assets/robot/robot-neutral-ear-left.svg";
 import robotNeutralEarRight from "../../assets/robot/robot-neutral-ear-right.svg";
+import robotNeutralBodyBlue from "../../assets/robot/robot-neutral-body-blue.svg";
+import robotNeutralArmLeftBlue from "../../assets/robot/robot-neutral-arm-left-blue.svg";
+import robotNeutralArmRightBlue from "../../assets/robot/robot-neutral-arm-right-blue.svg";
+import robotNeutralEarLeftBlue from "../../assets/robot/robot-neutral-ear-left-blue.svg";
+import robotNeutralEarRightBlue from "../../assets/robot/robot-neutral-ear-right-blue.svg";
 import { getAssetSrc } from "../../lib/asset-src";
 
 const CANVAS_WIDTH = 244;
@@ -16,10 +21,25 @@ const BLINK_MAX_DELAY_MS = 5600;
 const BLINK_CLOSE_MS = 120;
 const BLINK_GAP_MS = 100;
 const DOUBLE_BLINK_CHANCE = 0.28;
+const ROBOT_PART_SOURCES = {
+  default: {
+    "ear-left": robotNeutralEarLeft,
+    "ear-right": robotNeutralEarRight,
+    body: robotNeutralBody,
+    "arm-left": robotNeutralArmLeft,
+    "arm-right": robotNeutralArmRight,
+  },
+  blue: {
+    "ear-left": robotNeutralEarLeftBlue,
+    "ear-right": robotNeutralEarRightBlue,
+    body: robotNeutralBodyBlue,
+    "arm-left": robotNeutralArmLeftBlue,
+    "arm-right": robotNeutralArmRightBlue,
+  },
+};
 const ROBOT_PARTS = [
   {
     id: "ear-left",
-    src: robotNeutralEarLeft,
     x: 5.861,
     y: 0.001,
     width: 24.049,
@@ -28,7 +48,6 @@ const ROBOT_PARTS = [
   },
   {
     id: "ear-right",
-    src: robotNeutralEarRight,
     x: 208.542,
     y: 0.171,
     width: 23.876,
@@ -37,7 +56,6 @@ const ROBOT_PARTS = [
   },
   {
     id: "body",
-    src: robotNeutralBody,
     x: 0,
     y: 0,
     width: CANVAS_WIDTH,
@@ -45,7 +63,6 @@ const ROBOT_PARTS = [
   },
   {
     id: "arm-left",
-    src: robotNeutralArmLeft,
     x: -2.235,
     y: 149.517,
     width: 51.845,
@@ -54,7 +71,6 @@ const ROBOT_PARTS = [
   },
   {
     id: "arm-right",
-    src: robotNeutralArmRight,
     x: 189.823,
     y: 148.546,
     width: 51.845,
@@ -81,6 +97,13 @@ const ROBOT_EYELIDS = [
 
 function toPercent(value, total) {
   return `${(value / total) * 100}%`;
+}
+
+function resolvePartSources(color) {
+  if (color === "blue") {
+    return ROBOT_PART_SOURCES.blue;
+  }
+  return ROBOT_PART_SOURCES.default;
 }
 
 function getBlinkDelay() {
@@ -124,8 +147,9 @@ function useRobotBlink() {
   return isBlinking;
 }
 
-export default function Robot({ className = "", variant = "default" }) {
+export default function Robot({ className = "", variant = "default", color = "default" }) {
   const isBlinking = useRobotBlink();
+  const partSources = resolvePartSources(color);
   if (variant === "kids") {
     return (
       <div role="img" aria-label={ROBOT_LABEL} className={`relative ${className}`}>
@@ -143,7 +167,7 @@ export default function Robot({ className = "", variant = "default" }) {
         {ROBOT_PARTS.map((part) => (
           <img
             key={part.id}
-            src={getAssetSrc(part.src)}
+            src={getAssetSrc(partSources[part.id])}
             alt=""
             className={`absolute max-w-none ${part.className ?? ""}`}
             style={{

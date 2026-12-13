@@ -44,6 +44,7 @@ export default function CoursesOrbit() {
           <RobotAnchor
             id="courses"
             pose="orbit"
+            mode="local"
             className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2"
           />
 

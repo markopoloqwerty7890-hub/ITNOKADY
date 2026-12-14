@@ -1,57 +1,82 @@
-// ============================================================================
-//  ДАННЫЕ ЗАЯВКИ ИЗ КОРЗИНЫ
-//  Файл: src/lib/courseEnrollment.js
-//  Формирует то, что уходит в существующую отправку заявок
-//  (submitApplication из src/api/applications.js) со страницы /enroll.
-// ============================================================================
 import { CURRENCY_LABEL } from "../constants/coursesCatalog";
 import { formatMoney } from "./coursePricing";
 
-// Короткий текст для старого поля "course":
-// "Python: Основы Python, Продвинутый Python (−25%); Java: Java — курс 1"
 export function buildEnrollSummaryText(pricing) {
   return pricing.groups
-    .map((g) => {
-      const names = g.courses.map((c) => c.title).join(", ");
-      return `${g.title}: ${names}${g.percent ? ` (−${g.percent}%)` : ""}`;
+    .map((group) => {
+      const names = group.courses.map((course) => course.title).join(", ");
+      const discounts = group.components
+        .filter((component) => !component.isAddon && component.percent > 0)
+        .map((component) => `${component.title}: −${component.percent}%`);
+      const nonDiscounted = group.components.filter((component) => component.isAddon).map((component) => `${component.title}: без скидки`);
+      const details = [...discounts, ...nonDiscounted].join("; ");
+      return `${group.title}: ${names}${details ? ` (${details})` : ""}`;
     })
     .join("; ");
 }
 
-/**
- * Полные данные заявки.
- * @param pricing результат useCourseCart().pricing
- * @param contact { name, phone } — поля формы
- */
 export function buildEnrollPayload(pricing, contact = {}) {
   return {
     name: contact.name ?? "",
     phone: contact.phone ?? "",
-    course: buildEnrollSummaryText(pricing), // для совместимости со старым полем
-    directions: pricing.groups.map((g) => ({
-      id: g.directionId,
-      title: g.title,
-      selectedCount: g.selectedCount, // выбрано курсов в направлении
-      totalCourses: g.totalCourses, // всего курсов в направлении
-      discountPercent: g.percent, // скидка направления, %
-      subtotal: g.subtotal, // без скидки
-      savings: g.savings, // экономия
-      total: g.total, // итог по направлению
-      courses: g.courses.map((c) => ({ id: c.id, title: c.title, price: c.price })),
+    course: buildEnrollSummaryText(pricing),
+    directions: pricing.groups.map((group) => ({
+      id: group.directionId,
+      title: group.title,
+      selectedCount: group.selectedCount,
+      totalCourses: group.totalCourseCount,
+      discountEligibleSelectedCount: group.discountEligibleSelectedCount,
+      totalDiscountCourses: group.totalDiscountCourses,
+      discountPercent: group.percent ?? 0,
+      subtotal: group.subtotal,
+      savings: group.savings,
+      total: group.total,
+      discountGroups: group.components.map((component) => ({
+        id: component.id,
+        title: component.title,
+        selectedCount: component.selectedCount,
+        totalCourses: component.totalCourses,
+        discountPercent: component.percent,
+        subtotal: component.subtotal,
+        savings: component.savings,
+        total: component.total,
+        isAddon: component.isAddon,
+      })),
+      courses: group.courses.map((course) => {
+        const component = group.components.find((item) => item.courses.some((selected) => selected.id === course.id));
+        const selectedCourse = component?.courses.find((selected) => selected.id === course.id);
+        return {
+          id: course.id,
+          title: course.title,
+          price: course.price,
+          price25: course.price25,
+          price40: course.price40,
+          discountPercent: selectedCourse?.appliedDiscountPercent ?? 0,
+          appliedPrice: selectedCourse?.appliedPrice ?? course.price,
+          discountGroupId: course.discountGroupId ?? component?.id,
+          discountEligible: course.discountEligible,
+        };
+      }),
     })),
-    courses: pricing.groups.flatMap((g) =>
-      g.courses.map((c) => ({ id: c.id, title: c.title, directionId: g.directionId, direction: g.title, price: c.price })),
+    courses: pricing.groups.flatMap((group) =>
+      group.courses.map((course) => ({
+        id: course.id,
+        title: course.title,
+        directionId: group.directionId,
+        direction: group.title,
+        price: course.price,
+        discountPercent: group.components.find((component) => component.courses.some((item) => item.id === course.id))?.percent ?? 0,
+      })),
     ),
     coursesCount: pricing.count,
     directionsCount: pricing.directionCount,
-    subtotal: pricing.subtotal, // общая стоимость без скидок
-    savings: pricing.savings, // общая экономия
-    total: pricing.total, // итоговая стоимость
+    subtotal: pricing.subtotal,
+    savings: pricing.savings,
+    total: pricing.total,
     currency: CURRENCY_LABEL,
   };
 }
 
-// Для подписи в интерфейсе
 export function formatTotalLine(pricing) {
   return `${formatMoney(pricing.total)} ${CURRENCY_LABEL}`;
 }

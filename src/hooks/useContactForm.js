@@ -31,7 +31,7 @@ export function useContactForm(initialValues = INITIAL_STATE) {
         try {
             await submitApplication(values);
             setStatus("success");
-            setValues(INITIAL_STATE);
+            setValues((prev) => Object.fromEntries(Object.keys(prev).map((field) => [field, ""])));
         }
         catch (error) {
             setStatus("error");

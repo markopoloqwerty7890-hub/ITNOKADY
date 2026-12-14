@@ -11,6 +11,22 @@ import { useCourseOpener } from "@/hooks/useCourseOpener";
 const KIDS_LOADING_RING = "#0897b9";
 const getKidsCourseHref = (courseId) => `/kids/courses/${courseId}`;
 
+function findKidsCourse(value) {
+  return KIDS_COURSES.find((course) => course.id === value || course.title === value) ?? null;
+}
+
+function getKidsCourseFormValues(course) {
+  return {
+    name: "",
+    phone: "",
+    course: course?.title ?? "",
+    courseId: course?.id ?? "",
+    coursePrice: course?.price ?? "",
+    monthlyPayment: course?.monthlyPayment ?? "",
+    duration: course?.duration ?? "",
+  };
+}
+
 function canOpenKidsCourse(courseId) {
   return KIDS_COURSES.some((course) => course.id === courseId);
 }
@@ -108,11 +124,19 @@ function CourseOrbit() {
 }
 
 export function KidsEnrollment({ initialCourse = "" }) {
-  const { values, updateField, handleSubmit, status } = useContactForm({
-    name: "",
-    phone: "",
-    course: initialCourse,
-  });
+  const initialCourseData = findKidsCourse(initialCourse);
+  const { values, updateField, handleSubmit, status, errorMessage, phoneError } = useContactForm(
+    getKidsCourseFormValues(initialCourseData),
+  );
+  const selectedCourse = findKidsCourse(values.courseId);
+  const handleCourseChange = (event) => {
+    const course = findKidsCourse(event.target.value);
+    updateField("course", course?.title ?? "");
+    updateField("courseId", course?.id ?? "");
+    updateField("coursePrice", course?.price ?? "");
+    updateField("monthlyPayment", course?.monthlyPayment ?? "");
+    updateField("duration", course?.duration ?? "");
+  };
   return (
     <section className="kids-enroll container-page" id="kids-enroll">
       <div className="kids-enroll-heading">
@@ -146,9 +170,9 @@ export function KidsEnrollment({ initialCourse = "" }) {
             required
           />
           <select
-            name="course"
-            value={values.course}
-            onChange={(e) => updateField("course", e.target.value)}
+            name="courseId"
+            value={values.courseId}
+            onChange={handleCourseChange}
             aria-label="Выберите курс"
             required
           >
@@ -156,11 +180,17 @@ export function KidsEnrollment({ initialCourse = "" }) {
               Выберите курс
             </option>
             {KIDS_COURSES.map((course) => (
-              <option key={course.id} value={course.title}>
+              <option key={course.id} value={course.id}>
                 {course.title}
               </option>
             ))}
           </select>
+          {selectedCourse && (
+            <p className="kids-form-course-summary">
+              {selectedCourse.title}: {selectedCourse.price.toLocaleString("ru-RU")} ТМТ, {selectedCourse.monthlyPayment.toLocaleString("ru-RU")} ТМТ в месяц, {selectedCourse.duration}.
+            </p>
+          )}
+          {phoneError && <p className="kids-form-error" role="alert">{phoneError}</p>}
           <button type="submit" disabled={status === "submitting"}>
             {status === "submitting" ? "Отправляем…" : "Отправить заявку"}
           </button>
@@ -168,7 +198,7 @@ export function KidsEnrollment({ initialCourse = "" }) {
             {status === "success"
               ? "Заявка отправлена! Мы скоро свяжемся с вами."
               : status === "error"
-                ? "Не удалось отправить заявку. Попробуйте ещё раз."
+                ? errorMessage || "Не удалось отправить заявку. Попробуйте ещё раз."
                 : "Мы свяжемся с вами в ближайшее время!"}
           </p>
         </form>

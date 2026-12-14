@@ -38,10 +38,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "graphic-basics", title: "Основы Графического дизайна", price: 4800 },
-      { id: "graphic-design", title: "Графический дизайн", price: 4800 },
-      { id: "ui-ux-design", title: "UI/UX дизайн", price: 4800 },
-      { id: "web-design", title: "WEB дизайн", price: 4800 },
+      { id: "graphic-basics", title: "Основы Графического дизайна" },
+      { id: "graphic-design", title: "Графический дизайн" },
+      { id: "ui-ux-design", title: "UI/UX дизайн" },
+      { id: "web-design", title: "WEB дизайн" },
     ],
   },
   {
@@ -57,10 +57,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "html-css", title: "HTML5, CSS3 и адаптивная верстка", price: 4800 },
-      { id: "js-core", title: "JavaScript и работа с DOM", price: 4800 },
-      { id: "react-ts", title: "React и управление состоянием", price: 4800 },
-      { id: "nextjs-prod", title: "Next.js и деплой проектов", price: 4800 },
+      { id: "html-css", title: "HTML5, CSS3 и адаптивная верстка" },
+      { id: "js-core", title: "JavaScript и работа с DOM" },
+      { id: "react-ts", title: "React и управление состоянием" },
+      { id: "nextjs-prod", title: "Next.js и деплой проектов" },
     ],
   },
   {
@@ -76,10 +76,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "py-syntax", title: "Основы Python и алгоритмы", price: 4800 },
-      { id: "py-oop", title: "ООП и работа с данными", price: 4800 },
-      { id: "py-backend", title: "Django / FastAPI и базы данных", price: 4800 },
-      { id: "py-project", title: "Финальный командный проект", price: 4800 },
+      { id: "py-syntax", title: "Основы Python и алгоритмы" },
+      { id: "py-oop", title: "ООП и работа с данными" },
+      { id: "py-backend", title: "Django / FastAPI и базы данных" },
+      { id: "py-project", title: "Финальный командный проект" },
     ],
   },
   {
@@ -95,10 +95,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "js-basics", title: "Синтаксис ES6+ и структуры данных", price: 4800 },
-      { id: "js-async", title: "Асинхронность и REST API", price: 4800 },
-      { id: "js-node", title: "Node.js и серверная часть", price: 4800 },
-      { id: "js-app", title: "Практика на реальном приложении", price: 4800 },
+      { id: "js-basics", title: "Синтаксис ES6+ и структуры данных" },
+      { id: "js-async", title: "Асинхронность и REST API" },
+      { id: "js-node", title: "Node.js и серверная часть" },
+      { id: "js-app", title: "Практика на реальном приложении" },
     ],
   },
   {
@@ -114,10 +114,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "java-core", title: "Java Core и ООП", price: 4800 },
-      { id: "java-collections", title: "Коллекции, потоки и базы данных", price: 4800 },
-      { id: "java-android", title: "Мобильная разработка на Android", price: 4800 },
-      { id: "java-spring", title: "Spring Boot и API-сервисы", price: 4800 },
+      { id: "java-core", title: "Java Core и ООП" },
+      { id: "java-collections", title: "Коллекции, потоки и базы данных" },
+      { id: "java-android", title: "Мобильная разработка на Android" },
+      { id: "java-spring", title: "Spring Boot и API-сервисы" },
     ],
   },
   {
@@ -133,10 +133,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "ai-tools", title: "Генеративные нейросети и промптинг", price: 4800 },
-      { id: "ai-automation", title: "Автоматизация процессов с AI", price: 4800 },
-      { id: "ai-api", title: "Интеграция LLM и AI API", price: 4800 },
-      { id: "ai-capstone", title: "Итоговый AI-проект", price: 4800 },
+      { id: "ai-tools", title: "Генеративные нейросети и промптинг" },
+      { id: "ai-automation", title: "Автоматизация процессов с AI" },
+      { id: "ai-api", title: "Интеграция LLM и AI API" },
+      { id: "ai-capstone", title: "Итоговый AI-проект" },
     ],
   },
   {
@@ -152,10 +152,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "cs-basics", title: "Основы C# и типы данных", price: 4800 },
-      { id: "cs-oop", title: "ООП и LINQ", price: 4800 },
-      { id: "cs-aspnet", title: "ASP.NET Core и базы данных", price: 4800 },
-      { id: "cs-mobile", title: "Кроссплатформенная разработка .NET MAUI", price: 4800 },
+      { id: "cs-basics", title: "Основы C# и типы данных" },
+      { id: "cs-oop", title: "ООП и LINQ" },
+      { id: "cs-aspnet", title: "ASP.NET Core и базы данных" },
+      { id: "cs-mobile", title: "Кроссплатформенная разработка .NET MAUI" },
     ],
   },
   {
@@ -171,10 +171,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "cpp-syntax", title: "Синтаксис и работа с памятью", price: 4800 },
-      { id: "cpp-algos", title: "Алгоритмы и структуры данных", price: 4800 },
-      { id: "cpp-oop", title: "ООП и стандартная библиотека STL", price: 4800 },
-      { id: "cpp-practice", title: "Практикум по производительному коду", price: 4800 },
+      { id: "cpp-syntax", title: "Синтаксис и работа с памятью" },
+      { id: "cpp-algos", title: "Алгоритмы и структуры данных" },
+      { id: "cpp-oop", title: "ООП и стандартная библиотека STL" },
+      { id: "cpp-practice", title: "Практикум по производительному коду" },
     ],
   },
   {
@@ -190,10 +190,10 @@ export const COURSES_CATALOG = [
     hasCertificate: true,
     hasPractice: true,
     modules: [
-      { id: "gd-design", title: "Основы геймдизайна и прототипирования", price: 4800 },
-      { id: "gd-2d", title: "Разработка 2D-игр и физика", price: 4800 },
-      { id: "gd-3d", title: "Работа с 3D-сценами и логикой", price: 4800 },
-      { id: "gd-release", title: "Оптимизация и публикация игры", price: 4800 },
+      { id: "gd-design", title: "Основы геймдизайна и прототипирования" },
+      { id: "gd-2d", title: "Разработка 2D-игр и физика" },
+      { id: "gd-3d", title: "Работа с 3D-сценами и логикой" },
+      { id: "gd-release", title: "Оптимизация и публикация игры" },
     ],
   },
 ];
@@ -299,8 +299,8 @@ export function formatPriceTmt(amount) {
   return `${amount.toLocaleString("ru-RU").replace(/\u00a0/g, " ")} тмт.`;
 }
 
-// Existing direction and pricing catalog retained from main. The new courses
-// landing page uses the separate COURSES_CATALOG exports above.
+// The landing page uses COURSES_CATALOG for course descriptions. This catalog
+// is the single source of prices and discount rules used by course selection.
 
 // ============================================================================
 //  IT NOKADY — КАТАЛОГ НАПРАВЛЕНИЙ И КУРСОВ (ЕДИНСТВЕННОЕ МЕСТО С ДАННЫМИ)
@@ -329,12 +329,15 @@ export function formatPriceTmt(amount) {
 //                   после запуска сайта не менять;
 //    title        — название курса;
 //    description  — краткое описание курса;
-//    price        — стоимость в ТМТ (ЧИСЛО).
+//    price        — полная стоимость в ТМТ;
+//    price25      — указанная в прайсе стоимость со скидкой 25%;
+//    price40      — указанная в прайсе стоимость со скидкой 40%;
+//    discountEligible=false — отдельная позиция, к которой скидки не применяются.
 //
-//  ВСЕ НАЗВАНИЯ, ОПИСАНИЯ И ЦЕНЫ НИЖЕ — ВРЕМЕННЫЕ. Замените их своими.
-//  Количество курсов в направлении может быть любым (от 1), оно разное
-//  у разных направлений. Итоги и скидки НИГДЕ не пишутся вручную — всё
-//  считается автоматически (src/lib/coursePricing.js).
+//  Направления без подтверждённых цен помечаются pricingAvailable=false и
+//  не попадают в расчёт до получения прайса. Пакетные суммы, указанные в
+//  исходном документе, задаются в discountGroups и имеют приоритет для пакета.
+//  Остальные суммы рассчитываются в src/lib/coursePricing.js.
 // ============================================================================
 
 // Подпись валюты в расчётах (пример: "9 000 ТМТ")
@@ -343,15 +346,14 @@ export const CURRENCY_LABEL = "ТМТ";
 export const CURRENCY_LABEL_TABLE = "тмт.";
 
 // ----------------------------------------------------------------------------
-//  ПРАВИЛА СКИДОК — считаются ОТДЕЛЬНО ВНУТРИ КАЖДОГО НАПРАВЛЕНИЯ
+//  ПРАВИЛА СКИДОК — считаются отдельно внутри направления и его групп цен
 // ----------------------------------------------------------------------------
 //  Выбран 1 курс направления                   → 0%
 //  Выбрано 2+ курсов направления, но не все    → partialPercent (25%)
 //  Выбраны ВСЕ курсы направления               → fullPercent    (40%)
 //  Скидки НЕ складываются: 40% заменяет 25%.
-//  Направления между собой НЕ влияют друг на друга.
-//  Скидка "все курсы" возможна, если в направлении минимум
-//  minCoursesForDiscount курсов (иначе единственный курс остаётся без скидки).
+//  Другие направления и дополнительные позиции без скидки не влияют на выбор.
+//  Полная скидка применяется только когда выбраны все курсы соответствующей группы.
 export const DISCOUNT_RULES = {
   minCoursesForDiscount: 2, // с какого количества курсов в направлении начинается скидка
   partialPercent: 25, // скидка при выборе нескольких (но не всех) курсов направления
@@ -363,408 +365,118 @@ export const DISCOUNT_RULES = {
 //  Чтобы ДОБАВИТЬ курс в направление — добавьте строку в его courses.
 //  Чтобы ДОБАВИТЬ направление — см. INSTALLATION.md, раздел "Как добавить".
 // ----------------------------------------------------------------------------
+function pricedCourse(id, title, price, price25, price40, extra = {}) {
+  return { id, title, description: "", price, price25, price40, ...extra };
+}
+
+function unavailableDirection(id, title) {
+  return {
+    id,
+    title,
+    description: "Актуальные программа и стоимость курса уточняются.",
+    pricingAvailable: false,
+    courses: [],
+  };
+}
+
 export const DIRECTIONS = [
-  // ──────────────── НАПРАВЛЕНИЕ: JAVA ────────────────
+  unavailableDirection("java", "Java"),
   {
-    id: "java", // адрес страницы: /courses/java; совпадает с id в ORBIT_COURSES
-    title: "Java", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления Java. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "python",
+    title: "Python",
+    description: "Выберите основные курсы Python. ОП — отдельный курс и не входит в пакет.",
+    discountGroups: [
+      { id: "python-core", title: "Основные курсы Python", packagePrice40: 31100 },
+    ],
     courses: [
-      {
-        id: "java-1",
-        title: "Java — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "java-2",
-        title: "Java — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1500, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "java-3",
-        title: "Java — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2000, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("python-1", "Python (базовый)", 12600, 9450, 7560, { discountGroupId: "python-core" }),
+      pricedCourse("python-2", "Python (продвинутый)", 15000, 11250, 9000, { discountGroupId: "python-core" }),
+      pricedCourse("python-3", "Python Django", 10800, 8100, 6500, { discountGroupId: "python-core" }),
+      pricedCourse("python-4", "Python Data Science", 13400, 10050, 8040, { discountGroupId: "python-core" }),
+      pricedCourse("python-op", "ОП — Основы программирования", 4800, 4800, 4800, {
+        discountEligible: false,
+        discountGroupId: "python-op",
+        discountGroupTitle: "Отдельный курс без скидки",
+        description: "Отдельная стоимость, вне пакета основных курсов Python.",
+      }),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: PYTHON ────────────────
   {
-    id: "python", // адрес страницы: /courses/python; совпадает с id в ORBIT_COURSES
-    title: "Python", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления Python. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "cpp",
+    title: "C++",
+    description: "Курсы программирования на C++.",
     courses: [
-      {
-        id: "python-1",
-        title: "Основы Python", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "python-2",
-        title: "Продвинутый Python", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1600, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "python-3",
-        title: "Python для работы с данными", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "python-4",
-        title: "Python для разработки", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2600, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("cpp-1", "ОП", 4800, 3600, 2880),
+      pricedCourse("cpp-2", "C++ (базовый)", 9500, 7125, 5700),
+      pricedCourse("cpp-3", "C++ (продвинутый)", 13800, 10350, 8280),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: C++ ────────────────
   {
-    id: "cpp", // адрес страницы: /courses/cpp; совпадает с id в ORBIT_COURSES
-    title: "C++", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления C++. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "csharp",
+    title: "C#",
+    description: "Курсы программирования на C#.",
     courses: [
-      {
-        id: "cpp-1",
-        title: "C++ — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "cpp-2",
-        title: "C++ — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1700, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "cpp-3",
-        title: "C++ — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "cpp-4",
-        title: "C++ — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2700, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("csharp-1", "ОП", 4800, 3600, 2880),
+      pricedCourse("csharp-2", "C# (базовый)", 7600, 5700, 4560),
+      pricedCourse("csharp-3", "C# (продвинутый)", 8700, 6525, 5220),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: C# ────────────────
+  unavailableDirection("js", "JavaScript"),
   {
-    id: "csharp", // адрес страницы: /courses/csharp; совпадает с id в ORBIT_COURSES
-    title: "C#", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления C#. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "design",
+    title: "Design и Web Design",
+    description: "Выберите курс по графическому или веб-дизайну.",
+    discountGroups: [
+      { id: "design-core", title: "Design", packagePrice40: 8400 },
+      { id: "web-design", title: "Web Design", packagePrice40: 14880 },
+    ],
     courses: [
-      {
-        id: "csharp-1",
-        title: "C# — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "csharp-2",
-        title: "C# — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1500, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "csharp-3",
-        title: "C# — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "csharp-4",
-        title: "C# — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2500, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("design-1", "Основы дизайна и графические редакторы", 7000, 5250, 4200, { discountGroupId: "design-core" }),
+      pricedCourse("design-2", "Графический дизайн (продвинутый)", 7000, 5250, 4200, { discountGroupId: "design-core" }),
+      pricedCourse("design-3", "UI Design", 12400, 9300, 7460, { discountGroupId: "web-design" }),
+      pricedCourse("design-4", "UX Design", 12400, 9300, 7440, { discountGroupId: "web-design" }),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: JAVASCRIPT ────────────────
   {
-    id: "js", // адрес страницы: /courses/js; совпадает с id в ORBIT_COURSES
-    title: "JavaScript", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления JavaScript. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "gamedev",
+    title: "Game Development",
+    description: "Выберите курсы по разработке игр.",
+    discountGroups: [
+      { id: "gamedev-core", title: "Game Development", packagePrice40: 15500 },
+    ],
     courses: [
-      {
-        id: "js-1",
-        title: "JavaScript — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "js-2",
-        title: "JavaScript — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1600, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "js-3",
-        title: "JavaScript — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "js-4",
-        title: "JavaScript — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2600, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("gamedev-1", "C# (базовый)", 7600, 5700, 4560, { discountGroupId: "gamedev-core" }),
+      pricedCourse("gamedev-2", "Unity 3D", 9000, 6750, 5400, { discountGroupId: "gamedev-core" }),
+      pricedCourse("gamedev-3", "Game Development (Game Design)", 9200, 6900, 5540, { discountGroupId: "gamedev-core" }),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: UI/UX DESIGN ────────────────
+  unavailableDirection("office", "Office"),
+  unavailableDirection("worker", "Профессии"),
+  unavailableDirection("ai", "AI"),
   {
-    id: "design", // адрес страницы: /courses/design; совпадает с id в ORBIT_COURSES
-    title: "UI/UX Design", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления UI/UX Design. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "usergear",
+    title: "Системное администрирование",
+    description: "Курсы Windows и Linux.",
     courses: [
-      {
-        id: "design-1",
-        title: "UI/UX Design — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "design-2",
-        title: "UI/UX Design — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1700, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "design-3",
-        title: "UI/UX Design — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "design-4",
-        title: "UI/UX Design — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2700, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("usergear-1", "Windows", 5000),
+      pricedCourse("usergear-2", "Linux", 5500),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: GAMEDEV ────────────────
   {
-    id: "gamedev", // адрес страницы: /courses/gamedev; совпадает с id в ORBIT_COURSES
-    title: "GameDev", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления GameDev. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
+    id: "code",
+    title: "Frontend",
+    description: "Выберите курс от основ HTML и CSS до продвинутой Frontend-разработки.",
+    discountGroups: [
+      { id: "frontend-core", title: "Frontend", packagePrice40: 16920 },
+    ],
     courses: [
-      {
-        id: "gamedev-1",
-        title: "GameDev — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "gamedev-2",
-        title: "GameDev — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1500, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "gamedev-3",
-        title: "GameDev — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "gamedev-4",
-        title: "GameDev — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2500, // ← ЦЕНА КУРСА (ТМТ)
-      },
+      pricedCourse("code-1", "HTML CSS", 5500, 4125, 3300, { discountGroupId: "frontend-core" }),
+      pricedCourse("code-2", "JavaScript (базовый)", 4800, 3600, 2880, { discountGroupId: "frontend-core" }),
+      pricedCourse("code-3", "JavaScript (продвинутый)", 9200, 6900, 5520, { discountGroupId: "frontend-core" }),
+      pricedCourse("code-4", "Frontend Advanced", 8700, 6525, 5220, { discountGroupId: "frontend-core" }),
     ],
   },
-
-  // ──────────────── НАПРАВЛЕНИЕ: OFFICE ────────────────
-  {
-    id: "office", // адрес страницы: /courses/office; совпадает с id в ORBIT_COURSES
-    title: "Office", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления Office. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
-    courses: [
-      {
-        id: "office-1",
-        title: "Office — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "office-2",
-        title: "Office — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1600, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "office-3",
-        title: "Office — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "office-4",
-        title: "Office — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2600, // ← ЦЕНА КУРСА (ТМТ)
-      },
-    ],
-  },
-
-  // ──────────────── НАПРАВЛЕНИЕ: ПРОФЕССИИ ────────────────
-  {
-    id: "worker", // адрес страницы: /courses/worker; совпадает с id в ORBIT_COURSES
-    title: "Профессии", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления Профессии. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
-    courses: [
-      {
-        id: "worker-1",
-        title: "Профессии — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "worker-2",
-        title: "Профессии — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1700, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "worker-3",
-        title: "Профессии — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "worker-4",
-        title: "Профессии — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2700, // ← ЦЕНА КУРСА (ТМТ)
-      },
-    ],
-  },
-
-  // ──────────────── НАПРАВЛЕНИЕ: AI ────────────────
-  {
-    id: "ai", // адрес страницы: /courses/ai; совпадает с id в ORBIT_COURSES
-    title: "AI", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления AI. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
-    courses: [
-      {
-        id: "ai-1",
-        title: "AI — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "ai-2",
-        title: "AI — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1500, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "ai-3",
-        title: "AI — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2000, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "ai-4",
-        title: "AI — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2500, // ← ЦЕНА КУРСА (ТМТ)
-      },
-    ],
-  },
-
-  // ──────────────── НАПРАВЛЕНИЕ: ИНДИВИДУАЛЬНЫЙ ПОДХОД ────────────────
-  {
-    id: "usergear", // адрес страницы: /courses/usergear; совпадает с id в ORBIT_COURSES
-    title: "Индивидуальный подход", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления Индивидуальный подход. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
-    courses: [
-      {
-        id: "usergear-1",
-        title: "Индивидуальный подход — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "usergear-2",
-        title: "Индивидуальный подход — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1600, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "usergear-3",
-        title: "Индивидуальный подход — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2100, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "usergear-4",
-        title: "Индивидуальный подход — курс 4 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2600, // ← ЦЕНА КУРСА (ТМТ)
-      },
-    ],
-  },
-
-  // ──────────────── НАПРАВЛЕНИЕ: FRONTEND ────────────────
-  {
-    id: "code", // адрес страницы: /courses/code; совпадает с id в ORBIT_COURSES
-    title: "Frontend", // ← НАЗВАНИЕ НАПРАВЛЕНИЯ
-    description:
-      "Временное описание направления Frontend. Замените этот текст в файле src/constants/coursesCatalog.js.", // ← ОПИСАНИЕ НАПРАВЛЕНИЯ
-    courses: [
-      {
-        id: "code-1",
-        title: "Frontend — курс 1 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "code-2",
-        title: "Frontend — курс 2 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 1700, // ← ЦЕНА КУРСА (ТМТ)
-      },
-      {
-        id: "code-3",
-        title: "Frontend — курс 3 (временное название)", // ← НАЗВАНИЕ КУРСА
-        description: "Краткое описание курса — временный текст, замените его.", // ← ОПИСАНИЕ КУРСА
-        price: 2200, // ← ЦЕНА КУРСА (ТМТ)
-      },
-    ],
-  },
-
 ];
-
-// ----------------------------------------------------------------------------
-//  Вспомогательные функции (ничего менять не нужно)
-// ----------------------------------------------------------------------------
 export function getDirectionById(id) {
   return DIRECTIONS.find((direction) => direction.id === id) ?? null;
 }

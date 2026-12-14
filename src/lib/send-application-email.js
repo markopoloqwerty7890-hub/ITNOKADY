@@ -93,12 +93,30 @@ function appendDirections(lines, payload) {
 function appendDirection(lines, direction, currency) {
   if (typeof direction !== "object" || direction === null) return;
   const title = readText(direction.title, NAME_MAX_LENGTH) || "Направление";
+  if (Array.isArray(direction.discountGroups)) {
+    lines.push(`- ${title}`);
+    direction.discountGroups.forEach((group) => {
+      if (typeof group !== "object" || group === null) return;
+      const groupTitle = readText(group.title, NAME_MAX_LENGTH) || title;
+      const percent = typeof group.discountPercent === "number" ? group.discountPercent : 0;
+      lines.push(`  ${groupTitle}: скидка ${percent}%`);
+      const subtotal = formatAmount(group.subtotal, currency);
+      const savings = formatAmount(group.savings, currency);
+      const total = formatAmount(group.total, currency);
+      if (subtotal) lines.push(`    Без скидки: ${subtotal}`);
+      if (savings) lines.push(`    Экономия: ${savings}`);
+      if (total) lines.push(`    Итого: ${total}`);
+    });
+  } else {
   const percent = typeof direction.discountPercent === "number" ? direction.discountPercent : 0;
   lines.push(`- ${title} (скидка ${percent}%)`);
+  }
   const courses = Array.isArray(direction.courses) ? direction.courses : [];
   courses.forEach((course) => appendCourse(lines, course, currency));
-  const directionTotal = formatAmount(direction.total, currency);
-  if (directionTotal) lines.push(`  Итог: ${directionTotal}`);
+  if (!Array.isArray(direction.discountGroups)) {
+    const directionTotal = formatAmount(direction.total, currency);
+    if (directionTotal) lines.push(`  Итог: ${directionTotal}`);
+  }
 }
 
 function appendCourse(lines, course, currency) {
@@ -107,15 +125,28 @@ function appendCourse(lines, course, currency) {
   if (!title) return;
   const price = formatAmount(course.price, currency);
   lines.push(price ? `  • ${title} — ${price}` : `  • ${title}`);
+  const appliedPrice = formatAmount(course.appliedPrice, currency);
+  if (appliedPrice && appliedPrice !== price) {
+    lines.push(`    Цена с учётом скидки по таблице: ${appliedPrice}`);
+  }
 }
 
 function buildMessage(payload) {
   const name = readText(payload.name, NAME_MAX_LENGTH);
   const phone = readText(payload.phone, PHONE_MAX_LENGTH);
   const course = readText(payload.course, COURSE_MAX_LENGTH);
+  const coursePrice = formatAmount(payload.coursePrice, payload.currency || "ТМТ");
+  const monthlyPayment = formatAmount(payload.monthlyPayment, payload.currency || "ТМТ");
+  const duration = readText(payload.duration, 80);
   const lines = ["Новая заявка с сайта IT Nokady", "", `Имя: ${name}`, `Телефон: ${phone}`];
   const hasDirections = Array.isArray(payload.directions) && payload.directions.length > 0;
-  if (course && !hasDirections) lines.push(`Курс: ${course}`);
+  if (course && !hasDirections) {
+    const courseId = readText(payload.courseId, NAME_MAX_LENGTH);
+    lines.push(`Курс: ${course}${courseId ? ` (ID: ${courseId})` : ""}`);
+  }
+  if (!hasDirections && coursePrice) lines.push(`Полная стоимость: ${coursePrice}`);
+  if (!hasDirections && monthlyPayment) lines.push(`Оплата в месяц: ${monthlyPayment}`);
+  if (!hasDirections && duration) lines.push(`Продолжительность: ${duration}`);
   appendTotals(lines, payload);
   appendDirections(lines, payload);
   const text = lines.join("\n");

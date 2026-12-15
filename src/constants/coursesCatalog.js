@@ -34,7 +34,7 @@ export const COURSES_CATALOG = [
       "Создавайте яркие визуальные проекты, логотипы, постеры, и фирменный стиль с нуля",
     detailDescription:
       "Практическое обучение по международным стандартам от экспертов из ведущих IT-компаний мира. Освойте композицию, типографику, графические редакторы и UI/UX-инструменты на реальных проектах для портфолио.",
-    duration: "4 месяца",
+    lessonCount: 53,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -53,7 +53,7 @@ export const COURSES_CATALOG = [
       "Освойте современную верстку, React и Next.js для создания быстрых веб-приложений",
     detailDescription:
       "Пошаговая программа от основ HTML и CSS до разработки интерактивных интерфейсов на React и Next.js. Вы научитесь работать с API, адаптировать проекты и публиковать готовые сайты.",
-    duration: "6 месяцев",
+    lessonCount: 40,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -72,7 +72,7 @@ export const COURSES_CATALOG = [
       "Изучите универсальный язык программирования для веб-бэкенда, ботов и анализа данных",
     detailDescription:
       "Курс охватывает базовый синтаксис Python, работу с базами данных, создание API и автоматизацию задач. Подходит как для старта в разработке, так и для перехода в Data и AI.",
-    duration: "5 месяцев",
+    lessonCount: 57,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -91,7 +91,7 @@ export const COURSES_CATALOG = [
       "Научитесь создавать динамические веб-сервисы и кроссплатформенные приложения на JS",
     detailDescription:
       "Глубокое погружение в современный JavaScript, асинхронное программирование, работу с клиентской и серверной логикой, а также создание интерфейсов и мобильных прототипов.",
-    duration: "4 месяца",
+    durationLabel: "195 часов",
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -110,7 +110,7 @@ export const COURSES_CATALOG = [
       "Освойте объектно-ориентированное программирование и разработку Android-приложений",
     detailDescription:
       "Фундаментальный курс по Java для создания надежных корпоративных сервисов и мобильных приложений под Android. Много практики с архитектурой кода и тестированием.",
-    duration: "6 месяцев",
+    durationLabel: "186 часов",
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -129,7 +129,7 @@ export const COURSES_CATALOG = [
       "Применяйте нейросети и машинное обучение для автоматизации работы и создания продуктов",
     detailDescription:
       "Практический курс по работе с современными AI-инструментами, промпт-инжинирингом, автоматизацией рабочих процессов и интеграцией нейросетей в реальные бизнес-задачи.",
-    duration: "3 месяца",
+    lessonCount: 8,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -148,7 +148,7 @@ export const COURSES_CATALOG = [
       "Разработка веб-систем, десктопных и кроссплатформенных приложений на платформе .NET",
     detailDescription:
       "Изучите язык C# и экосистему .NET с нуля: от базовых конструкций и ООП до разработки веб-сервисов и кроссплатформенных клиентских решений.",
-    duration: "5 месяцев",
+    lessonCount: 36,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -167,7 +167,7 @@ export const COURSES_CATALOG = [
       "Системное программирование, алгоритмы и высокопроизводительные вычисления на C++",
     detailDescription:
       "Курс для тех, кто хочет глубоко понимать устройство памяти, алгоритмы и структуры данных. Отличная база для системной разработки, олимпиадного программирования и движков.",
-    duration: "5 месяцев",
+    lessonCount: 45,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -186,7 +186,7 @@ export const COURSES_CATALOG = [
       "Создавайте собственные 2D и 3D игры: от механик и логики до визуала и публикации",
     detailDescription:
       "Комплексная программа по разработке игр: проектирование геймплея, написание игровой логики, настройка графики, физики и сборка собственного игрового проекта.",
-    duration: "5 месяцев",
+    lessonCount: 38,
     hasCertificate: true,
     hasPractice: true,
     modules: [
@@ -380,7 +380,17 @@ function unavailableDirection(id, title) {
 }
 
 export const DIRECTIONS = [
-  unavailableDirection("java", "Java"),
+  {
+    id: "java",
+    title: "Java",
+    description: "Выберите курсы Java.",
+    courses: [
+      pricedCourse("java-1", "Основы программирования", 4800, undefined, undefined, { durationLabel: "36 часов" }),
+      pricedCourse("java-2", "Java (базовый)", 10000, undefined, undefined, { durationLabel: "60 часов" }),
+      pricedCourse("java-3", "Java (продвинутый)", 10800, undefined, undefined, { durationLabel: "42 часа" }),
+      pricedCourse("java-4", "Разработка веб-приложений Java", 13620, undefined, undefined, { durationLabel: "48 часов" }),
+    ],
+  },
   {
     id: "python",
     title: "Python",
@@ -389,16 +399,17 @@ export const DIRECTIONS = [
       { id: "python-core", title: "Основные курсы Python", packagePrice40: 31100 },
     ],
     courses: [
-      pricedCourse("python-1", "Python (базовый)", 12600, 9450, 7560, { discountGroupId: "python-core" }),
-      pricedCourse("python-2", "Python (продвинутый)", 15000, 11250, 9000, { discountGroupId: "python-core" }),
-      pricedCourse("python-3", "Python Django", 10800, 8100, 6500, { discountGroupId: "python-core" }),
-      pricedCourse("python-4", "Python Data Science", 13400, 10050, 8040, { discountGroupId: "python-core" }),
       pricedCourse("python-op", "ОП — Основы программирования", 4800, 4800, 4800, {
+        lessonCount: 12,
         discountEligible: false,
         discountGroupId: "python-op",
         discountGroupTitle: "Отдельный курс без скидки",
         description: "Отдельная стоимость, вне пакета основных курсов Python.",
       }),
+      pricedCourse("python-1", "Python (базовый)", 12600, 9450, 7560, { lessonCount: 10, discountGroupId: "python-core" }),
+      pricedCourse("python-2", "Python (продвинутый)", 15000, 11250, 9000, { lessonCount: 18, discountGroupId: "python-core" }),
+      pricedCourse("python-3", "Python Django", 10800, 8100, 6500, { lessonCount: 13, discountGroupId: "python-core" }),
+      pricedCourse("python-4", "Python Data Science", 13400, 10050, 8040, { lessonCount: 16, discountGroupId: "python-core" }),
     ],
   },
   {
@@ -406,9 +417,9 @@ export const DIRECTIONS = [
     title: "C++",
     description: "Курсы программирования на C++.",
     courses: [
-      pricedCourse("cpp-1", "ОП", 4800, 3600, 2880),
-      pricedCourse("cpp-2", "C++ (базовый)", 9500, 7125, 5700),
-      pricedCourse("cpp-3", "C++ (продвинутый)", 13800, 10350, 8280),
+      pricedCourse("cpp-1", "ОП", 4800, 3600, 2880, { lessonCount: 12 }),
+      pricedCourse("cpp-2", "C++ (базовый)", 9500, 7125, 5700, { lessonCount: 16 }),
+      pricedCourse("cpp-3", "C++ (продвинутый)", 13800, 10350, 8280, { lessonCount: 17 }),
     ],
   },
   {
@@ -416,12 +427,25 @@ export const DIRECTIONS = [
     title: "C#",
     description: "Курсы программирования на C#.",
     courses: [
-      pricedCourse("csharp-1", "ОП", 4800, 3600, 2880),
-      pricedCourse("csharp-2", "C# (базовый)", 7600, 5700, 4560),
-      pricedCourse("csharp-3", "C# (продвинутый)", 8700, 6525, 5220),
+      pricedCourse("csharp-1", "ОП", 4800, 3600, 2880, { lessonCount: 12 }),
+      pricedCourse("csharp-2", "C# (базовый)", 7600, 5700, 4560, { lessonCount: 12 }),
+      pricedCourse("csharp-3", "C# (продвинутый)", 8700, 6525, 5220, { lessonCount: 12 }),
     ],
   },
-  unavailableDirection("js", "JavaScript"),
+  {
+    id: "js",
+    title: "JavaScript",
+    description: "Выберите курсы JavaScript.",
+    courses: [
+      pricedCourse("js-1", "HTML & CSS", 5500, undefined, undefined, { durationLabel: "30 часов" }),
+      pricedCourse("js-2", "JavaScript Professional", 8400, undefined, undefined, { durationLabel: "24 часа" }),
+      pricedCourse("js-3", "React.js", 9600, undefined, undefined, { durationLabel: "30 часов" }),
+      pricedCourse("js-4", "JavaScript (базовый)", 4800, undefined, undefined, { durationLabel: "21 час" }),
+      pricedCourse("js-5", "JavaScript (продвинутый)", 9200, undefined, undefined, { durationLabel: "30 часов" }),
+      pricedCourse("js-6", "Angular Basic", 6800, undefined, undefined, { durationLabel: "21 час" }),
+      pricedCourse("js-7", "Frontend Advanced", 8700, undefined, undefined, { durationLabel: "39 часов" }),
+    ],
+  },
   {
     id: "design",
     title: "Design и Web Design",
@@ -431,10 +455,10 @@ export const DIRECTIONS = [
       { id: "web-design", title: "Web Design", packagePrice40: 14880 },
     ],
     courses: [
-      pricedCourse("design-1", "Основы дизайна и графические редакторы", 7000, 5250, 4200, { discountGroupId: "design-core" }),
-      pricedCourse("design-2", "Графический дизайн (продвинутый)", 7000, 5250, 4200, { discountGroupId: "design-core" }),
-      pricedCourse("design-3", "UI Design", 12400, 9300, 7460, { discountGroupId: "web-design" }),
-      pricedCourse("design-4", "UX Design", 12400, 9300, 7440, { discountGroupId: "web-design" }),
+      pricedCourse("design-1", "Основы дизайна и графические редакторы", 7000, 5250, 4200, { lessonCount: 13, discountGroupId: "design-core" }),
+      pricedCourse("design-2", "Графический дизайн (продвинутый)", 7000, 5250, 4200, { lessonCount: 10, discountGroupId: "design-core" }),
+      pricedCourse("design-3", "UI Design", 12400, 9300, 7460, { lessonCount: 16, discountGroupId: "web-design" }),
+      pricedCourse("design-4", "UX Design", 12400, 9300, 7440, { lessonCount: 14, discountGroupId: "web-design" }),
     ],
   },
   {
@@ -445,21 +469,32 @@ export const DIRECTIONS = [
       { id: "gamedev-core", title: "Game Development", packagePrice40: 15500 },
     ],
     courses: [
-      pricedCourse("gamedev-1", "C# (базовый)", 7600, 5700, 4560, { discountGroupId: "gamedev-core" }),
-      pricedCourse("gamedev-2", "Unity 3D", 9000, 6750, 5400, { discountGroupId: "gamedev-core" }),
-      pricedCourse("gamedev-3", "Game Development (Game Design)", 9200, 6900, 5540, { discountGroupId: "gamedev-core" }),
+      pricedCourse("gamedev-1", "C# (базовый)", 7600, 5700, 4560, { lessonCount: 12, discountGroupId: "gamedev-core" }),
+      pricedCourse("gamedev-2", "Unity 3D", 9000, 6750, 5400, { lessonCount: 14, discountGroupId: "gamedev-core" }),
+      pricedCourse("gamedev-3", "Game Development (Game Design)", 9200, 6900, 5540, { lessonCount: 12, discountGroupId: "gamedev-core" }),
     ],
   },
-  unavailableDirection("office", "Office"),
-  unavailableDirection("worker", "Профессии"),
-  unavailableDirection("ai", "AI"),
+  {
+    id: "office",
+    title: "Office",
+    description: "Самостоятельный курс Microsoft Office.",
+    discountsEnabled: false,
+    courses: [pricedCourse("office-1", "Microsoft Office", 3000, undefined, undefined, { durationLabel: "24 занятия" })],
+  },
+  {
+    id: "ai",
+    title: "AI",
+    description: "Курс AI Assisted Development.",
+    discountsEnabled: false,
+    courses: [pricedCourse("ai-1", "AI Assisted Development", 6000, null, null, { lessonCount: 8 })],
+  },
   {
     id: "usergear",
     title: "Системное администрирование",
     description: "Курсы Windows и Linux.",
     courses: [
-      pricedCourse("usergear-1", "Windows", 5000),
-      pricedCourse("usergear-2", "Linux", 5500),
+      pricedCourse("usergear-1", "Windows", 5000, null, null, { lessonCount: 8 }),
+      pricedCourse("usergear-2", "Linux", 5500, null, null, { lessonCount: 11 }),
     ],
   },
   {
@@ -470,10 +505,10 @@ export const DIRECTIONS = [
       { id: "frontend-core", title: "Frontend", packagePrice40: 16920 },
     ],
     courses: [
-      pricedCourse("code-1", "HTML CSS", 5500, 4125, 3300, { discountGroupId: "frontend-core" }),
-      pricedCourse("code-2", "JavaScript (базовый)", 4800, 3600, 2880, { discountGroupId: "frontend-core" }),
-      pricedCourse("code-3", "JavaScript (продвинутый)", 9200, 6900, 5520, { discountGroupId: "frontend-core" }),
-      pricedCourse("code-4", "Frontend Advanced", 8700, 6525, 5220, { discountGroupId: "frontend-core" }),
+      pricedCourse("code-1", "HTML CSS", 5500, 4125, 3300, { lessonCount: 10, discountGroupId: "frontend-core" }),
+      pricedCourse("code-2", "JavaScript (базовый)", 4800, 3600, 2880, { lessonCount: 7, discountGroupId: "frontend-core" }),
+      pricedCourse("code-3", "JavaScript (продвинутый)", 9200, 6900, 5520, { lessonCount: 10, discountGroupId: "frontend-core" }),
+      pricedCourse("code-4", "Frontend Advanced", 8700, 6525, 5220, { lessonCount: 13, discountGroupId: "frontend-core" }),
     ],
   },
 ];

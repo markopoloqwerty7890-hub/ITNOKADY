@@ -4,7 +4,12 @@ import { formatMoney } from "./coursePricing";
 export function buildEnrollSummaryText(pricing) {
   return pricing.groups
     .map((group) => {
-      const names = group.courses.map((course) => course.title).join(", ");
+      const names = group.courses
+        .map((course) => {
+          const duration = course.durationLabel ?? (course.lessonCount != null ? `${course.lessonCount} уроков` : null);
+          return duration ? `${course.title} (${duration})` : course.title;
+        })
+        .join(", ");
       const discounts = group.components
         .filter((component) => !component.isAddon && component.percent > 0)
         .map((component) => `${component.title}: −${component.percent}%`);
@@ -51,6 +56,8 @@ export function buildEnrollPayload(pricing, contact = {}) {
           price: course.price,
           price25: course.price25,
           price40: course.price40,
+          durationLabel: course.durationLabel,
+          lessonCount: course.lessonCount,
           discountPercent: selectedCourse?.appliedDiscountPercent ?? 0,
           appliedPrice: selectedCourse?.appliedPrice ?? course.price,
           discountGroupId: course.discountGroupId ?? component?.id,
@@ -65,6 +72,8 @@ export function buildEnrollPayload(pricing, contact = {}) {
         directionId: group.directionId,
         direction: group.title,
         price: course.price,
+        durationLabel: course.durationLabel,
+        lessonCount: course.lessonCount,
         discountPercent: group.components.find((component) => component.courses.some((item) => item.id === course.id))?.percent ?? 0,
       })),
     ),

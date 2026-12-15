@@ -52,7 +52,7 @@ function calculateComponent(direction, id, selectedCourses, allCourses, rules) {
       );
   const selectedCount = selectedCourses.length;
   const totalCourses = eligibleCourses.length;
-  const { tier, percent } = addon
+  const { tier, percent } = addon || direction.discountsEnabled === false
     ? { tier: "none", percent: 0 }
     : getDiscountTier(selectedCount, totalCourses, rules);
   const subtotal = roundMoney(selectedCourses.reduce((sum, course) => sum + course.price, 0));
@@ -88,6 +88,8 @@ function calculateComponent(direction, id, selectedCourses, allCourses, rules) {
       price: course.price,
       price25: course.price25,
       price40: course.price40,
+      durationLabel: course.durationLabel,
+      lessonCount: course.lessonCount,
       discountEligible: course.discountEligible !== false,
       discountGroupId: courseGroup ?? course.discountGroupId ?? id,
       appliedDiscountPercent: percent,
@@ -128,6 +130,7 @@ export function calculateDirectionPricing(direction, courseIds, rules = DISCOUNT
     discountEligibleSelectedCount: selectedEligibleCount,
     totalDiscountCourses: totalEligibleCount,
     discountGroupCount: direction.discountGroups?.length ?? 1,
+    discountsEnabled: direction.discountsEnabled !== false,
     courseIds: ids,
     courses: courses.map((course) => ({
       id: course.id,
@@ -135,6 +138,8 @@ export function calculateDirectionPricing(direction, courseIds, rules = DISCOUNT
       price: course.price,
       price25: course.price25,
       price40: course.price40,
+      durationLabel: course.durationLabel,
+      lessonCount: course.lessonCount,
       discountEligible: course.discountEligible !== false,
     })),
     components,

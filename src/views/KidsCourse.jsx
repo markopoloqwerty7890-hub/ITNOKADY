@@ -50,10 +50,6 @@ export default function KidsCourse({ courseId }) {
               <span>Оплата в месяц</span>
               <strong>{formatMoney(course.monthlyPayment)} ТМТ</strong>
             </div>
-            <div className="kids-price-row">
-              <span>Продолжительность</span>
-              <strong>{course.duration}</strong>
-            </div>
             <p className="kids-fixed-price-note">Фиксированная стоимость курса. Скидки не применяются.</p>
           </div>
         </div>

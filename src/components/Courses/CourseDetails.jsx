@@ -142,7 +142,17 @@ export default function CourseDetails({
               {backLabel}
             </Link>
             <h1 className="mb-6 text-[32px] font-medium leading-tight text-black">{direction.title}</h1>
-            <p className="text-[16px] leading-relaxed text-black/70">Стоимость и программа курса уточняются.</p>
+            <p className="text-[16px] leading-relaxed text-black/70">Стоимость курса уточняется.</p>
+            {direction.courses?.length > 0 && (
+              <ul className="mt-5 space-y-3" aria-label="Количество занятий">
+                {direction.courses.map((course) => (
+                  <li key={course.id} className="flex justify-between gap-5 border-b border-black/10 pb-2 text-[15px]">
+                    <span>{course.title}</span>
+                    {(course.durationLabel || course.lessonCount != null) && <strong>{course.durationLabel ?? `${course.lessonCount} уроков`}</strong>}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>
@@ -179,7 +189,9 @@ export default function CourseDetails({
   };
 
   let hint;
-  if (rules.fullPercent === 0 && rules.partialPercent === 0) {
+  if (direction.discountsEnabled === false) {
+    hint = "Скидки на этот курс не применяются";
+  } else if (rules.fullPercent === 0 && rules.partialPercent === 0) {
     hint = tab === TAB_FULL
       ? "Полный пакет включает все курсы"
       : "Отметьте курсы, чтобы пересчитать стоимость";
@@ -200,7 +212,7 @@ export default function CourseDetails({
   }
 
   const canEnroll = isLocalSelection ? selectedIds.length > 0 : cart.pricing.count > 0;
-  const hasDiscount = rules.fullPercent > 0 || rules.partialPercent > 0;
+  const hasDiscount = direction.discountsEnabled !== false && (rules.fullPercent > 0 || rules.partialPercent > 0);
   const configuredDiscountGroups = direction.discountGroups ?? [];
   const packageCourses = direction.courses.filter((course) => course.discountEligible !== false);
   const courseSections = configuredDiscountGroups.length
@@ -230,6 +242,7 @@ export default function CourseDetails({
               <span className="min-w-0">
                 <span className="block text-[16px] font-medium text-black">{course.title}</span>
                 {course.description ? <span className="block text-[13px] font-normal leading-snug text-black/60">{course.description}</span> : null}
+                {(course.durationLabel || course.lessonCount != null) ? <span className="block text-[13px] font-normal text-black/60">{course.durationLabel ?? `${course.lessonCount} уроков`}</span> : null}
               </span>
               <span className="text-center text-[16px] font-medium whitespace-nowrap text-black">{formatMoney(course.price)} {CURRENCY_LABEL_TABLE}</span>
               <span className="flex justify-end"><CheckCircle checked={checked} color={theme.check} /></span>
@@ -297,7 +310,7 @@ export default function CourseDetails({
           <Robot color={robotColor} className={robotClassName} />
 
           <div className={`w-full overflow-hidden rounded-[30px] border bg-white ${theme.card}`}>
-            <div
+            {direction.discountsEnabled !== false && <div
               role="tablist"
               className={`grid h-[66px] grid-cols-2 gap-2 border-b p-2 ${theme.tablist}`}
             >
@@ -321,16 +334,22 @@ export default function CourseDetails({
               >
                 Подобрать курсы
               </button>
-            </div>
+            </div>}
 
             {/* Каждый курс выбирается независимо; группы имеют отдельный расчёт скидки. */}
+            {direction.id === "python" && addOnIds.length > 0 && (
+              <section className="mt-2 border-t-2 border-dashed border-[#D9D9D9]">
+                <h3 className="px-[10px] pt-3 pb-1 text-[14px] font-semibold text-black/70">Отдельно, вне пакета</h3>
+                {renderCourseRows(direction.courses.filter((course) => course.discountEligible === false))}
+              </section>
+            )}
             {courseSections.map((group) => (
               <section key={group.id}>
                 {hasSeparateSections && <h3 className="border-t border-[#D9D9D9] px-[10px] pt-3 pb-1 text-[14px] font-semibold text-black/70">{group.title}</h3>}
                 {renderCourseRows(group.courses)}
               </section>
             ))}
-            {addOnIds.length > 0 && (
+            {direction.id !== "python" && addOnIds.length > 0 && (
               <section className="mt-2 border-t-2 border-dashed border-[#D9D9D9]">
                 <h3 className="px-[10px] pt-3 pb-1 text-[14px] font-semibold text-black/70">Отдельно, вне пакета</h3>
                 {renderCourseRows(direction.courses.filter((course) => course.discountEligible === false))}
@@ -349,7 +368,7 @@ export default function CourseDetails({
                 <div key={component.id} className={view.components.length > 1 ? "space-y-1 border-t border-[#D9D9D9] pt-2" : "space-y-1"}>
                   {view.components.length > 1 && <p className="font-semibold text-black">{component.title}</p>}
                   <div className="flex justify-between text-black">
-                    <span>{tab === TAB_FULL ? "Сумма пакета" : "Сумма без скидки"}</span>
+                    <span>{direction.discountsEnabled === false ? "Стоимость курса" : tab === TAB_FULL ? "Сумма пакета" : "Сумма без скидки"}</span>
                     <AnimatedPrice value={showEmpty ? 0 : component.subtotal} suffix={` ${CURRENCY_LABEL_TABLE}`} />
                   </div>
                   {hasDiscount && !component.isAddon && (
@@ -390,7 +409,7 @@ export default function CourseDetails({
           </p>
 
           <div className="mt-4 flex w-full flex-col gap-4">
-            <button
+            {direction.discountsEnabled !== false && <button
               type="button"
               onClick={toggleAll}
               data-testid="select-all"
@@ -399,7 +418,7 @@ export default function CourseDetails({
               {allSelected
                 ? "Снять выбор со всех основных курсов"
                 : `Выбрать все основные курсы направления${pack.components.some((component) => component.percent > 0) ? ` (−${rules.fullPercent}%)` : ""}`}
-            </button>
+            </button>}
             {showCart && (
               <div className="[overflow-anchor:none] lg:min-h-[560px]">
                 <CourseCartSummary />

@@ -187,7 +187,7 @@ export function KidsEnrollment({ initialCourse = "" }) {
           </select>
           {selectedCourse && (
             <p className="kids-form-course-summary">
-              {selectedCourse.title}: {selectedCourse.price.toLocaleString("ru-RU")} ТМТ, {selectedCourse.monthlyPayment.toLocaleString("ru-RU")} ТМТ в месяц, {selectedCourse.duration}.
+              {selectedCourse.title}: {selectedCourse.price.toLocaleString("ru-RU")} ТМТ, {selectedCourse.monthlyPayment.toLocaleString("ru-RU")} ТМТ в месяц.
             </p>
           )}
           {phoneError && <p className="kids-form-error" role="alert">{phoneError}</p>}

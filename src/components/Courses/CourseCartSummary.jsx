@@ -38,9 +38,14 @@ export default function CourseCartSummary({
   readOnly = false,
   className = "",
   tilt = true,
+  directionId,
 }) {
-  const { pricing, removeCourse, clear } = useCourseCart();
-  const { groups, count, subtotal, savings, total } = pricing;
+  const { pricing, removeCourse, removeDirection, clear } = useCourseCart();
+  const groups = directionId ? pricing.groups.filter((group) => group.directionId === directionId) : pricing.groups;
+  const count = groups.reduce((sum, group) => sum + group.selectedCount, 0);
+  const subtotal = groups.reduce((sum, group) => sum + group.subtotal, 0);
+  const savings = groups.reduce((sum, group) => sum + group.savings, 0);
+  const total = groups.reduce((sum, group) => sum + group.total, 0);
 
   if (count === 0) {
     return (
@@ -184,7 +189,7 @@ export default function CourseCartSummary({
           ← К списку направлений
         </Link>
         {!readOnly && (
-          <button type="button" data-testid="cart-clear" onClick={clear} className="font-medium text-black/60 hover:text-[#D30B22]">
+          <button type="button" data-testid="cart-clear" onClick={() => directionId ? removeDirection(directionId) : clear()} className="font-medium text-black/60 hover:text-[#D30B22]">
             Очистить корзину
           </button>
         )}

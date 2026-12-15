@@ -211,7 +211,7 @@ export default function CourseDetails({
     hint = `Выберите все основные курсы направления — скидка ${rules.fullPercent}%`;
   }
 
-  const canEnroll = isLocalSelection ? selectedIds.length > 0 : cart.pricing.count > 0;
+  const canEnroll = selectedIds.length > 0;
   const hasDiscount = direction.discountsEnabled !== false && (rules.fullPercent > 0 || rules.partialPercent > 0);
   const configuredDiscountGroups = direction.discountGroups ?? [];
   const packageCourses = direction.courses.filter((course) => course.discountEligible !== false);
@@ -421,7 +421,7 @@ export default function CourseDetails({
             </button>}
             {showCart && (
               <div className="[overflow-anchor:none] lg:min-h-[560px]">
-                <CourseCartSummary />
+                <CourseCartSummary directionId={direction.id} />
               </div>
             )}
           </div>

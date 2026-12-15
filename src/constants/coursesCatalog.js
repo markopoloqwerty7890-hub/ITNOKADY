@@ -491,10 +491,18 @@ export const DIRECTIONS = [
   {
     id: "usergear",
     title: "Системное администрирование",
-    description: "Курсы Windows и Linux.",
+    description: "Курс Windows.",
     courses: [
       pricedCourse("usergear-1", "Windows", 5000, null, null, { lessonCount: 8 }),
-      pricedCourse("usergear-2", "Linux", 5500, null, null, { lessonCount: 11 }),
+    ],
+  },
+  {
+    id: "devops",
+    title: "DevOps",
+    description: "Курсы Linux и DevOps.",
+    courses: [
+      pricedCourse("devops-linux", "Системное администрирование Linux", 5500, null, null, { durationLabel: "33 часа" }),
+      pricedCourse("devops-course", "DevOps", 23640, null, null, { durationLabel: "54 часа" }),
     ],
   },
   {

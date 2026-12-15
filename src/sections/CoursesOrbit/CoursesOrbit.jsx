@@ -27,6 +27,7 @@ const CATALOG_SLUG_BY_ORBIT_ID = {
 const FALLBACK_DESCRIPTIONS = {
   office: "Документы, таблицы и презентации — уверенная работа на компьютере",
   usergear: "Программа обучения под ваши цели и удобный темп",
+  devops: "Linux, автоматизация и надёжное развёртывание IT-систем",
 };
 
 function roundPercent(value) {

@@ -225,6 +225,7 @@ export default function CourseDetails({
         .filter((group) => group.courses.length > 0)
     : [{ id: direction.id, title: "", courses: packageCourses }];
   const hasSeparateSections = courseSections.length > 1 || addOnIds.length > 0;
+  const descriptionCourses = direction.courses.filter((course) => course.description);
   const renderCourseRows = (courses) => (
     <ul>
       {courses.map((course) => {
@@ -241,7 +242,6 @@ export default function CourseDetails({
             >
               <span className="min-w-0">
                 <span className="block text-[16px] font-medium text-black">{course.title}</span>
-                {course.description ? <span className="block text-[13px] font-normal leading-snug text-black/60">{course.description}</span> : null}
                 {(course.durationLabel || course.lessonCount != null) ? <span className="block text-[13px] font-normal text-black/60">{course.durationLabel ?? `${course.lessonCount} уроков`}</span> : null}
               </span>
               <span className="text-center text-[16px] font-medium whitespace-nowrap text-black">{formatMoney(course.price)} {CURRENCY_LABEL_TABLE}</span>
@@ -261,7 +261,7 @@ export default function CourseDetails({
       data-accent={accent}
     >
       <div className={showIntro ? "mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,320px)_minmax(0,578px)] lg:justify-between lg:gap-12" : "flex w-full flex-col items-center"}>
-        {showIntro && <div className="flex flex-col lg:sticky lg:top-28 lg:pt-12">
+        {showIntro && <div className="flex flex-col lg:pt-12">
           <Link
             href={backHref}
             className={`mb-6 text-[15px] font-medium hover:underline ${theme.text}`}
@@ -274,9 +274,26 @@ export default function CourseDetails({
           >
             {direction.title}
           </h1>
-          <p className="mb-10 text-[16px] font-medium leading-[1.3] text-black">
-            {direction.description}
-          </p>
+          <div className="mb-10 max-w-[38rem] text-[15px] leading-[1.55] text-black/75">
+            {descriptionCourses.map((course, courseIndex) => {
+              const paragraphs = course.description.split(/(?<=[.!?])\s+/).filter(Boolean);
+              return (
+                <div key={course.id} className={courseIndex > 0 ? "mt-6" : ""}>
+                  {descriptionCourses.length > 1 && (
+                    <h2 className="mb-2 text-[16px] font-semibold leading-snug text-black">
+                      {course.title}
+                    </h2>
+                  )}
+                  {paragraphs.map((paragraph, paragraphIndex) => (
+                    <div key={`${course.id}-${paragraphIndex}`}>
+                      {paragraphIndex > 0 && <hr className="my-3 border-black/15" />}
+                      <p>{paragraph}</p>
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
 
           <button
             type="button"
@@ -420,7 +437,7 @@ export default function CourseDetails({
                 : `Выбрать все основные курсы направления${pack.components.some((component) => component.percent > 0) ? ` (−${rules.fullPercent}%)` : ""}`}
             </button>}
             {showCart && (
-              <div className="[overflow-anchor:none] lg:min-h-[560px]">
+              <div className="[overflow-anchor:none]">
                 <CourseCartSummary directionId={direction.id} />
               </div>
             )}

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import AnimatedSection from "./AnimatedSection/AnimatedSection";
+import HeroBrandAnimation from "./HeroBrandAnimation";
 import arrowIcon from "../assets/arrow.png";
 import { getAssetSrc } from "../lib/asset-src";
 
@@ -76,7 +77,9 @@ export default function Hero({
         {rightContent ? (
           <div className="order-first w-full lg:order-none lg:col-span-2">{rightContent}</div>
         ) : (
-          <div className="order-first lg:order-none lg:col-span-2 w-full h-[461px] bg-[#D9D9D9] lg:justify-self-end"></div>
+          <div className="order-first w-full lg:order-none lg:col-span-2 lg:justify-self-end">
+            <HeroBrandAnimation />
+          </div>
         )}
       </AnimatedSection>
     </section>

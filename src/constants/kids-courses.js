@@ -9,6 +9,7 @@ export const KIDS_COURSES = [
     price: 8000,
     monthlyPayment: 2000,
     duration: "4 месяца",
+    lessonCount: 32,
   },
   {
     id: "unity",
@@ -20,6 +21,7 @@ export const KIDS_COURSES = [
     price: 6000,
     monthlyPayment: 2000,
     duration: "3 месяца",
+    lessonCount: 24,
   },
   {
     id: "blender",
@@ -31,6 +33,7 @@ export const KIDS_COURSES = [
     price: 8000,
     monthlyPayment: 2000,
     duration: "4 месяца",
+    lessonCount: 32,
   },
   {
     id: "python",
@@ -42,6 +45,7 @@ export const KIDS_COURSES = [
     price: 6000,
     monthlyPayment: 2000,
     duration: "3 месяца",
+    lessonCount: 32,
   },
   {
     id: "roblox",
@@ -53,6 +57,7 @@ export const KIDS_COURSES = [
     price: 8000,
     monthlyPayment: 2000,
     duration: "4 месяца",
+    lessonCount: 32,
   },
   {
     id: "robotics",
@@ -64,6 +69,7 @@ export const KIDS_COURSES = [
     price: 3600,
     monthlyPayment: 1200,
     duration: "3 месяца",
+    lessonCount: 24,
   },
   {
     id: "cs50",
@@ -75,5 +81,6 @@ export const KIDS_COURSES = [
     price: 8000,
     monthlyPayment: 2000,
     duration: "4 месяца",
+    lessonCount: 32,
   },
 ];

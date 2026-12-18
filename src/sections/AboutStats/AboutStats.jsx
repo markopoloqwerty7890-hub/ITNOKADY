@@ -3,6 +3,7 @@ import contactsIcon from "../../assets/about/import-contacts.svg";
 import businessCenterIcon from "../../assets/about/business-center.svg";
 import trophyIcon from "../../assets/about/rewarded-ads.svg";
 import statDivider from "../../assets/about/stat-divider.svg";
+import AnimatedCounter from "../../components/AnimatedCounter/AnimatedCounter";
 import { getAssetSrc } from "../../lib/asset-src";
 
 const ABOUT_STATS = [
@@ -23,9 +24,11 @@ function AboutStatItem({ stat }) {
         {iconSrc && (
           <img src={iconSrc} alt="" width={stat.iconWidth} height={stat.iconHeight} />
         )}
-        <p className="text-[32px] font-medium leading-[38px] text-[#d30b22] sm:text-[40px] sm:leading-[47px]">
-          {stat.value}
-        </p>
+        <AnimatedCounter
+          as="p"
+          value={stat.value}
+          className="text-[32px] font-medium leading-[38px] text-[#d30b22] sm:text-[40px] sm:leading-[47px]"
+        />
         <p className="max-w-full text-balance text-[16px] font-normal leading-[23px] text-[#757575] sm:text-[20px]">
           {stat.label}
         </p>

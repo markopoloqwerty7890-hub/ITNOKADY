@@ -8,7 +8,6 @@ import Link from "next/link";
 import { CURRENCY_LABEL, DISCOUNT_RULES } from "../../constants/coursesCatalog";
 import { useCourseCart } from "../../hooks/useCourseCart";
 import { formatMoney } from "../../lib/coursePricing";
-import TiltCard from "../TiltCard/TiltCard";
 import AnimatedPrice from "../AnimatedPrice/AnimatedPrice";
 
 const formatPercent = (val) => String(Math.round(val));
@@ -33,7 +32,6 @@ function discountHint(group) {
 export default function CourseCartSummary({
   readOnly = false,
   className = "",
-  tilt = true,
 }) {
   const { pricing, removeCourse, clear } = useCourseCart();
   const { groups, count, subtotal, savings, total } = pricing;
@@ -50,11 +48,7 @@ export default function CourseCartSummary({
   }
 
   return (
-    <TiltCard
-      as="section"
-      maxTilt={8}
-      lift={-3}
-      disabled={!tilt}
+    <section
       data-testid="cart-summary"
       aria-label="Выбранные курсы"
       className={`rounded-[20px] border border-[#D30B22] bg-white p-5 ${className}`}
@@ -163,6 +157,6 @@ export default function CourseCartSummary({
           </button>
         )}
       </div>
-    </TiltCard>
+    </section>
   );
 }

@@ -7,7 +7,6 @@ import { formatTurkmenPhone, getTurkmenPhoneError } from "../lib/turkmen-phone";
 import { useCourseCart } from "../hooks/useCourseCart";
 import { buildEnrollPayload } from "../lib/courseEnrollment";
 import CourseCartSummary from "../components/Courses/CourseCartSummary";
-import TiltCard from "../components/TiltCard/TiltCard";
 
 export default function Enroll({
   eyebrow = "ЗАПИСАТЬСЯ НА КУРС",
@@ -99,11 +98,7 @@ export default function Enroll({
           )}
 
           <div className="w-full md:w-1/2 max-w-md">
-            <TiltCard
-              maxTilt={8}
-              lift={-3}
-              className="rounded-[24px] border border-[#D30B22]/25 bg-white/95 p-6 shadow-[0_15px_30px_rgba(0,0,0,0.08)]"
-            >
+            <div className="rounded-[24px] border border-[#D30B22]/25 bg-white/95 p-6 shadow-[0_15px_30px_rgba(0,0,0,0.08)]">
               <form className="space-y-4" onSubmit={handleSubmit}>
               <div>
                 <input
@@ -142,7 +137,7 @@ export default function Enroll({
               </div>
 
               <div>
-                <CourseCartSummary tilt={false} className="mb-2" />
+                <CourseCartSummary className="mb-2" />
                 {error && status !== "error" && (
                   <p className="mt-2 text-sm text-red-600" role="alert">
                     {error}
@@ -169,7 +164,7 @@ export default function Enroll({
                 </p>
               )}
               </form>
-            </TiltCard>
+            </div>
 
             {subtext && (
               <p className="mt-[45px] text-center text-[18px] font-medium text-black">

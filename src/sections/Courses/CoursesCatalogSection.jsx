@@ -83,7 +83,7 @@ function CourseCard({ course }) {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-[20px]">
         <Link
-          href={`/courses/${course.slug}`}
+          href={`/courses/${course.directionId ?? course.slug}`}
           className="inline-flex h-[37px] items-center justify-between rounded-[4px] border border-[#d30b22] px-[10px] text-[16px] font-medium text-[#d30b22] transition-all duration-200 hover:bg-[#d30b22]/5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d30b22]"
         >
           <span>Подробнее</span>

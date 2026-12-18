@@ -21,7 +21,10 @@ const CATALOG_SLUG_BY_ORBIT_ID = {
   js: "javascript",
   design: "design",
   gamedev: "gamedev",
+  office: "office",
   ai: "ai",
+  usergear: "usergear",
+  devops: "devops",
   code: "frontend",
 };
 const FALLBACK_DESCRIPTIONS = {

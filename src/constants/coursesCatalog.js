@@ -46,6 +46,7 @@ export const COURSES_CATALOG = [
   },
   {
     slug: "frontend",
+    directionId: "code",
     title: ORBIT_ICONS.code.label,
     categories: ["programming"],
     icon: ORBIT_ICONS.code.icon,
@@ -84,6 +85,7 @@ export const COURSES_CATALOG = [
   },
   {
     slug: "javascript",
+    directionId: "js",
     title: ORBIT_ICONS.js.label,
     categories: ["programming", "mobile"],
     icon: ORBIT_ICONS.js.icon,
@@ -194,6 +196,66 @@ export const COURSES_CATALOG = [
       { id: "gd-2d", title: "Разработка 2D-игр и физика" },
       { id: "gd-3d", title: "Работа с 3D-сценами и логикой" },
       { id: "gd-release", title: "Оптимизация и публикация игры" },
+    ],
+  },
+  {
+    slug: "office",
+    directionId: "office",
+    title: ORBIT_ICONS.office.label,
+    categories: [],
+    icon: ORBIT_ICONS.office.icon,
+    shortDescription:
+      "Документы, таблицы и презентации — уверенная работа на компьютере",
+    detailDescription:
+      "Практический курс по работе с Microsoft Office для повседневной учёбы и рабочих задач: оформление документов, работа с таблицами и подготовка презентаций.",
+    durationLabel: "24 занятия",
+    hasCertificate: true,
+    hasPractice: true,
+    modules: [
+      { id: "office-word", title: "Работа с текстовыми документами" },
+      { id: "office-excel", title: "Электронные таблицы и формулы" },
+      { id: "office-powerpoint", title: "Создание презентаций" },
+      { id: "office-practice", title: "Практикум по офисным задачам" },
+    ],
+  },
+  {
+    slug: "usergear",
+    directionId: "usergear",
+    title: ORBIT_ICONS.usergear.label,
+    categories: [],
+    icon: ORBIT_ICONS.usergear.icon,
+    shortDescription:
+      "Настройка, администрирование и поддержка операционной системы Windows",
+    detailDescription:
+      "Курс по работе с операционной системой Windows в контексте системного администрирования: настройка системы, управление пользовательской средой и базовое обслуживание рабочих станций.",
+    lessonCount: 8,
+    hasCertificate: true,
+    hasPractice: true,
+    modules: [
+      { id: "win-setup", title: "Установка и настройка Windows" },
+      { id: "win-admin", title: "Управление пользователями и правами" },
+      { id: "win-network", title: "Сетевые настройки и безопасность" },
+      { id: "win-support", title: "Диагностика и поддержка рабочих мест" },
+    ],
+  },
+  {
+    slug: "devops",
+    directionId: "devops",
+    title: ORBIT_ICONS.devops.label,
+    categories: [],
+    icon: ORBIT_ICONS.devops.icon,
+    shortDescription:
+      "Linux, автоматизация и надёжное развёртывание IT-систем",
+    detailDescription:
+      "Программа объединяет системное администрирование Linux и практики DevOps: работу в серверной среде, автоматизацию доставки изменений и поддержку стабильной инфраструктуры.",
+    durationLabel: "87 часов",
+    hasCertificate: true,
+    hasPractice: true,
+    modules: [
+      { id: "devops-linux", title: "Системное администрирование Linux" },
+      { id: "devops-automation", title: "Автоматизация процессов и CI/CD" },
+      { id: "devops-containers", title: "Контейнеризация и инфраструктура" },
+      { id: "devops-ops", title: "Мониторинг и надёжная эксплуатация" },
     ],
   },
 ];

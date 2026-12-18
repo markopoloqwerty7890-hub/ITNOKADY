@@ -39,7 +39,7 @@ function CourseCard({ course }) {
       </div>
 
       <div className="flex flex-col gap-[10px]">
-        <div className="flex w-full max-w-[187px] items-center gap-[15px] rounded-[4px] bg-black/5 p-[10px]">
+        {(course.durationLabel || course.lessonCount != null) && <div className="flex w-full max-w-[187px] items-center gap-[15px] rounded-[4px] bg-black/5 p-[10px]">
           <img
             src={getAssetSrc(scheduleIcon)}
             alt=""
@@ -48,9 +48,9 @@ function CourseCard({ course }) {
             className="h-6 w-6 shrink-0"
           />
           <span className="whitespace-nowrap text-[17px] font-normal text-black xl:text-[20px]">
-            {course.duration}
+            {course.durationLabel ?? `${course.lessonCount} уроков`}
           </span>
-        </div>
+        </div>}
 
         <div className="grid grid-cols-2 gap-3 sm:gap-[20px]">
           <div className="flex items-center gap-[12px] rounded-[4px] bg-black/5 p-[10px] sm:gap-[15px]">

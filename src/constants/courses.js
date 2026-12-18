@@ -6,26 +6,25 @@ import javascriptIcon from "../assets/svg/JS.svg";
 import designIcon from "../assets/svg/GraphicDesign.svg";
 import gamedevIcon from "../assets/svg/sports_esports.svg";
 import officeIcon from "../assets/svg/Compliteracy.svg";
-import professionsIcon from "../assets/svg/Teens-hub.svg";
 import aiIcon from "../assets/svg/AI.svg";
 import userGearIcon from "../assets/svg/Sys-admin.svg";
 import frontendIcon from "../assets/svg/code_xml.svg";
+import devopsIcon from "../assets/svg/DevOps.svg";
 export const ORBIT_COURSES = [
-    { id: "java", label: "Java", icon: javaIcon, angle: 0 },
-    { id: "python", label: "Python", icon: pythonIcon, angle: 30 },
-    { id: "cpp", label: "C++", icon: cppIcon, angle: 60 },
-    { id: "csharp", label: "C#", icon: csharpIcon, angle: 90 },
-    { id: "js", label: "JavaScript", icon: javascriptIcon, angle: 120 },
-    { id: "design", label: "UI/UX Design", icon: designIcon, angle: 150 },
-    { id: "gamedev", label: "GameDev", icon: gamedevIcon, angle: 180 },
-    { id: "office", label: "Office", icon: officeIcon, angle: 210 },
-    { id: "worker", label: "Профессии", icon: professionsIcon, angle: 240 },
-    { id: "ai", label: "AI", icon: aiIcon, angle: 270 },
+    { id: "java", label: "Java", icon: javaIcon },
+    { id: "python", label: "Python", icon: pythonIcon },
+    { id: "cpp", label: "C++", icon: cppIcon },
+    { id: "csharp", label: "C#", icon: csharpIcon },
+    { id: "js", label: "JavaScript", icon: javascriptIcon },
+    { id: "design", label: "Дизайн", icon: designIcon },
+    { id: "gamedev", label: "GameDev", icon: gamedevIcon },
+    { id: "office", label: "Office", icon: officeIcon },
+    { id: "ai", label: "AI", icon: aiIcon },
     {
         id: "usergear",
-        label: "Индивидуальный подход",
+        label: "Системное администрирование",
         icon: userGearIcon,
-        angle: 300,
     },
-    { id: "code", label: "Frontend", icon: frontendIcon, angle: 330 },
+    { id: "devops", label: "DevOps", icon: devopsIcon },
+    { id: "code", label: "Frontend", icon: frontendIcon },
 ];

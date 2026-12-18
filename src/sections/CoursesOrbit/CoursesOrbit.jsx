@@ -26,8 +26,8 @@ const CATALOG_SLUG_BY_ORBIT_ID = {
 };
 const FALLBACK_DESCRIPTIONS = {
   office: "Документы, таблицы и презентации — уверенная работа на компьютере",
-  worker: "Востребованные IT-профессии и практические навыки для старта",
   usergear: "Программа обучения под ваши цели и удобный темп",
+  devops: "Linux, автоматизация и надёжное развёртывание IT-систем",
 };
 
 function roundPercent(value) {
@@ -98,7 +98,8 @@ export default function CoursesOrbit({ title = DEFAULT_TITLE }) {
             className="absolute left-1/2 top-1/2 h-[34%] w-[34%] -translate-x-1/2 -translate-y-1/2"
           />
           <div className="orbit-ring absolute inset-0">
-            {ORBIT_COURSES.map(({ id, label, icon, angle }) => {
+            {ORBIT_COURSES.map(({ id, label, icon }, index) => {
+              const angle = (index * 360) / ORBIT_COURSES.length;
               const position = polarToPercent(angle, ORBIT_RADIUS_PERCENT);
               return (
                 <button

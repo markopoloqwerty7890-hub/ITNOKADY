@@ -22,19 +22,28 @@ function Row({ label, value, strong = false, accent = false, testId }) {
 }
 
 function discountHint(group) {
+  if (!group.discountsEnabled) return null;
   if (group.isFull) return null;
-  if (group.selectedCount < DISCOUNT_RULES.minCoursesForDiscount) {
+  if (group.discountGroupCount > 1) {
+    return `Скидка рассчитывается отдельно для каждой группы: ${DISCOUNT_RULES.partialPercent}% за частичный выбор и ${DISCOUNT_RULES.fullPercent}% за полный набор группы`;
+  }
+  if (group.discountEligibleSelectedCount < DISCOUNT_RULES.minCoursesForDiscount) {
     return `Выберите ещё курс — скидка ${DISCOUNT_RULES.partialPercent}% на выбранные курсы направления`;
   }
-  return `Выберите все ${group.totalCourses} курсов направления — скидка ${DISCOUNT_RULES.fullPercent}%`;
+  return `Выберите все ${group.totalDiscountCourses} основных курсов направления — скидка ${DISCOUNT_RULES.fullPercent}%`;
 }
 
 export default function CourseCartSummary({
   readOnly = false,
   className = "",
+  directionId,
 }) {
-  const { pricing, removeCourse, clear } = useCourseCart();
-  const { groups, count, subtotal, savings, total } = pricing;
+  const { pricing, removeCourse, removeDirection, clear } = useCourseCart();
+  const groups = directionId ? pricing.groups.filter((group) => group.directionId === directionId) : pricing.groups;
+  const count = groups.reduce((sum, group) => sum + group.selectedCount, 0);
+  const subtotal = groups.reduce((sum, group) => sum + group.subtotal, 0);
+  const savings = groups.reduce((sum, group) => sum + group.savings, 0);
+  const total = groups.reduce((sum, group) => sum + group.total, 0);
 
   if (count === 0) {
     return (
@@ -65,14 +74,23 @@ export default function CourseCartSummary({
                   {group.title}
                 </Link>
                 <span className="text-[13px] text-black/60">
-                  Выбрано: {group.selectedCount} из {group.totalCourses}
+                  {group.discountEligibleSelectedCount === group.selectedCount
+                    ? `Выбрано: ${group.selectedCount} из ${group.totalCourseCount}`
+                    : `Основных курсов выбрано: ${group.discountEligibleSelectedCount} из ${group.totalDiscountCourses}`}
                 </span>
               </div>
 
               <ul className="mb-3 divide-y divide-black/5">
                 {group.courses.map((course) => (
                   <li key={course.id} data-testid={`cart-course-${course.id}`} className="flex items-center justify-between gap-3 py-1.5 text-[15px] text-black">
-                    <span className="min-w-0 flex-1">{course.title}</span>
+                    <span className="min-w-0 flex-1">
+                      {course.title}
+                      {(course.durationLabel || course.lessonCount != null) && (
+                        <span className="block text-[12px] text-black/60">
+                          {course.durationLabel ?? `${course.lessonCount} уроков`}
+                        </span>
+                      )}
+                    </span>
                     <span className="whitespace-nowrap">{formatMoney(course.price)} {CURRENCY_LABEL}</span>
                     {!readOnly && (
                       <button
@@ -89,28 +107,41 @@ export default function CourseCartSummary({
                 ))}
               </ul>
 
-              <div className="space-y-1 border-t border-black/10 pt-2">
-                <Row
-                  label="Стоимость без скидки:"
-                  value={<AnimatedPrice value={group.subtotal} suffix={` ${CURRENCY_LABEL}`} />}
-                />
-                <Row
-                  label="Скидка направления:"
-                  value={<AnimatedPrice value={group.percent} format={formatPercent} suffix="%" />}
-                  accent={group.percent > 0}
-                  testId={`cart-percent-${group.directionId}`}
-                />
-                <Row
-                  label="Экономия:"
-                  value={<AnimatedPrice value={group.savings} suffix={` ${CURRENCY_LABEL}`} />}
-                  accent={group.savings > 0}
-                  testId={`cart-savings-${group.directionId}`}
-                />
-                <Row
-                  label="Итого по направлению:"
-                  value={<AnimatedPrice value={group.total} suffix={` ${CURRENCY_LABEL}`} />}
-                  testId={`cart-group-total-${group.directionId}`}
-                />
+              <div className="space-y-3 border-t border-black/10 pt-2">
+                {group.components.map((component) => (
+                  <div key={component.id} className="space-y-1">
+                    {group.components.length > 1 && <p className="text-[14px] font-semibold text-black">{component.title}</p>}
+                    <Row
+                      label={group.discountsEnabled ? "Стоимость без скидки:" : "Стоимость:"}
+                      value={<AnimatedPrice value={component.subtotal} suffix={` ${CURRENCY_LABEL}`} />}
+                    />
+                    {!component.isAddon && group.discountsEnabled && <>
+                      <Row
+                        label="Скидка направления:"
+                        value={<AnimatedPrice value={component.percent} format={formatPercent} suffix="%" />}
+                        accent={component.percent > 0}
+                        testId={`cart-percent-${group.directionId}-${component.id}`}
+                      />
+                      <Row
+                        label="Экономия:"
+                        value={<AnimatedPrice value={component.savings} suffix={` ${CURRENCY_LABEL}`} />}
+                        accent={component.savings > 0}
+                        testId={`cart-savings-${group.directionId}-${component.id}`}
+                      />
+                    </>}
+                    {component.isAddon && <Row label="Скидка:" value="0%" />}
+                    <Row
+                      label={group.components.length > 1 ? "Итого:" : "Итого по направлению:"}
+                      value={<AnimatedPrice value={component.total} suffix={` ${CURRENCY_LABEL}`} />}
+                      testId={`cart-component-total-${group.directionId}-${component.id}`}
+                    />
+                  </div>
+                ))}
+                <div className="space-y-1 border-t border-black/10 pt-2">
+                  <Row label={group.discountsEnabled ? "Стоимость без скидок:" : "Стоимость:"} value={<AnimatedPrice value={group.subtotal} suffix={` ${CURRENCY_LABEL}`} />} />
+                  {group.discountsEnabled && <Row label="Общая экономия:" value={<AnimatedPrice value={group.savings} suffix={` ${CURRENCY_LABEL}`} />} accent={group.savings > 0} testId={`cart-savings-${group.directionId}`} />}
+                  <Row label="Итого по направлению:" value={<AnimatedPrice value={group.total} suffix={` ${CURRENCY_LABEL}`} />} testId={`cart-group-total-${group.directionId}`} />
+                </div>
               </div>
               {group.isFull && (
                 <span className="mt-2 inline-block rounded-full bg-[#D30B22] px-3 py-1 text-[12px] font-bold uppercase tracking-wide text-white">
@@ -152,7 +183,7 @@ export default function CourseCartSummary({
           ← К списку направлений
         </Link>
         {!readOnly && (
-          <button type="button" data-testid="cart-clear" onClick={clear} className="font-medium text-black/60 hover:text-[#D30B22]">
+          <button type="button" data-testid="cart-clear" onClick={() => directionId ? removeDirection(directionId) : clear()} className="font-medium text-black/60 hover:text-[#D30B22]">
             Очистить корзину
           </button>
         )}

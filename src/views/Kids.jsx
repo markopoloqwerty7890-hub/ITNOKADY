@@ -4,6 +4,7 @@ import Link from "next/link";
 import { RobotAnchorProvider } from "@/components/Robot/RobotAnchorProvider";
 import RobotAnchor from "@/components/Robot/RobotAnchor";
 import CourseLoadingOverlay from "@/components/Courses/CourseLoadingOverlay";
+import TiltCard from "@/components/TiltCard/TiltCard";
 import { KIDS_COURSES } from "@/constants/kids-courses";
 import { useContactForm } from "@/hooks/useContactForm";
 import { useCourseOpener } from "@/hooks/useCourseOpener";
@@ -43,7 +44,10 @@ const ORBIT_ORDER = [
 
 function KidsCourseCard({ course, onOpen, isLoading }) {
   return (
-    <button
+    <TiltCard
+      as="button"
+      maxTilt={12}
+      lift={-4}
       type="button"
       onClick={() => onOpen(course.id)}
       disabled={isLoading}
@@ -56,7 +60,7 @@ function KidsCourseCard({ course, onOpen, isLoading }) {
         Подробнее{" "}
         <img src="/images/kids/figma-assets/arrow-forward-blue.svg" alt="" />
       </span>
-    </button>
+    </TiltCard>
   );
 }
 

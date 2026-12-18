@@ -1,10 +1,15 @@
 import RobotAnchor from "../../components/Robot/RobotAnchor";
+import TiltCard from "../../components/TiltCard/TiltCard";
 import { COURSE_BENEFITS } from "../../constants/coursesCatalog";
 import { getAssetSrc } from "../../lib/asset-src";
 
 function BenefitCard({ benefit }) {
   return (
-    <div className="flex min-h-[176px] w-full flex-col items-center justify-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:-translate-y-1 xl:w-[305px]">
+    <TiltCard
+      maxTilt={12}
+      lift={-4}
+      className="flex min-h-[176px] w-full flex-col items-center justify-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] xl:w-[305px]"
+    >
       <img
         src={getAssetSrc(benefit.icon)}
         alt=""
@@ -18,7 +23,7 @@ function BenefitCard({ benefit }) {
       <p className="max-w-[261px] text-center text-[17px] font-normal leading-[1.2] text-[#757575] xl:text-[20px]">
         {benefit.description}
       </p>
-    </div>
+    </TiltCard>
   );
 }
 

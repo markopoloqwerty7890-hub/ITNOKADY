@@ -3,6 +3,7 @@ import principleGroup from "../../assets/about/principle-group.svg";
 import principleBusiness from "../../assets/about/principle-business.svg";
 import principleChat from "../../assets/about/principle-chat.svg";
 import RobotAnchor from "../../components/Robot/RobotAnchor";
+import TiltCard from "../../components/TiltCard/TiltCard";
 import { getAssetSrc } from "../../lib/asset-src";
 
 const ICON_SIZE_PX = 60;
@@ -41,7 +42,12 @@ const PRINCIPLES = [
 function PrincipleCard({ principle }) {
   const iconSrc = getAssetSrc(principle.icon);
   return (
-    <li className={`flex w-full min-w-0 flex-col items-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] xl:max-w-[305px] ${principle.place}`}>
+    <TiltCard
+      as="li"
+      maxTilt={12}
+      lift={-4}
+      className={`flex w-full min-w-0 flex-col items-center gap-[15px] rounded-[20px] border border-[#d30b22] bg-white p-[10px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)] xl:max-w-[305px] ${principle.place}`}
+    >
       {iconSrc && (
         <img src={iconSrc} alt="" width={ICON_SIZE_PX} height={ICON_SIZE_PX} className="shrink-0" />
       )}
@@ -51,7 +57,7 @@ function PrincipleCard({ principle }) {
       <p className="w-full max-w-[229px] text-center text-[16px] font-normal leading-[23px] text-[#757575] sm:text-[20px]">
         {principle.description}
       </p>
-    </li>
+    </TiltCard>
   );
 }
 

@@ -5,6 +5,7 @@ import arrowIcon from "../assets/arrow.png";
 import robotImg from "../assets/Robot.png";
 import locationIcon from "../assets/location_on (1).png";
 import { getAssetSrc } from "../lib/asset-src";
+import TiltCard from "../components/TiltCard/TiltCard";
 
 const DEFAULT_CONTACT_CARDS = [
   {
@@ -108,7 +109,9 @@ export default function Contacts({
           </h2>
           <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
             {contactCards.map((card, idx) => (
-              <div
+              <TiltCard
+                maxTilt={12}
+                lift={-4}
                 key={card.id || idx}
                 className="min-h-[171px] min-w-0 rounded-2xl border border-[#F2E3DC] bg-[#FAF2EE] p-6 shadow-md"
               >
@@ -121,7 +124,7 @@ export default function Contacts({
                 <p className="break-words text-[16px] leading-[1.2] text-black sm:text-[18px]">
                   {card.text}
                 </p>
-              </div>
+              </TiltCard>
             ))}
           </div>
           {showRobot && resolvedRobotImage && (

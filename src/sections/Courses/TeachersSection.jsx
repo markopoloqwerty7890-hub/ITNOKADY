@@ -1,4 +1,5 @@
 import RobotAnchor from "../../components/Robot/RobotAnchor";
+import TiltCard from "../../components/TiltCard/TiltCard";
 import { TEACHERS } from "../../constants/coursesCatalog";
 import { getAssetSrc } from "../../lib/asset-src";
 
@@ -27,7 +28,10 @@ export default function TeachersSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:mt-[63px] xl:grid-cols-3 xl:gap-[20px]">
           {TEACHERS.map((teacher) => (
-            <article
+            <TiltCard
+              as="article"
+              maxTilt={12}
+              lift={-4}
               key={teacher.id}
               className="flex items-center gap-[15px] rounded-[10px] border border-black/25 bg-white p-[20px] shadow-[0px_15px_15px_0px_rgba(0,0,0,0.25)]"
             >
@@ -50,7 +54,7 @@ export default function TeachersSection() {
                   {teacher.experience}
                 </p>
               </div>
-            </article>
+            </TiltCard>
           ))}
         </div>
       </div>

@@ -7,6 +7,7 @@ import { ORBIT_COURSES } from "../../constants/courses";
 import { COURSES_CATALOG } from "../../constants/coursesCatalog";
 import { getAssetSrc } from "../../lib/asset-src";
 import CourseLoadingOverlay from "../../components/Courses/CourseLoadingOverlay";
+import TiltCard from "../../components/TiltCard/TiltCard";
 import { useCourseOpener } from "../../hooks/useCourseOpener";
 import arrowForwardRed from "../../assets/courses/arrow-forward-red.svg";
 
@@ -59,7 +60,10 @@ const MOBILE_COURSES = ORBIT_COURSES.map(buildMobileCourse);
 
 function MobileCourseCard({ course, onOpen, isLoading }) {
   return (
-    <button
+    <TiltCard
+      as="button"
+      maxTilt={12}
+      lift={-4}
       type="button"
       onClick={() => onOpen(course.id)}
       disabled={isLoading}
@@ -73,7 +77,7 @@ function MobileCourseCard({ course, onOpen, isLoading }) {
         Подробнее
         <img src={getAssetSrc(arrowForwardRed)} alt="" width={15} height={15} className="h-[15px] w-[15px] object-contain" />
       </span>
-    </button>
+    </TiltCard>
   );
 }
 

@@ -37,6 +37,7 @@ export default function CourseLoadingOverlay({
       aria-live="polite"
       aria-label={`Загрузка курса ${label}`}
       data-testid="course-loading-overlay"
+      data-lenis-prevent
       className="course-loading-overlay fixed inset-0 z-[200] flex flex-col items-center justify-center gap-8 bg-white"
     >
       <div className="course-loading-emblem relative flex h-[min(52vw,260px)] w-[min(52vw,260px)] items-center justify-center">

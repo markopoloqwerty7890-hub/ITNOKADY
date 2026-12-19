@@ -243,7 +243,6 @@ export default function Kids() {
               />
             </Link>
           </div>
-          <div className="order-first h-[461px] w-full bg-brand-placeholder md:order-none md:justify-self-end" />
         </section>
         <CourseOrbit />
         <KidsEnrollment />

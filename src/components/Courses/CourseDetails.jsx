@@ -274,6 +274,11 @@ export default function CourseDetails({
           >
             {direction.title}
           </h1>
+          {direction.introDescription && (
+            <p className="mb-6 max-w-[38rem] text-[15px] leading-[1.55] text-black/75">
+              {direction.introDescription}
+            </p>
+          )}
           <div className="mb-10 max-w-[38rem] text-[15px] leading-[1.55] text-black/75">
             {descriptionCourses.map((course, courseIndex) => {
               const paragraphs = course.description.split(/(?<=[.!?])\s+/).filter(Boolean);

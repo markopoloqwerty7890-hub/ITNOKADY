@@ -257,6 +257,7 @@ function createScene(host) {
       spin,
       radius,
       verticalScale,
+      size,
       tiltX: 0.12,
       tiltY: -0.1,
       baseRotation: angle * 0.12,
@@ -337,7 +338,7 @@ export default function HeroBrandAnimation() {
       camera.position.z = Math.max(10.5, 4.45 / (camera.aspect * Math.tan(verticalFov / 2)));
       camera.updateProjectionMatrix();
       const visibleWorldHeight = 2 * camera.position.z * Math.tan(verticalFov / 2);
-      composition.position.y = visibleWorldHeight * (50 / height);
+      composition.position.y = mobile ? 0 : visibleWorldHeight * (50 / height);
       renderer.render(scene, camera);
     };
 
@@ -381,9 +382,17 @@ export default function HeroBrandAnimation() {
 
       orbitingCards.forEach((item) => {
         const angle = item.angle + elapsed * item.speed;
+        const distance = camera.position.z - 1.5;
+        const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        const halfWidth = halfHeight * camera.aspect;
+        const padding = item.size * 0.72 + 0.08;
+        const horizontalScale = (halfWidth - padding - 0.18) / item.radius;
+        const verticalScale = (halfHeight - Math.abs(composition.position.y) - padding - 0.18)
+          / (item.radius * item.verticalScale);
+        const orbitScale = clamp(Math.min(1, horizontalScale, verticalScale), 0.55, 1);
         item.card.position.set(
-          Math.cos(angle) * item.radius,
-          Math.sin(angle) * item.radius * item.verticalScale,
+          Math.cos(angle) * item.radius * orbitScale,
+          Math.sin(angle) * item.radius * item.verticalScale * orbitScale,
           1.5,
         );
         item.card.rotation.set(item.tiltX, item.tiltY, item.baseRotation + elapsed * item.spin);

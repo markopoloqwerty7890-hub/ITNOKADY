@@ -10,6 +10,7 @@ import aiIcon from "../assets/svg/AI.svg";
 import userGearIcon from "../assets/svg/Sys-admin.svg";
 import frontendIcon from "../assets/svg/code_xml.svg";
 import devopsIcon from "../assets/svg/DevOps.svg";
+import dataScienceIcon from "../assets/svg/data-science.svg";
 export const ORBIT_COURSES = [
     { id: "java", label: "Java", icon: javaIcon },
     { id: "python", label: "Python", icon: pythonIcon },
@@ -27,4 +28,5 @@ export const ORBIT_COURSES = [
     },
     { id: "devops", label: "DevOps", icon: devopsIcon },
     { id: "code", label: "Frontend", icon: frontendIcon },
+    { id: "data-science", label: "Data Science", icon: dataScienceIcon },
 ];

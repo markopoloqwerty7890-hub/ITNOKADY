@@ -258,6 +258,17 @@ export const COURSES_CATALOG = [
       { id: "devops-ops", title: "Мониторинг и надёжная эксплуатация" },
     ],
   },
+  {
+    slug: "data-science",
+    directionId: "data-science",
+    title: ORBIT_ICONS["data-science"].label,
+    categories: ["ai"],
+    icon: ORBIT_ICONS["data-science"].icon,
+    shortDescription:
+      "Data Science / Machine Learning — обучение сбору, обработке и анализу данных",
+    detailDescription:
+      "Комплексная программа по Data Science и Machine Learning: знакомство с Big Data, исследование предметных областей и применение методов машинного обучения для обработки и анализа данных.",
+  },
 ];
 
 export const COURSE_BENEFITS = [
@@ -464,6 +475,10 @@ const COURSE_DESCRIPTIONS = {
   "usergear-1": "«Windows» — курс по работе с операционной системой Windows в контексте системного администрирования. Такие знания применяются при настройке и поддержке компьютеров и пользовательской среды; подробная программа восьми занятий в каталоге отсутствует.",
   "devops-linux": "«Системное администрирование Linux» знакомит с администрированием Linux-систем. Это основа для поддержки серверной инфраструктуры и дальнейшего изучения DevOps; конкретные дистрибутивы и темы 33-часового курса нужно сверить с учебной программой.",
   "devops-course": "«DevOps» знакомит с практикой взаимодействия разработки и эксплуатации программных систем. DevOps-специалисты помогают автоматизировать доставку изменений и поддерживать надёжную работу сервисов; конкретные инструменты и содержание 54-часового курса в каталоге не раскрыты.",
+  "data-science-fundamentals": "«Data Science / Machine Learning Fundamentals» знакомит с основами Data Science и машинного обучения. Конкретные методы и инструменты программы в каталоге не перечислены.",
+  "data-science-python": "«Python для Data Science» посвящён применению Python в работе с данными. Конкретные библиотеки и темы следует уточнить по программе.",
+  "data-science-deep-learning": "«Deep Learning» посвящён глубокому обучению как области машинного обучения. Детали программы и используемые технологии в каталоге не указаны.",
+  "data-science-big-data": "«Big Data» посвящён работе с большими объёмами информации. Конкретные платформы и технологии следует уточнить по учебной программе.",
   "code-1": "«HTML CSS» — начальный курс по созданию структуры и визуального оформления веб-страниц. Это фундамент frontend-разработки, позволяющий перейти к интерактивности и построению сайтов; точный состав тем в карточке курса не приведён.",
   "code-2": "«JavaScript (базовый)» в направлении Frontend знакомит с языком, который добавляет веб-страницам интерактивное поведение. Курс подходит для первого этапа изучения клиентской веб-разработки и дальнейшего движения по frontend-треку.",
   "code-3": "«JavaScript (продвинутый)» в направлении Frontend развивает знания языка для решения более сложных задач интерфейсной разработки. Уровень предполагает предварительное знакомство с JavaScript; конкретные темы и условия входа следует уточнить по программе.",
@@ -630,6 +645,23 @@ export const DIRECTIONS = [
       pricedCourse("code-2", "JavaScript (базовый)", 4800, 3600, 2880, { lessonCount: 7, discountGroupId: "frontend-core" }),
       pricedCourse("code-3", "JavaScript (продвинутый)", 9200, 6900, 5520, { lessonCount: 10, discountGroupId: "frontend-core" }),
       pricedCourse("code-4", "Frontend Advanced", 8700, 6525, 5220, { lessonCount: 13, discountGroupId: "frontend-core" }),
+    ],
+  },
+  {
+    id: "data-science",
+    title: "Data Science",
+    description:
+      "Data Science / Machine Learning — комплексная программа обучения, предназначенная для подготовки специалистов, способных решать задачи по сбору, обработке и анализу больших объёмов информации с использованием технологий Data Science и Machine Learning. Сегодня это направление востребовано из-за растущей необходимости извлекать полезную информацию из больших объёмов данных. Студенты получат представление о Big Data, исследовании предметных областей и применении методов машинного обучения для обработки и анализа данных.",
+    introDescription:
+      "Комплексная программа Data Science / Machine Learning готовит к задачам сбора, обработки и анализа больших объёмов информации. В ходе обучения студенты познакомятся с Big Data, исследованием предметных областей и применением методов машинного обучения.",
+    discountGroups: [
+      { id: "data-science-core", title: "Data Science" },
+    ],
+    courses: [
+      pricedCourse("data-science-fundamentals", "Data Science / Machine Learning Fundamentals", 16680, undefined, undefined, { discountGroupId: "data-science-core" }),
+      pricedCourse("data-science-python", "Python для Data Science", 13400, undefined, undefined, { discountGroupId: "data-science-core" }),
+      pricedCourse("data-science-deep-learning", "Deep Learning", 11900, undefined, undefined, { discountGroupId: "data-science-core" }),
+      pricedCourse("data-science-big-data", "Big Data", 12800, undefined, undefined, { discountGroupId: "data-science-core" }),
     ],
   },
 ];

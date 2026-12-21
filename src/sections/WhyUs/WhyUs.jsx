@@ -25,16 +25,21 @@ const CLASSROOM_PHOTOS = [
     "/images/why-us/IMG_20261219_174819_350.jpg",
     "/images/why-us/IMG_20261219_175256_577.jpg",
 ];
+const ROBOT_MESSAGES = [
+    "/images/why-us/messages/frame-13.svg",
+    "/images/why-us/messages/frame-11.svg",
+];
 
 export default function WhyUs() {
     const [activePhoto, setActivePhoto] = useState(0);
     const [previousPhoto, setPreviousPhoto] = useState(null);
-    const [highlightedFeature, ...remainingFeatures] = FEATURES;
-    const HighlightIcon = highlightedFeature.icon;
+    const [previousMessage, setPreviousMessage] = useState(null);
+    const [, ...remainingFeatures] = FEATURES;
 
     useEffect(() => {
         const intervalId = window.setInterval(() => {
             setPreviousPhoto(activePhoto);
+            setPreviousMessage(activePhoto % ROBOT_MESSAGES.length);
             setActivePhoto((activePhoto + 1) % CLASSROOM_PHOTOS.length);
         }, 5000);
 
@@ -80,14 +85,32 @@ export default function WhyUs() {
         </div>
 
         <div className="relative h-[393px] w-full max-w-[412px] justify-self-center min-[900px]:justify-self-start">
-          <div className="absolute left-[30px] top-0 flex h-[125px] w-[223px] flex-col items-center justify-center gap-2 rounded-[16px] border border-[#D30B22] bg-white px-3 text-center shadow-[0_8px_20px_rgba(0,0,0,0.06)]">
-            <HighlightIcon className="h-[42px] w-[42px] text-[#D30B22]" />
-            <p className="text-[20px] font-medium leading-[1.2] text-black">{highlightedFeature.label}</p>
+          <div className="absolute left-[15px] top-0 h-[161px] w-[266px]" role="img" aria-label="Сообщение робота IT NOKADY">
+            {previousMessage !== null && (
+              <Image
+                key={`message-outgoing-${previousMessage}`}
+                src={ROBOT_MESSAGES[previousMessage]}
+                alt=""
+                fill
+                sizes="266px"
+                aria-hidden="true"
+                className={`object-contain object-top ${styles.messageOutgoing}`}
+              />
+            )}
+            <Image
+              key={`message-current-${activePhoto % ROBOT_MESSAGES.length}`}
+              src={ROBOT_MESSAGES[activePhoto % ROBOT_MESSAGES.length]}
+              alt=""
+              fill
+              sizes="266px"
+              aria-hidden="true"
+              className={`object-contain object-top ${styles.messageIncoming}`}
+            />
           </div>
 
-          <span aria-hidden="true" className="absolute left-[253px] top-[125px] h-[17px] w-[17px] rounded-full bg-[#D30B22]" />
-          <span aria-hidden="true" className="absolute left-[268px] top-[148px] h-[12px] w-[12px] rounded-full bg-[#D30B22]" />
-          <span aria-hidden="true" className="absolute left-[281px] top-[165px] h-[8px] w-[8px] rounded-full bg-[#D30B22]" />
+          <span key={`message-dot-large-${activePhoto}`} aria-hidden="true" className={`absolute left-[265px] top-[125px] h-[17px] w-[17px] rounded-full bg-[#D30B22] ${styles.messageSignalDot}`} />
+          <span key={`message-dot-medium-${activePhoto}`} aria-hidden="true" className={`absolute left-[280px] top-[148px] h-[12px] w-[12px] rounded-full bg-[#D30B22] ${styles.messageSignalDot} ${styles.messageSignalDotDelayed}`} />
+          <span key={`message-dot-small-${activePhoto}`} aria-hidden="true" className={`absolute left-[293px] top-[165px] h-[8px] w-[8px] rounded-full bg-[#D30B22] ${styles.messageSignalDot} ${styles.messageSignalDotLater}`} />
 
           <RobotAnchor
             id="why-us"

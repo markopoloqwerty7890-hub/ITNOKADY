@@ -1,0 +1,36 @@
+.photoIncoming {
+  animation: photo-fade-in 700ms ease-in-out both;
+}
+
+.photoOutgoing {
+  animation: photo-fade-out 700ms ease-in-out both;
+}
+
+@keyframes photo-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes photo-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoIncoming,
+  .photoOutgoing {
+    animation-duration: 1ms;
+  }
+}

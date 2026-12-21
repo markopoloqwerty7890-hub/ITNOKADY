@@ -1,5 +1,6 @@
 import Link from "next/link";
 import arrowForwardWhite from "../../assets/courses/arrow-forward-white.svg";
+import HeroBrandAnimation from "../../components/HeroBrandAnimation";
 import { getAssetSrc } from "../../lib/asset-src";
 
 export default function CoursesHero() {
@@ -8,11 +9,6 @@ export default function CoursesHero() {
       <div className="mx-auto px-6 sm:px-8 lg:px-16 max-w-7xl xl:pt-[114px] xl:pb-[67px]">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row md:items-center lg:gap-8">
           <div className="w-full max-w-[730px]">
-            
-          <div
-            className="h-[260px] lg:hidden w-full shrink-0 bg-[#d9d9d9] sm:h-[340px] lg:h-[380px] lg:w-[440px] xl:h-[441px] xl:w-[522px] mb-17"
-            aria-hidden="true"
-          />
             <p className="text-[15px] text-center lg:text-start font-medium uppercase tracking-wide text-black sm:text-[18px] xl:text-[20px]">
               МЕЖДУНАРОДНАЯ IT-АКАДЕМИЯ
             </p>
@@ -43,10 +39,9 @@ export default function CoursesHero() {
             </div>
           </div>
 
-          <div
-            className="h-[260px] hidden lg:inline w-full shrink-0 bg-[#d9d9d9] sm:h-[340px] lg:h-[380px] lg:w-[440px] xl:h-[441px] xl:w-[522px]"
-            aria-hidden="true"
-          />
+          <div className="order-first mb-17 h-[260px] w-full shrink-0 lg:order-none lg:mb-0 lg:h-[380px] lg:w-[440px] sm:h-[340px] xl:h-[441px] xl:w-[522px]">
+            <HeroBrandAnimation className="!h-full !min-h-0" />
+          </div>
         </div>
       </div>
     </section>

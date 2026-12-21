@@ -6,6 +6,7 @@ import TeachersSection from "../sections/Courses/TeachersSection";
 import AboutPrinciples from "../sections/AboutPrinciples/AboutPrinciples";
 import ContactForm from "../sections/ContactForm/ContactForm";
 import { RobotAnchorProvider } from "../components/Robot/RobotAnchorProvider";
+import HeroBrandAnimation from "../components/HeroBrandAnimation";
 import { getAssetSrc } from "../lib/asset-src";
 
 export default function About() {
@@ -36,10 +37,9 @@ export default function About() {
             </Link>
           </div>
         </div>
-        <div
-          className="order-first mx-auto aspect-[522/441] w-full min-w-0 max-w-[522px] self-center justify-self-center bg-[#d9d9d9] lg:order-none lg:mx-0 lg:self-start lg:justify-self-end"
-          aria-hidden="true"
-        />
+        <div className="order-first mx-auto aspect-[522/441] w-full min-w-0 max-w-[522px] self-center justify-self-center lg:order-none lg:mx-0 lg:self-start lg:justify-self-end">
+          <HeroBrandAnimation className="!h-full !min-h-0" />
+        </div>
       </div>
     </section>
     <AboutStats />

@@ -89,6 +89,7 @@ function createScene(host) {
   scene.add(pointerLight);
 
   const composition = new THREE.Group();
+  composition.scale.setScalar(1.45);
   scene.add(composition);
   const root = new THREE.Group();
   composition.add(root);
@@ -139,14 +140,15 @@ function createScene(host) {
   const brandRedMaterial = redMaterial.clone();
   brandRedMaterial.color.set(0x78040c);
   brandRedMaterial.metalness = 0.02;
-  brandRedMaterial.roughness = 0.58;
-  brandRedMaterial.clearcoat = 0.32;
-  brandRedMaterial.envMapIntensity = 0.08;
+  brandRedMaterial.roughness = 0.32;
+  brandRedMaterial.clearcoat = 0.68;
+  brandRedMaterial.envMapIntensity = 0.22;
   const brandBlackMaterial = darkMaterial.clone();
-  brandBlackMaterial.metalness = 0.04;
-  brandBlackMaterial.roughness = 0.48;
-  brandBlackMaterial.clearcoat = 0.3;
-  brandBlackMaterial.envMapIntensity = 0.08;
+  brandBlackMaterial.color.set(0x010101);
+  brandBlackMaterial.metalness = 0.02;
+  brandBlackMaterial.roughness = 0.34;
+  brandBlackMaterial.clearcoat = 0.42;
+  brandBlackMaterial.envMapIntensity = 0.04;
 
   // Build the center mark from beveled Three.js meshes rather than an image texture.
   // This group is a sibling of the animated decorations, so pointer and orbit
@@ -266,8 +268,8 @@ function createScene(host) {
 
   addCodeCard({ angle: 2.4, speed: 0.15, spin: 0.12, mark: "brackets" });
   addCodeCard({ angle: -0.72, speed: -0.13, spin: -0.1, mark: "braces" });
-  addCodeCard({ angle: 0.35, speed: -0.11, spin: 0.1, mark: "angles", size: 0.58, radius: 3.95, verticalScale: 0.62, plateMaterial: grayTileMaterial });
-  addCodeCard({ angle: 3.9, speed: 0.12, spin: -0.1, mark: "hash", size: 0.58, radius: 3.95, verticalScale: 0.62, plateMaterial: grayTileMaterial });
+  addCodeCard({ angle: 0.35, speed: -0.11, spin: 0.1, mark: "angles", size: 0.7, radius: 3.95, verticalScale: 0.62, plateMaterial: grayTileMaterial });
+  addCodeCard({ angle: 3.9, speed: 0.12, spin: -0.1, mark: "hash", size: 0.7, radius: 3.95, verticalScale: 0.62, plateMaterial: grayTileMaterial });
 
   const addOrbitingSphere = ({ size, material, angle, speed, radius, verticalScale, z, spin, phase }) => {
     const sphere = new THREE.Mesh(new THREE.SphereGeometry(size, 24, 18), material);
@@ -305,7 +307,7 @@ function createScene(host) {
   };
 }
 
-export default function HeroBrandAnimation() {
+export default function HeroBrandAnimation({ className = "" }) {
   const hostRef = useRef(null);
 
   useEffect(() => {
@@ -335,10 +337,16 @@ export default function HeroBrandAnimation() {
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-      camera.position.z = Math.max(10.5, 4.45 / (camera.aspect * Math.tan(verticalFov / 2)));
+      // Frame the scaled orbit, tiles, and satellites with a small edge margin.
+      const halfSceneExtent = width < 1024 ? 6.25 : 5.7;
+      camera.position.z = Math.max(
+        10.5,
+        halfSceneExtent / Math.tan(verticalFov / 2),
+        halfSceneExtent / (camera.aspect * Math.tan(verticalFov / 2)),
+      );
       camera.updateProjectionMatrix();
       const visibleWorldHeight = 2 * camera.position.z * Math.tan(verticalFov / 2);
-      composition.position.y = mobile ? 0 : visibleWorldHeight * (50 / height);
+      composition.position.y = width < 1024 ? 0 : visibleWorldHeight * (50 / height);
       renderer.render(scene, camera);
     };
 
@@ -386,10 +394,12 @@ export default function HeroBrandAnimation() {
         const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
         const halfWidth = halfHeight * camera.aspect;
         const padding = item.size * 0.72 + 0.08;
-        const horizontalScale = (halfWidth - padding - 0.18) / item.radius;
-        const verticalScale = (halfHeight - Math.abs(composition.position.y) - padding - 0.18)
+        const horizontalScale = (halfWidth / composition.scale.x - padding - 0.18) / item.radius;
+        const verticalScale = (
+          (halfHeight - Math.abs(composition.position.y)) / composition.scale.y - padding - 0.18
+        )
           / (item.radius * item.verticalScale);
-        const orbitScale = clamp(Math.min(1, horizontalScale, verticalScale), 0.55, 1);
+        const orbitScale = clamp(Math.min(1, horizontalScale, verticalScale), 0.25, 1);
         item.card.position.set(
           Math.cos(angle) * item.radius * orbitScale,
           Math.sin(angle) * item.radius * item.verticalScale * orbitScale,
@@ -400,9 +410,18 @@ export default function HeroBrandAnimation() {
 
       orbitingSpheres.forEach((item) => {
         const angle = item.angle + elapsed * item.speed;
+        const distance = camera.position.z - item.z;
+        const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+        const halfWidth = halfHeight * camera.aspect;
+        const padding = item.size + 0.12;
+        const horizontalScale = (halfWidth / composition.scale.x - padding) / item.radius;
+        const verticalScale = (
+          (halfHeight - Math.abs(composition.position.y)) / composition.scale.y - padding
+        ) / (item.radius * item.verticalScale);
+        const orbitScale = clamp(Math.min(1, horizontalScale, verticalScale), 0.25, 1);
         item.sphere.position.set(
-          Math.cos(angle) * item.radius,
-          Math.sin(angle) * item.radius * item.verticalScale,
+          Math.cos(angle) * item.radius * orbitScale,
+          Math.sin(angle) * item.radius * item.verticalScale * orbitScale,
           item.z + Math.sin(elapsed * item.speed * 0.7 + item.phase) * 0.12,
         );
         item.sphere.rotation.set(elapsed * item.spin, elapsed * item.spin * 0.7, elapsed * item.spin * 0.45);
@@ -450,7 +469,7 @@ export default function HeroBrandAnimation() {
   return (
     <div
       ref={hostRef}
-      className={styles.stage}
+      className={`${styles.stage} ${className}`.trim()}
       role="img"
       aria-label="Прозрачная анимированная 3D-композиция из красных, чёрных и серебристых объектов"
     />

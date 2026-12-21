@@ -6,6 +6,7 @@ import robotImg from "../assets/Robot.png";
 import locationIcon from "../assets/location_on (1).png";
 import { getAssetSrc } from "../lib/asset-src";
 import TiltCard from "../components/TiltCard/TiltCard";
+import HeroBrandAnimation from "../components/HeroBrandAnimation";
 
 const DEFAULT_CONTACT_CARDS = [
   {
@@ -95,10 +96,9 @@ export default function Contacts({
               {rightHeroContent}
             </div>
           ) : (
-            <div
-              className="order-first mx-auto aspect-[537/461] w-full min-w-0 max-w-[537px] self-center bg-[#D9D9D9] lg:order-none lg:mx-0 lg:self-start lg:justify-self-end"
-              aria-hidden="true"
-            />
+            <div className="order-first mx-auto aspect-[537/461] w-full min-w-0 max-w-[537px] self-center lg:order-none lg:mx-0 lg:self-start lg:justify-self-end">
+              <HeroBrandAnimation className="!h-full !min-h-0" />
+            </div>
           )}
         </div>
       </section>

@@ -1,6 +1,6 @@
 import javaIcon from "../assets/svg/javascript.svg";
 import pythonIcon from "../assets/svg/python.svg";
-import cppIcon from "../assets/svg/C++.svg";
+import cppIcon from "../assets/svg/cpp.svg";
 import csharpIcon from "../assets/svg/cSharp.svg";
 import javascriptIcon from "../assets/svg/JS.svg";
 import designIcon from "../assets/svg/GraphicDesign.svg";

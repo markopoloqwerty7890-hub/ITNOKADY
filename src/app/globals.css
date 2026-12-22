@@ -175,7 +175,7 @@
 
 
 /* Isolated styles for the children section. */
-.kids-page { --kids-blue: #0897b9; }
+.kids-page { --kids-blue: #0897b9; overflow-x: clip; }
 .kids-page .container-page,
 .kids-detail {
   width: 100%;

@@ -233,12 +233,12 @@ function createCoddyScene(host) {
   composition.add(root);
 
   const coddyBlueMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x155ca2,
-    metalness: 0.12,
+    color: 0x114f8f,
+    metalness: 0.14,
     roughness: 0.24,
-    clearcoat: 0.88,
+    clearcoat: 0.82,
     clearcoatRoughness: 0.12,
-    envMapIntensity: 0.85,
+    envMapIntensity: 0.68,
   });
 
   const whiteLetterMaterial = new THREE.MeshPhysicalMaterial({
@@ -478,8 +478,12 @@ export default function KidsHeroLogo3D() {
     };
 
     const hasOrientationApi = typeof window.DeviceOrientationEvent !== "undefined";
+    const isTouchDevice =
+      window.matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0;
     const requiresPermission =
-      hasOrientationApi && typeof window.DeviceOrientationEvent.requestPermission === "function";
+      isTouchDevice &&
+      hasOrientationApi &&
+      typeof window.DeviceOrientationEvent.requestPermission === "function";
 
     if (requiresPermission) {
       setNeedsIosPermission(true);

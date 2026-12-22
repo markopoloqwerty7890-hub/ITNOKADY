@@ -66,7 +66,7 @@ export default function Contacts({
   return (
     <div className="w-full font-['Roboto']">
       <section className="w-full pb-16 pt-12 lg:pb-20 lg:pt-24">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-10 px-6 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,537px)] lg:gap-8 lg:px-16">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-stretch gap-10 px-6 sm:px-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8 lg:px-16">
           <div className="order-last flex min-w-0 flex-col lg:order-none">
             {badge && (
               <span className="mb-5 block text-[16px] font-medium uppercase leading-normal text-black sm:text-[18px]">
@@ -96,7 +96,7 @@ export default function Contacts({
               {rightHeroContent}
             </div>
           ) : (
-            <div className="order-first mx-auto aspect-[537/461] w-full min-w-0 max-w-[537px] self-center lg:order-none lg:mx-0 lg:self-start lg:justify-self-end">
+            <div className="order-first mx-auto aspect-[522/441] w-full min-w-0 max-w-[522px] self-center lg:order-none lg:mx-0 lg:self-start lg:justify-self-end">
               <HeroBrandAnimation className="!h-full !min-h-0" />
             </div>
           )}

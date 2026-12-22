@@ -5,9 +5,9 @@ import { getAssetSrc } from "../../lib/asset-src";
 
 export default function CoursesHero() {
   return (
-    <section className="w-full pt-10 pb-16">
-      <div className="mx-auto px-6 sm:px-8 lg:px-16 max-w-7xl xl:pt-[114px] xl:pb-[67px]">
-        <div className="flex flex-col items-start justify-between gap-10 lg:flex-row md:items-center lg:gap-8">
+    <section className="w-full pt-10 pb-16 lg:pt-24">
+      <div className="mx-auto px-6 sm:px-8 lg:px-16 max-w-7xl xl:pb-[67px]">
+        <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-start lg:gap-8">
           <div className="w-full max-w-[730px]">
             <p className="text-[15px] text-center lg:text-start font-medium uppercase tracking-wide text-black sm:text-[18px] xl:text-[20px]">
               МЕЖДУНАРОДНАЯ IT-АКАДЕМИЯ
@@ -39,7 +39,7 @@ export default function CoursesHero() {
             </div>
           </div>
 
-          <div className="order-first mb-17 h-[260px] w-full shrink-0 lg:order-none lg:mb-0 lg:h-[380px] lg:w-[440px] sm:h-[340px] xl:h-[441px] xl:w-[522px]">
+          <div className="order-first mb-17 aspect-[522/441] w-full max-w-[522px] shrink-0 lg:order-none lg:mb-0">
             <HeroBrandAnimation className="!h-full !min-h-0" />
           </div>
         </div>

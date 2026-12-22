@@ -87,9 +87,13 @@ function createScene(host) {
   const pointerLight = new THREE.PointLight(0xff5264, 22, 10, 2);
   pointerLight.position.set(0, 0, 5);
   scene.add(pointerLight);
+  const triangleHighlightLight = new THREE.PointLight(0xffffff, 120, 10, 2);
+  triangleHighlightLight.position.set(0, 0, 4.5);
+  triangleHighlightLight.layers.set(1);
+  scene.add(triangleHighlightLight);
 
   const composition = new THREE.Group();
-  composition.scale.setScalar(1.45);
+  composition.scale.setScalar(1.75);
   scene.add(composition);
   const root = new THREE.Group();
   composition.add(root);
@@ -143,16 +147,26 @@ function createScene(host) {
   brandRedMaterial.roughness = 0.32;
   brandRedMaterial.clearcoat = 0.68;
   brandRedMaterial.envMapIntensity = 0.22;
-  const brandBlackMaterial = darkMaterial.clone();
-  brandBlackMaterial.color.set(0x010101);
-  brandBlackMaterial.metalness = 0.02;
-  brandBlackMaterial.roughness = 0.34;
-  brandBlackMaterial.clearcoat = 0.42;
-  brandBlackMaterial.envMapIntensity = 0.04;
+const brandBlackMaterial = darkMaterial.clone();
+brandBlackMaterial.color.set(0x080808);
+brandBlackMaterial.metalness = 0.25;
+brandBlackMaterial.roughness = 0.16;
+brandBlackMaterial.clearcoat = 1;
+brandBlackMaterial.clearcoatRoughness = 0.05;
+brandBlackMaterial.envMapIntensity = 1.5;
+const triangleMaterial = brandBlackMaterial.clone();
+triangleMaterial.color.set(0x080808);
+triangleMaterial.metalness = 0.08;
+triangleMaterial.roughness = 0.12;
+triangleMaterial.clearcoat = 1;
+triangleMaterial.clearcoatRoughness = 0.01;
+triangleMaterial.specularIntensity = 1;
+triangleMaterial.specularColor.set(0xffffff);
+triangleMaterial.envMapIntensity = 2;
 
   // Build the center mark from beveled Three.js meshes rather than an image texture.
-  // This group is a sibling of the animated decorations, so pointer and orbit
-  // transforms cannot rotate or translate the logo.
+  // Logo and decorations share the composition parent, while their local orbit
+  // transforms stay independent.
   const centerLogo = new THREE.Group();
   centerLogo.position.set(0, 0.12, 2.05);
   centerLogo.scale.setScalar(1.04);
@@ -186,8 +200,9 @@ function createScene(host) {
     bevelSegments: 4,
     steps: 1,
   });
-  const blackTriangleMark = new THREE.Mesh(triangleGeometry, brandBlackMaterial);
+  const blackTriangleMark = new THREE.Mesh(triangleGeometry, triangleMaterial);
   blackTriangleMark.position.z = 0.04;
+  blackTriangleMark.layers.enable(1);
   centerLogo.add(blackTriangleMark);
 
   const redSphereMaterial = redMaterial.clone();
@@ -196,12 +211,12 @@ function createScene(host) {
   const orbitAnimations = [];
   const orbitingCards = [];
   const orbitingSpheres = [];
-  const addOrbit = ({ radius, tube, scaleY, rotation, speed, direction = 1, positionZ, foreground = false, satellites = [] }) => {
+  const addOrbit = ({ radius, tube, scaleY, rotation, speed, direction = 1, positionY = 0, positionZ, foreground = false, geometry, satellites = [] }) => {
     const orbit = new THREE.Group();
     orbit.rotation.set(...rotation);
     orbit.scale.y = scaleY;
-    orbit.position.z = positionZ;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 24, 240), glassMaterial);
+    orbit.position.set(0, positionY, positionZ);
+    const ring = new THREE.Mesh(geometry ?? new THREE.TorusGeometry(radius, tube, 24, 240), glassMaterial);
     orbit.add(ring);
     satellites.forEach((satellite) => {
       const sphere = new THREE.Mesh(new THREE.SphereGeometry(satellite.size, 32, 24), satellite.material);
@@ -209,7 +224,13 @@ function createScene(host) {
       orbit.add(sphere);
     });
     (foreground ? composition : root).add(orbit);
-    orbitAnimations.push({ orbit, speed, direction, foreground, baseRotation: orbit.rotation.clone() });
+    orbitAnimations.push({
+      orbit,
+      speed,
+      direction,
+      foreground,
+      baseRotation: orbit.rotation.clone(),
+    });
     return orbit;
   };
 
@@ -227,14 +248,18 @@ function createScene(host) {
       { size: 0.12, material: redSphereMaterial, angle: 4.7 },
     ],
   });
+  // The rounded 3D ring is centered on the logo and tilted through its depth,
+  // so its near and far arcs pass in front of and behind the mark respectively.
   addOrbit({
-    radius: 3.55,
-    tube: 0.12,
-    scaleY: 0.84,
-    rotation: [0.42, -0.3, 0.32],
+    radius: 2.75,
+    tube: 0.16,
+    scaleY: 1,
+    rotation: [0.52, 0.12, 0.18],
     speed: 0.095,
     direction: -1,
-    positionZ: -1.25,
+    positionY: 0.12,
+    positionZ: 2.05,
+    foreground: true,
     satellites: [
       { size: 0.14, material: darkMaterial, angle: 3.3 },
       { size: 0.12, material: redSphereMaterial, angle: 1.3 },
@@ -299,6 +324,7 @@ function createScene(host) {
     composition,
     centerLogo,
     redLight: pointerLight,
+    triangleHighlightLight,
     orbitAnimations,
     orbitingCards,
     orbitingSpheres,
@@ -322,9 +348,13 @@ export default function HeroBrandAnimation({ className = "" }) {
       return undefined;
     }
 
-    const { scene, camera, renderer, root, composition, centerLogo, redLight, orbitAnimations, orbitingCards, orbitingSpheres } = sceneData;
+    const { scene, camera, renderer, composition, centerLogo, redLight, triangleHighlightLight, orbitAnimations, orbitingCards, orbitingSpheres } = sceneData;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
+    const activePointers = new Map();
+    const drag = { active: false, lastX: 0, lastY: 0 };
+    const initialRotation = composition.rotation.clone();
+    let returningToOrigin = false;
     const clock = new THREE.Clock();
     let frame = 0;
     let visible = true;
@@ -337,29 +367,118 @@ export default function HeroBrandAnimation({ className = "" }) {
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-      // Frame the scaled orbit, tiles, and satellites with a small edge margin.
-      const halfSceneExtent = width < 1024 ? 6.25 : 5.7;
-      camera.position.z = Math.max(
-        10.5,
-        halfSceneExtent / Math.tan(verticalFov / 2),
-        halfSceneExtent / (camera.aspect * Math.tan(verticalFov / 2)),
-      );
+      const verticalHalfAngle = verticalFov / 2;
+const halfSceneExtent = width < 1024 ? 8.5 : 8.0;
+
+camera.position.z = Math.max(
+  20.5,
+  halfSceneExtent / Math.tan(verticalHalfAngle),
+  halfSceneExtent / (camera.aspect * Math.tan(verticalHalfAngle)),
+);
       camera.updateProjectionMatrix();
-      const visibleWorldHeight = 2 * camera.position.z * Math.tan(verticalFov / 2);
+      const visibleWorldHeight = 2 * camera.position.z * Math.tan(verticalHalfAngle);
       composition.position.y = width < 1024 ? 0 : visibleWorldHeight * (50 / height);
       renderer.render(scene, camera);
     };
 
-    const handlePointerMove = (event) => {
+    const endDrag = (event) => {
+      if (!activePointers.has(event.pointerId)) return;
+      activePointers.delete(event.pointerId);
+      if (host.hasPointerCapture(event.pointerId)) host.releasePointerCapture(event.pointerId);
+      if (activePointers.size === 1) {
+        const remaining = activePointers.values().next().value;
+        drag.lastX = remaining.x;
+        drag.lastY = remaining.y;
+        drag.active = true;
+      } else {
+        drag.active = false;
+        returningToOrigin = true;
+        if (reducedMotion.matches) {
+          composition.rotation.copy(initialRotation);
+          renderer.render(scene, camera);
+        }
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      event.preventDefault();
+      returningToOrigin = false;
+      activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      host.setPointerCapture(event.pointerId);
+      pointer.targetX = 0;
+      pointer.targetY = 0;
+      if (activePointers.size === 1) {
+        drag.active = true;
+        drag.lastX = event.clientX;
+        drag.lastY = event.clientY;
+      } else if (activePointers.size === 2) {
+        drag.active = false;
+      }
+      host.classList.add(styles.dragging);
+    };
+
+    const trackPointerLight = (event) => {
       if (event.pointerType === "touch" || reducedMotion.matches) return;
       const bounds = host.getBoundingClientRect();
       pointer.targetX = clamp(((event.clientX - bounds.left) / bounds.width - 0.5) * 2, -1, 1);
       pointer.targetY = clamp(((event.clientY - bounds.top) / bounds.height - 0.5) * 2, -1, 1);
     };
 
+    const handlePointerMove = (event) => {
+      const active = activePointers.get(event.pointerId);
+      if (active) {
+        trackPointerLight(event);
+        active.x = event.clientX;
+        active.y = event.clientY;
+        if (activePointers.size >= 2) {
+          return;
+        }
+
+        if (!drag.active) return;
+        const deltaX = event.clientX - drag.lastX;
+        const deltaY = event.clientY - drag.lastY;
+        const rotationX = deltaY * 0.006;
+        const rotationY = deltaX * 0.006;
+        composition.rotation.x += rotationX;
+        composition.rotation.y += rotationY;
+        drag.lastX = event.clientX;
+        drag.lastY = event.clientY;
+        renderer.render(scene, camera);
+        return;
+      }
+
+      trackPointerLight(event);
+    };
+
+    const handlePointerUp = (event) => {
+      endDrag(event);
+      if (activePointers.size === 0) host.classList.remove(styles.dragging);
+    };
+
+    const handlePointerCancel = (event) => {
+      endDrag(event);
+      host.classList.remove(styles.dragging);
+    };
+
     const handlePointerLeave = () => {
+      if (activePointers.size) return;
       pointer.targetX = 0;
       pointer.targetY = 0;
+    };
+
+    const resetView = () => {
+      composition.rotation.copy(initialRotation);
+      returningToOrigin = false;
+      activePointers.clear();
+      drag.active = false;
+      host.classList.remove(styles.dragging);
+      renderer.render(scene, camera);
+    };
+
+    const handleDoubleClick = (event) => {
+      event.preventDefault();
+      resetView();
     };
 
     const animate = () => {
@@ -373,10 +492,27 @@ export default function HeroBrandAnimation({ className = "" }) {
       pointer.x += (pointer.targetX - pointer.x) * ease;
       pointer.y += (pointer.targetY - pointer.y) * ease;
 
-      root.rotation.x += (pointer.y * -0.085 - root.rotation.x) * ease;
-      root.rotation.y += (pointer.x * 0.12 - root.rotation.y) * ease;
       redLight.position.x += (pointer.x * 3.4 - redLight.position.x) * ease;
       redLight.position.y += (pointer.y * -2.2 - redLight.position.y) * ease;
+      triangleHighlightLight.position.x += (pointer.x * 3.4 - triangleHighlightLight.position.x) * ease;
+      triangleHighlightLight.position.y += (pointer.y * -2.2 - triangleHighlightLight.position.y) * ease;
+
+      if (returningToOrigin && !drag.active) {
+        const returnEase = 1 - Math.exp(-6 * delta);
+        composition.rotation.x += (initialRotation.x - composition.rotation.x) * returnEase;
+        const yDifference = Math.atan2(
+          Math.sin(initialRotation.y - composition.rotation.y),
+          Math.cos(initialRotation.y - composition.rotation.y),
+        );
+        composition.rotation.y += yDifference * returnEase;
+        composition.rotation.z += (initialRotation.z - composition.rotation.z) * returnEase;
+        if (Math.abs(composition.rotation.x - initialRotation.x) < 0.001
+          && Math.abs(yDifference) < 0.001
+          && Math.abs(composition.rotation.z - initialRotation.z) < 0.001) {
+          composition.rotation.copy(initialRotation);
+          returningToOrigin = false;
+        }
+      }
 
       orbitAnimations.forEach(({ orbit, speed, direction, foreground, baseRotation }) => {
         orbit.rotation.x = foreground
@@ -446,8 +582,13 @@ export default function HeroBrandAnimation({ className = "" }) {
 
     const observer = new ResizeObserver(resize);
     observer.observe(host);
+    host.addEventListener("pointerdown", handlePointerDown, { passive: false });
     host.addEventListener("pointermove", handlePointerMove, { passive: true });
+    host.addEventListener("pointerup", handlePointerUp);
+    host.addEventListener("pointercancel", handlePointerCancel);
+    host.addEventListener("lostpointercapture", handlePointerCancel);
     host.addEventListener("pointerleave", handlePointerLeave, { passive: true });
+    host.addEventListener("dblclick", handleDoubleClick);
     document.addEventListener("visibilitychange", handleVisibility);
     resize();
     startAnimation();
@@ -455,8 +596,13 @@ export default function HeroBrandAnimation({ className = "" }) {
     return () => {
       if (frame) cancelAnimationFrame(frame);
       observer.disconnect();
+      host.removeEventListener("pointerdown", handlePointerDown);
       host.removeEventListener("pointermove", handlePointerMove);
+      host.removeEventListener("pointerup", handlePointerUp);
+      host.removeEventListener("pointercancel", handlePointerCancel);
+      host.removeEventListener("lostpointercapture", handlePointerCancel);
       host.removeEventListener("pointerleave", handlePointerLeave);
+      host.removeEventListener("dblclick", handleDoubleClick);
       document.removeEventListener("visibilitychange", handleVisibility);
       sceneData.geometries.forEach((geometry) => geometry.dispose());
       sceneData.materials.forEach((material) => material.dispose());
@@ -470,8 +616,8 @@ export default function HeroBrandAnimation({ className = "" }) {
     <div
       ref={hostRef}
       className={`${styles.stage} ${className}`.trim()}
-      role="img"
-      aria-label="Прозрачная анимированная 3D-композиция из красных, чёрных и серебристых объектов"
+      role="group"
+      aria-label="Интерактивная 3D-композиция IT NOKADY. Перетаскивайте мышью или пальцем для поворота. Масштаб не изменяется."
     />
   );
 }

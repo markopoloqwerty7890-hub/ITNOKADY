@@ -32,13 +32,13 @@ export default function Hero({
   return (
     <section
       id="hero"
-      className="w-full  pt-16 pb-20 lg:pt-[129px] lg:pb-[105px]"
+      className="w-full pt-16 pb-20 lg:pt-24 lg:pb-[105px]"
     >
       <AnimatedSection
-        className="mx-auto grid w-full px-6 sm:px-8 lg:px-16 max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-5 lg:gap-4"
+        className="mx-auto grid w-full px-6 sm:px-8 lg:px-16 max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-8"
         stagger={0.15}
       >
-        <div className="order-last lg:order-none lg:col-span-3 w-full flex flex-col justify-between h-full">
+        <div className="order-last lg:order-none w-full flex flex-col h-full">
           <div className="flex w-full flex-col">
             {badge && (
               <span className="mb-5 block text-[18px] font-medium uppercase leading-normal text-black">
@@ -61,7 +61,7 @@ export default function Hero({
 
           <Link
             href={buttonLink}
-            className="mt-12 inline-flex h-[91px] w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[20px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl lg:mt-auto"
+            className="mt-12 inline-flex h-[91px] w-[257px] items-center justify-center gap-[15px] rounded-[10px] bg-[#D30B22] px-[13px] text-[20px] font-medium text-white shadow-[0_15px_7.5px_rgba(0,0,0,0.25)] transition-all duration-300 hover:bg-[#bd091e] hover:shadow-xl"
           >
             <span>{buttonText}</span>
             {resolvedIcon && (
@@ -75,10 +75,10 @@ export default function Hero({
         </div>
 
         {rightContent ? (
-          <div className="order-first w-full lg:order-none lg:col-span-2">{rightContent}</div>
+          <div className="order-first w-full lg:order-none">{rightContent}</div>
         ) : (
-          <div className="order-first w-full lg:order-none lg:col-span-2 lg:justify-self-end">
-            <HeroBrandAnimation />
+          <div className="order-first aspect-[522/441] w-full max-w-[522px] lg:order-none lg:justify-self-end">
+            <HeroBrandAnimation className="!h-full !min-h-0" />
           </div>
         )}
       </AnimatedSection>

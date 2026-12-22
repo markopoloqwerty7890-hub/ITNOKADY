@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import KidsHeroLogo3D from "@/components/KidsHeroLogo3D";
 import { RobotAnchorProvider } from "@/components/Robot/RobotAnchorProvider";
 import RobotAnchor from "@/components/Robot/RobotAnchor";
 import CourseLoadingOverlay from "@/components/Courses/CourseLoadingOverlay";
@@ -217,11 +218,16 @@ export default function Kids() {
       <main className="kids-page">
         <section
           id="kids-hero"
-          className="mx-auto grid w-full max-w-[80rem] grid-cols-1 items-start gap-16 px-6 pt-[77px] pb-[17px] sm:px-8 md:min-h-[645px] md:grid-cols-[1fr_0.9fr] md:items-center md:gap-12 md:py-14 lg:px-16"
+          className="mx-auto grid w-full max-w-[80rem] grid-cols-1 items-start gap-6 px-6 pt-6 pb-[17px] sm:px-8 md:min-h-[645px] md:grid-cols-[1fr_0.95fr] md:items-center md:gap-x-10 md:gap-y-4 md:py-12 lg:px-16"
         >
-          <div className="order-last md:order-none md:max-w-[540px] md:translate-y-11">
-            <p className="mb-2 text-sm font-medium tracking-[0.02em] text-brand-ink uppercase sm:text-base md:mb-5 md:text-xl">
-              МЕЖДУНАРОДНАЯ IT-АКАДЕМИЯ
+          <div className="md:col-span-2">
+            <Link href="/#courses" className="kids-back-button">
+              ← Все направления
+            </Link>
+          </div>
+          <div className="order-last md:order-none md:max-w-[540px]">
+            <p className="mb-3 max-w-[22rem] text-[13px] leading-[1.35] font-medium tracking-[0.02em] text-brand-ink uppercase sm:max-w-[32rem] sm:text-base md:mb-5 md:max-w-[540px] md:text-[18px] md:leading-[1.3]">
+              Международная школа программирования и дизайна для детей
             </p>
             <h1 className="mb-4 max-w-[17rem] text-[32px] leading-[1.08] font-extrabold text-kids-blue sm:max-w-none md:mb-[30px] md:text-[clamp(36px,3.34vw,48px)]">
               КУРСЫ ДЛЯ ДЕТЕЙ <br className="hidden md:block" />
@@ -242,6 +248,9 @@ export default function Kids() {
                 alt=""
               />
             </Link>
+          </div>
+          <div className="order-first w-full md:order-none md:justify-self-end">
+            <KidsHeroLogo3D />
           </div>
         </section>
         <CourseOrbit />

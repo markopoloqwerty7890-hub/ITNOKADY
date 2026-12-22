@@ -18,9 +18,6 @@ export default function KidsCourse({ courseId }) {
 
   return (
     <main className="kids-detail kids-page">
-      <div className="kids-detail-back">
-        <Link href="/kids">← Все курсы для детей</Link>
-      </div>
       <section className="kids-detail-card">
         <div className="kids-detail-copy">
           <p className="kids-eyebrow">КУРС ДЛЯ ДЕТЕЙ · {course.age}</p>
@@ -41,6 +38,11 @@ export default function KidsCourse({ courseId }) {
         </div>
         <div className="kids-pricing" data-testid="kids-fixed-course-pricing">
           <Robot color="blue" className="kids-pricing-robot" />
+          <div className="kids-detail-back">
+            <Link href="/#courses" className="kids-back-button">
+              ← Все направления
+            </Link>
+          </div>
           <div className="kids-price-rows">
             <div className="kids-price-total">
               <span>Полная стоимость</span>

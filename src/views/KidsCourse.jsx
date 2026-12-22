@@ -39,7 +39,7 @@ export default function KidsCourse({ courseId }) {
         <div className="kids-pricing" data-testid="kids-fixed-course-pricing">
           <Robot color="blue" className="kids-pricing-robot" />
           <div className="kids-detail-back">
-            <Link href="/#courses" className="kids-back-button">
+            <Link href="/kids#kids-courses" className="kids-back-button">
               ← Все направления
             </Link>
           </div>

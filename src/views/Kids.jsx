@@ -218,14 +218,9 @@ export default function Kids() {
       <main className="kids-page">
         <section
           id="kids-hero"
-          className="mx-auto grid w-full max-w-[80rem] grid-cols-[minmax(0,1fr)] items-start gap-6 px-6 pt-6 pb-[17px] sm:px-8 md:min-h-[645px] md:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] md:items-center md:gap-x-10 md:gap-y-4 md:py-12 lg:px-16"
+          className="mx-auto grid w-full max-w-[80rem] grid-cols-[minmax(0,1fr)] items-start gap-8 px-6 pt-8 pb-[17px] sm:px-8 md:min-h-[645px] md:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] md:items-center md:gap-10 md:py-14 lg:px-16"
         >
-          <div className="order-1 min-w-0 md:order-none md:col-span-2">
-            <Link href="/#courses" className="kids-back-button">
-              ← Все направления
-            </Link>
-          </div>
-          <div className="order-3 min-w-0 md:order-none md:max-w-[540px]">
+          <div className="order-last min-w-0 md:order-none md:max-w-[540px]">
             <p className="mb-3 max-w-[22rem] text-[13px] leading-[1.35] font-medium tracking-[0.02em] text-brand-ink uppercase sm:max-w-[32rem] sm:text-base md:mb-5 md:max-w-[540px] md:text-[18px] md:leading-[1.3]">
               Международная школа программирования и дизайна для детей
             </p>
@@ -249,7 +244,7 @@ export default function Kids() {
               />
             </Link>
           </div>
-          <div className="order-2 w-full min-w-0 md:order-none md:justify-self-end">
+          <div className="order-first w-full min-w-0 md:order-none md:justify-self-end">
             <KidsHeroLogo3D />
           </div>
         </section>

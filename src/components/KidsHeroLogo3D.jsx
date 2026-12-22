@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import styles from "./KidsHeroLogo3D.module.css";
@@ -388,8 +388,6 @@ function createCoddyScene(host) {
 
 export default function KidsHeroLogo3D() {
   const hostRef = useRef(null);
-  const enableOrientationRef = useRef(null);
-  const [needsIosPermission, setNeedsIosPermission] = useState(false);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -485,20 +483,25 @@ export default function KidsHeroLogo3D() {
       hasOrientationApi &&
       typeof window.DeviceOrientationEvent.requestPermission === "function";
 
+    let handleFirstTouch = null;
     if (requiresPermission) {
-      setNeedsIosPermission(true);
-      enableOrientationRef.current = async () => {
+      let requested = false;
+      handleFirstTouch = async () => {
+        if (requested) return;
+        requested = true;
+        window.removeEventListener("touchend", handleFirstTouch);
+        window.removeEventListener("click", handleFirstTouch);
         try {
           const result = await window.DeviceOrientationEvent.requestPermission();
           if (result === "granted") {
             attachOrientationListener();
           }
         } catch {
-          // Keep standard 3D animation if permission is declined or unavailable.
-        } finally {
-          setNeedsIosPermission(false);
+          // Keep standard 3D animation if permission is unavailable or declined.
         }
       };
+      window.addEventListener("touchend", handleFirstTouch, { once: true, passive: true });
+      window.addEventListener("click", handleFirstTouch, { once: true, passive: true });
     } else if (hasOrientationApi) {
       attachOrientationListener();
     }
@@ -573,6 +576,10 @@ export default function KidsHeroLogo3D() {
       observer.disconnect();
       host.removeEventListener("pointermove", handlePointerMove);
       host.removeEventListener("pointerleave", handlePointerLeave);
+      if (handleFirstTouch) {
+        window.removeEventListener("touchend", handleFirstTouch);
+        window.removeEventListener("click", handleFirstTouch);
+      }
       if (sensorState.listening) {
         window.removeEventListener("deviceorientation", handleDeviceOrientation);
       }
@@ -590,23 +597,9 @@ export default function KidsHeroLogo3D() {
       <div
         ref={hostRef}
         className={styles.stage}
-        onClick={() => {
-          if (needsIosPermission && enableOrientationRef.current) {
-            enableOrientationRef.current();
-          }
-        }}
         role="img"
         aria-label="Анимированный 3D-логотип CODDY"
       />
-      {needsIosPermission && (
-        <button
-          type="button"
-          className={styles.tiltButton}
-          onClick={() => enableOrientationRef.current?.()}
-        >
-          Включить управление наклоном
-        </button>
-      )}
     </div>
   );
 }

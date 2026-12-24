@@ -1,11 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import Robot from "@/components/Robot/Robot";
 import { KIDS_COURSES } from "@/constants/kids-courses";
 import { formatMoney } from "@/lib/coursePricing";
 
 export default function KidsCourse({ courseId }) {
+  const router = useRouter();
+  const [hasPreviousPage, setHasPreviousPage] = useState(false);
+
+  useEffect(() => {
+    setHasPreviousPage(window.history.length > 1);
+  }, []);
+
+  const goBack = () => {
+    if (window.history.length > 1) router.back();
+    else router.push("/kids#kids-courses");
+  };
+
   const course = KIDS_COURSES.find((item) => item.id === courseId);
   if (!course) {
     return (
@@ -39,9 +53,9 @@ export default function KidsCourse({ courseId }) {
         <div className="kids-pricing" data-testid="kids-fixed-course-pricing">
           <Robot color="blue" className="kids-pricing-robot" />
           <div className="kids-detail-back">
-            <Link href="/kids#kids-courses" className="kids-back-button">
-              ← Все направления
-            </Link>
+            <button type="button" onClick={goBack} className="kids-back-button">
+              ← {hasPreviousPage ? "Назад" : "Все направления"}
+            </button>
           </div>
           <div className="kids-price-rows">
             <div className="kids-price-total">

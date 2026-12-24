@@ -54,7 +54,7 @@ export default function KidsCourse({ courseId }) {
           <Robot color="blue" className="kids-pricing-robot" />
           <div className="kids-detail-back">
             <button type="button" onClick={goBack} className="kids-back-button">
-              ← {hasPreviousPage ? "Назад" : "Все направления"}
+              ← Все направления
             </button>
           </div>
           <div className="kids-price-rows">
